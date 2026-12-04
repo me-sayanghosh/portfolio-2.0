@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
   House,
@@ -26,9 +26,60 @@ const NAV_ITEMS = [
   { id: "guestbook", label: "Guestbook", path: "/guestbook", icon: Users },
 ];
 
+function SpotlightGlow({
+  isDark,
+  coneSpread = "75%",
+  lampWidthClass = "w-11",
+  showAmbient = false,
+  flareWidthClass,
+}: {
+  isDark: boolean;
+  coneSpread?: string;
+  lampWidthClass?: string;
+  showAmbient?: boolean;
+  flareWidthClass?: string;
+}) {
+  return (
+    <>
+      <div
+        className="absolute inset-0 pointer-events-none z-10"
+        style={{
+          background: isDark
+            ? `radial-gradient(ellipse ${coneSpread} 85% at 50% 0%, rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0.28) 35%, rgba(255, 255, 255, 0.08) 65%, transparent 85%)`
+            : `radial-gradient(ellipse ${coneSpread} 85% at 50% 0%, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.03) 35%, transparent 70%)`,
+        }}
+      />
+      {showAmbient && isDark && (
+        <div
+          className="absolute inset-0 pointer-events-none z-0"
+          style={{
+            background: "radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.15) 0%, transparent 70%)",
+          }}
+        />
+      )}
+      {flareWidthClass && (
+        <div
+          className={`absolute top-0 left-1/2 -translate-x-1/2 ${flareWidthClass} h-[8px] pointer-events-none z-10 transition-all duration-200`}
+          style={{
+            background: isDark
+              ? "radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 75%)"
+              : "radial-gradient(ellipse at 50% 0%, rgba(0, 0, 0, 0.15) 0%, transparent 75%)",
+          }}
+        />
+      )}
+      <div
+        className={`absolute top-0 left-1/2 -translate-x-1/2 ${lampWidthClass} h-[2px] rounded-full z-20 transition-all duration-200 ${
+          isDark
+            ? "bg-white shadow-[0_0_6px_1px_rgba(255,255,255,0.95),0_0_12px_2px_rgba(255,255,255,0.45)]"
+            : "bg-zinc-800 shadow-[0_0_4px_1px_rgba(0,0,0,0.25)]"
+        }`}
+      />
+    </>
+  );
+}
+
 export default function Navbar() {
   const pathname = usePathname();
-  const router = useRouter();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { theme, setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -54,9 +105,7 @@ export default function Navbar() {
     setTheme(isDark ? "light" : "dark");
   };
 
-  // Hide navbar on gallery and project detail pages
   if (
-    pathname === "/gallery" ||
     pathname.startsWith("/gallery") ||
     (pathname.startsWith("/projects/") && pathname !== "/projects")
   ) {
@@ -65,10 +114,10 @@ export default function Navbar() {
 
   const isItemActive = (path: string) => {
     if (path === "/") return pathname === "/";
-    return pathname === path || (path !== "/" && pathname.startsWith(path));
+    return pathname.startsWith(path);
   };
 
-  const handleNavClick = (path: string, el?: HTMLElement) => {
+  const handleNavClick = (el?: HTMLElement) => {
     if (el) {
       setSpotlight({
         left: el.offsetLeft,
@@ -81,12 +130,9 @@ export default function Navbar() {
 
   return (
     <>
-      {/* ─── Desktop Squarish Spotlight Navbar (md and above) ─── */}
       <nav aria-label="Main Navigation" className="hidden md:flex fixed top-5 left-1/2 -translate-x-1/2 z-50 w-full max-w-4xl px-4 sm:px-6">
-        <div className="w-full h-[52px] border border-zinc-200/90 dark:border-white/10 rounded-2xl p-1.5 flex flex-row items-center justify-between bg-white/85 dark:bg-[#121212]/95 backdrop-blur-2xl shadow-[0_8px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.8)] relative transition-colors duration-250">
-          {/* Left: Navigation Items with Sliding Spotlight */}
+        <div className="w-full h-[52px] border border-zinc-200/90 dark:border-white/10 rounded-2xl p-1.5 flex flex-row items-center justify-between bg-white/85 dark:bg-[#121212]/95 backdrop-blur-2xl shadow-[0_8px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.8)] relative transition-colors duration-200">
           <div ref={navContainerRef} className="flex items-center gap-1 relative">
-            {/* Sliding Spotlight Box (Immune to scroll position, animates strictly on X-axis) */}
             {mounted && spotlight && (
               <motion.div
                 initial={false}
@@ -103,47 +149,11 @@ export default function Navbar() {
                 }}
                 className="absolute top-0 h-[38px] rounded-xl border border-zinc-300 dark:border-white/20 bg-zinc-100 dark:bg-[#1e1e22] overflow-hidden pointer-events-none z-0 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.9),0_2px_6px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25),0_2px_8px_rgba(0,0,0,0.5)] transition-colors duration-200"
               >
-                {/* Layer 1: Downward Spotlight Beam (Cone) */}
-                <div
-                  className="absolute inset-0 pointer-events-none z-10"
-                  style={{
-                    background: isDark
-                      ? "radial-gradient(ellipse 75% 85% at 50% 0%, rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0.28) 35%, rgba(255, 255, 255, 0.08) 65%, transparent 85%)"
-                      : "radial-gradient(ellipse 75% 85% at 50% 0%, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.03) 35%, transparent 70%)",
-                  }}
-                />
-
-                {/* Layer 2: Soft Ambient Base Glow */}
-                {isDark && (
-                  <div
-                    className="absolute inset-0 pointer-events-none z-0"
-                    style={{
-                      background: "radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.15) 0%, transparent 70%)",
-                    }}
-                  />
-                )}
-
-                {/* Layer 3: Top Flare Glow beneath Filament */}
-                <div
-                  className={`absolute top-0 left-1/2 -translate-x-1/2 ${
-                    spotlight.isIconOnly ? "w-7" : "w-14"
-                  } h-[8px] pointer-events-none z-10 transition-all duration-200`}
-                  style={{
-                    background: isDark
-                      ? "radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 75%)"
-                      : "radial-gradient(ellipse at 50% 0%, rgba(0, 0, 0, 0.15) 0%, transparent 75%)",
-                  }}
-                />
-
-                {/* Layer 4: Solid Crisp Lamp Bar with Clean Neon Bloom */}
-                <div
-                  className={`absolute top-0 left-1/2 -translate-x-1/2 ${
-                    spotlight.isIconOnly ? "w-[22px]" : "w-11"
-                  } h-[2px] rounded-full z-20 transition-all duration-200 ${
-                    isDark
-                      ? "bg-white shadow-[0_0_6px_1px_rgba(255,255,255,0.95),0_0_12px_2px_rgba(255,255,255,0.45)]"
-                      : "bg-zinc-800 shadow-[0_0_4px_1px_rgba(0,0,0,0.25)]"
-                  }`}
+                <SpotlightGlow
+                  isDark={isDark}
+                  showAmbient
+                  flareWidthClass={spotlight.isIconOnly ? "w-7" : "w-14"}
+                  lampWidthClass={spotlight.isIconOnly ? "w-[22px]" : "w-11"}
                 />
               </motion.div>
             )}
@@ -157,7 +167,7 @@ export default function Navbar() {
                   key={item.id}
                   href={item.path}
                   data-active={active}
-                  onClick={(e) => handleNavClick(item.path, e.currentTarget)}
+                  onClick={(e) => handleNavClick(e.currentTarget)}
                   title={item.label}
                   aria-label={item.label}
                   className={`relative h-[38px] rounded-xl flex items-center justify-center gap-2 text-[13.5px] font-medium transition-colors duration-200 select-none cursor-pointer z-10 active:scale-95 ${
@@ -190,7 +200,6 @@ export default function Navbar() {
             })}
           </div>
 
-          {/* Far Right: Theme Toggle Button */}
           <button
             type="button"
             onClick={toggleTheme}
@@ -207,14 +216,12 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* ─── Mobile Sticky Top Island Navbar (below md) ─── */}
       <div className="md:hidden sticky top-0 z-40 bg-transparent pt-2.5 px-2.5 sm:px-3 pb-1.5 transition-all duration-300 w-full">
         <div className="w-full max-w-xl mx-auto">
-          {/* Floating Top Header Bar */}
           <div className="h-[52px] p-1.5 px-2 rounded-2xl bg-white/85 dark:bg-[#141414]/90 backdrop-blur-xl border border-zinc-200/80 dark:border-white/10 shadow-[0_8px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.6)] flex items-center justify-between transition-colors">
-            {/* Left: Home Icon Pill Button */}
-            <button
-              onClick={() => handleNavClick("/")}
+            <Link
+              href="/"
+              onClick={() => setIsMobileMenuOpen(false)}
               aria-label="Home"
               className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all cursor-pointer active:scale-95 relative overflow-hidden ${
                 pathname === "/"
@@ -222,31 +229,11 @@ export default function Navbar() {
                   : "text-zinc-600 hover:text-black bg-zinc-100/60 hover:bg-zinc-100 dark:text-neutral-400 dark:hover:text-white dark:bg-[#1a1a1a] dark:hover:bg-[#222222]"
               }`}
             >
-              {pathname === "/" && (
-                <>
-                  <div
-                    className="absolute inset-0 pointer-events-none z-10"
-                    style={{
-                      background: isDark
-                        ? "radial-gradient(ellipse 75% 85% at 50% 0%, rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0.28) 35%, transparent 85%)"
-                        : "radial-gradient(ellipse 75% 85% at 50% 0%, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.03) 35%, transparent 70%)",
-                    }}
-                  />
-                  <div
-                    className={`absolute top-0 left-1/2 -translate-x-1/2 w-5 h-[2px] rounded-full z-20 ${
-                      isDark
-                        ? "bg-white shadow-[0_0_6px_1px_rgba(255,255,255,0.95)]"
-                        : "bg-zinc-800 shadow-[0_0_4px_1px_rgba(0,0,0,0.25)]"
-                    }`}
-                  />
-                </>
-              )}
+              {pathname === "/" && <SpotlightGlow isDark={isDark} lampWidthClass="w-5" />}
               <House className="w-[18px] h-[18px] relative z-10" strokeWidth={1.75} />
-            </button>
+            </Link>
 
-            {/* Right: Theme Indicator + Hamburger Menu Pill Button */}
             <div className="flex items-center gap-2 pr-0.5">
-              {/* Theme Indicator (Moon / Sun) */}
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -260,8 +247,8 @@ export default function Navbar() {
                 )}
               </button>
 
-              {/* Hamburger Button */}
               <button
+                type="button"
                 onClick={() => setIsMobileMenuOpen((prev) => !prev)}
                 aria-label="Toggle menu"
                 className="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200/80 dark:bg-[#222222] dark:hover:bg-[#282828] active:scale-95 transition-all flex items-center justify-center text-zinc-800 dark:text-white cursor-pointer border border-zinc-200 dark:border-white/10"
@@ -271,7 +258,6 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Floating Dropdown Menu Card (Smooth Accordion Slide-Down) */}
           <AnimatePresence>
             {isMobileMenuOpen && (
               <motion.div
@@ -315,32 +301,14 @@ export default function Navbar() {
                       >
                         <Link
                           href={item.path}
-                          onClick={() => handleNavClick(item.path)}
+                          onClick={() => handleNavClick()}
                           className={`relative flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-left transition-all duration-150 cursor-pointer select-none w-full active:scale-[0.99] overflow-hidden ${
                             active
                               ? "bg-zinc-100 border border-zinc-300 text-zinc-950 font-medium shadow-sm dark:bg-[#1e1e22] dark:border-white/20 dark:text-white dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25)]"
                               : "text-zinc-600 hover:text-black hover:bg-zinc-100/70 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-white/[0.04] active:bg-zinc-200/50 dark:active:bg-white/[0.06]"
                           }`}
                         >
-                          {active && (
-                            <>
-                              <div
-                                className="absolute inset-0 pointer-events-none z-10"
-                                style={{
-                                  background: isDark
-                                    ? "radial-gradient(ellipse 60% 85% at 50% 0%, rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0.22) 40%, transparent 85%)"
-                                    : "radial-gradient(ellipse 60% 85% at 50% 0%, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.03) 40%, transparent 85%)",
-                                }}
-                              />
-                              <div
-                                className={`absolute top-0 left-1/2 -translate-x-1/2 w-12 h-[2px] rounded-full z-20 ${
-                                  isDark
-                                    ? "bg-white shadow-[0_0_6px_1px_rgba(255,255,255,0.95)]"
-                                    : "bg-zinc-800 shadow-[0_0_4px_1px_rgba(0,0,0,0.25)]"
-                                }`}
-                              />
-                            </>
-                          )}
+                          {active && <SpotlightGlow isDark={isDark} coneSpread="60%" lampWidthClass="w-12" />}
                           <Icon
                             className={`w-[19px] h-[19px] shrink-0 relative z-10 transition-colors ${
                               active

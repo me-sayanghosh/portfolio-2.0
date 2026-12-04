@@ -132,15 +132,6 @@ html:not(.dark) img[src*="signature"] {
   mix-blend-mode: multiply !important;
 }
 
-/* Footer giant text in light mode */
-html:not(.dark) footer h1 {
-  color: #e4e4e7 !important;
-}
-
-html:not(.dark) footer h1:hover {
-  color: #09090b !important;
-}
-
 /* Resume button remains sharp black in light mode */
 html:not(.dark) .resume-btn {
   background-color: #09090b !important;
