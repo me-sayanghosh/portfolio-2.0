@@ -1,76 +1,19 @@
 'use client';
 
-import React, { useState } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, ChevronUp, Briefcase, Code2, Layers, Users } from 'lucide-react';
+import { ChevronDown, ChevronUp, Briefcase, Layers } from 'lucide-react';
 import { experiencesData } from './data/experiencesData';
 import { ContactAndSignature } from '../contact';
 import BlurFade, { BLUR_FADE_DELAY } from '../../components/ui/blur-fade';
+import Breadcrumb from '../../components/ui/Breadcrumb';
+import { renderFormattedText } from '../../lib/formatText';
 
 export default function ExperiencePage() {
-  const router = useRouter();
   const [expandedId, setExpandedId] = useState<string | null>(experiencesData[0]?.id || 'phicsit');
 
   const toggleExpand = (id: string) => {
-    setExpandedId(prev => (prev === id ? null : id));
-  };
-
-  const getFallbackIcon = (id: string) => {
-    switch (id) {
-      case 'realai': return Code2;
-      case 'phicsit': return Code2;
-      case 'sewakunj': return Code2;
-      case 'freelance': return Layers;
-      case 'devdotcommunity': return Users;
-      default: return Briefcase;
-    }
-  };
-
-  const renderFormattedText = (text: string) => {
-    const parts = [];
-    const regex = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
-    let lastIndex = 0;
-    let match;
-
-    while ((match = regex.exec(text)) !== null) {
-      if (match.index > lastIndex) {
-        parts.push(text.substring(lastIndex, match.index));
-      }
-
-      if (match[1] && match[2]) {
-        // Link [text](url) -> orange bold link
-        parts.push(
-          <a
-            key={match.index}
-            href={match[2]}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="text-orange-500 hover:text-orange-400 font-bold underline underline-offset-2 transition-colors"
-          >
-            {match[1]}
-          </a>
-        );
-      } else if (match[3]) {
-        // Bold **text** -> orange highlighted bold text (or white for company name if needed)
-        const isCompany = match[3].includes('RealAI') || match[3].includes('PHICSIT') || match[3].includes('Outbox') || match[3].includes('Sewakunj');
-        parts.push(
-          <strong key={match.index} className={isCompany ? "text-white font-extrabold" : "text-orange-400 font-bold"}>
-            {match[3]}
-          </strong>
-        );
-      }
-
-      lastIndex = regex.lastIndex;
-    }
-
-    if (lastIndex < text.length) {
-      parts.push(text.substring(lastIndex));
-    }
-
-    return parts;
+    setExpandedId((prev) => (prev === id ? null : id));
   };
 
   return (
@@ -82,28 +25,11 @@ export default function ExperiencePage() {
       transition={{ duration: 0.35, ease: 'easeInOut' }}
       className="pt-3 sm:pt-24 pb-16 max-w-4xl mx-auto px-4 sm:px-6"
     >
-      {/* Breadcrumb Navigation & Page Header */}
       <BlurFade delay={BLUR_FADE_DELAY * 1}>
-        <nav aria-label="Breadcrumb" className="mb-2.5">
-          <ol className="flex items-center space-x-2 text-xs sm:text-sm text-gray-400 font-sans">
-            <li>
-              <Link
-                href="/"
-                className="hover:text-white transition-colors"
-              >
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" className="text-white font-medium">Experience</li>
-          </ol>
-        </nav>
+        <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Experience' }]} />
 
         <div className="mb-6 sm:mb-8">
-          <h1
-            className="font-bricolage text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight mb-2 sm:mb-2.5"
-            style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
-          >
+          <h1 className="font-bricolage text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight mb-2 sm:mb-2.5">
             Experience<span className="text-amber-500">.</span>
           </h1>
           <p className="text-xs sm:text-sm md:text-base text-gray-400 max-w-2xl leading-relaxed font-sans">
@@ -112,11 +38,10 @@ export default function ExperiencePage() {
         </div>
       </BlurFade>
 
-      {/* Flat List / Accordion View */}
-      <div className="divide-y divide-white/10 border-t border-b border-white/0 mb-10">
+      <div className="divide-y divide-white/10 mb-10">
         {experiencesData.map((exp, index) => {
           const isExpanded = expandedId === exp.id;
-          const FallbackIcon = getFallbackIcon(exp.id);
+          const FallbackIcon = exp.id === 'freelance' ? Layers : Briefcase;
 
           return (
             <BlurFade key={exp.id} delay={BLUR_FADE_DELAY * 2 + index * 0.04}>
@@ -124,13 +49,8 @@ export default function ExperiencePage() {
                 className="py-4 sm:py-5 px-2 sm:px-3 rounded-xl cursor-pointer group hover:bg-white/[0.02] transition-colors"
                 onClick={() => toggleExpand(exp.id)}
               >
-                {/* Row Header: Logo + Title/Company/Location + Dates + Chevron */}
                 <div className="flex items-center justify-between gap-3 sm:gap-4 select-none">
-                  
-                  {/* Left Side: Logo & Info */}
                   <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
-                    
-                    {/* Square Logo / Icon Container */}
                     <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-black border border-white/10 flex items-center justify-center shrink-0 overflow-hidden shadow-inner group-hover:scale-105 transition-transform duration-300">
                       {exp.logo ? (
                         <img src={exp.logo} alt={exp.company} className="w-full h-full object-cover" />
@@ -139,7 +59,6 @@ export default function ExperiencePage() {
                       )}
                     </div>
 
-                    {/* Title & Subtitle */}
                     <div className="min-w-0 flex-1">
                       <h2 className="text-sm sm:text-base font-bold text-white tracking-tight truncate group-hover:text-amber-400 transition-colors">
                         {exp.title} <span className="text-gray-400 font-normal">· {exp.company}</span>
@@ -150,7 +69,6 @@ export default function ExperiencePage() {
                     </div>
                   </div>
 
-                  {/* Right Side: Dates & Chevron */}
                   <div className="flex items-center gap-2 sm:gap-3 shrink-0 text-xs sm:text-sm text-gray-400 font-sans">
                     <span className="hidden sm:inline">{exp.dates}</span>
                     <span className="sm:hidden text-xs">{exp.dates.split('-')[0]}</span>
@@ -160,10 +78,8 @@ export default function ExperiencePage() {
                       <ChevronDown className="w-4 h-4 text-gray-400 transition-transform duration-200" />
                     )}
                   </div>
-
                 </div>
 
-                {/* Expandable Details Content */}
                 <AnimatePresence>
                   {isExpanded && (
                     <motion.div
@@ -176,7 +92,7 @@ export default function ExperiencePage() {
                       <div className="pt-2 border-t border-white/5 space-y-3.5">
                         {exp.description && (
                           <p className="text-xs sm:text-sm text-gray-300 leading-relaxed font-sans">
-                            {renderFormattedText(exp.description)}
+                            {renderFormattedText(exp.description, 'experience')}
                           </p>
                         )}
 
@@ -184,7 +100,7 @@ export default function ExperiencePage() {
                           <ul className="space-y-2 text-xs sm:text-sm text-gray-300 font-sans list-disc list-inside leading-relaxed">
                             {exp.bullets.map((bullet, idx) => (
                               <li key={idx} className="marker:text-orange-500">
-                                <span className="pl-1.5">{renderFormattedText(bullet)}</span>
+                                <span className="pl-1.5">{renderFormattedText(bullet, 'experience')}</span>
                               </li>
                             ))}
                           </ul>
@@ -192,14 +108,13 @@ export default function ExperiencePage() {
 
                         {exp.outroDescription && (
                           <p className="text-xs sm:text-sm text-gray-300 leading-relaxed font-sans pt-1">
-                            {renderFormattedText(exp.outroDescription)}
+                            {renderFormattedText(exp.outroDescription, 'experience')}
                           </p>
                         )}
                       </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
-
               </div>
             </BlurFade>
           );
