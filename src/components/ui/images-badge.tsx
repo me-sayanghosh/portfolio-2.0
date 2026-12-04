@@ -20,7 +20,7 @@ interface ImagesBadgeProps {
 }
 
 export function ImagesBadge({
-  text = "Gallery View",
+  text,
   images = [
     "/assets/collage-elements/mountain_polaroid.webp",
     "/assets/collage-elements/sayan_portrait.webp",
@@ -51,6 +51,7 @@ export function ImagesBadge({
       target={target}
       rel={target === "_blank" ? "noopener noreferrer" : undefined}
       onClick={onClick}
+      aria-label={text || "Open gallery"}
       className={cn(
         "relative inline-flex cursor-pointer items-center perspective-[1000px] transform-3d select-none group active:scale-95 transition-transform",
         className
@@ -58,12 +59,14 @@ export function ImagesBadge({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 scale-95 group-hover:scale-100 transition-all duration-200 pointer-events-none z-30">
-        <div className="bg-[#262626] border border-white/20 text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-xl whitespace-nowrap relative">
-          {text}
-          <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[#262626]" />
+      {text && (
+        <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 scale-95 group-hover:scale-100 transition-all duration-200 pointer-events-none z-30">
+          <div className="bg-[#262626] border border-white/20 text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-xl whitespace-nowrap relative">
+            {text}
+            <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[#262626]" />
+          </div>
         </div>
-      </div>
+      )}
 
       <motion.div
         className={cn(

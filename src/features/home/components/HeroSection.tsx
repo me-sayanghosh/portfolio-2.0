@@ -34,26 +34,26 @@ export default function HeroSection() {
   return (
     <section className="pt-3 sm:pt-24 pb-4 max-w-4xl mx-auto px-4 sm:px-6">
       <BlurFade delay={BLUR_FADE_DELAY * 1}>
-        <div className="keep-dark bg-[#000000] border border-black/15 rounded-2xl relative overflow-hidden h-[180px] sm:h-[210px] shadow-2xl flex items-center justify-center">
-          <div className="keep-dark absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-20 flex items-center space-x-1.5 sm:space-x-2 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-[#222222]/90 backdrop-blur-sm border border-white/10 text-[10px] sm:text-xs font-medium text-white/80 shadow-md select-none">
-            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-300 animate-pulse shadow-[0_0_8px_#10b981]" />
-            <span className="keep-dark text-white/80">Open for new projects</span>
+        <div className="bg-gradient-to-r from-white via-[#fafafa] to-[#f4f4f5] dark:from-[#000000] dark:via-[#000000] dark:to-[#000000] border border-zinc-200/90 dark:border-white/10 rounded-2xl relative overflow-hidden h-[180px] sm:h-[210px] shadow-sm dark:shadow-2xl flex items-center justify-center transition-colors">
+          <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-20 flex items-center space-x-1.5 sm:space-x-2 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/95 dark:bg-[#222222]/90 backdrop-blur-sm border border-zinc-200 dark:border-white/10 text-[10px] sm:text-xs font-medium text-zinc-800 dark:text-white/80 shadow-sm dark:shadow-md select-none">
+            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 dark:bg-emerald-300 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.55)] dark:shadow-[0_0_8px_#10b981]" />
+            <span>Open for new projects</span>
           </div>
 
-          <div className="absolute right-0 top-0 bottom-0 w-[200px] sm:w-[270px] pointer-events-none overflow-hidden rounded-r-2xl flex items-center justify-end opacity-80 sm:opacity-100">
+          <div className="absolute right-0 top-0 bottom-0 w-[200px] sm:w-[270px] pointer-events-none overflow-hidden rounded-r-2xl flex items-center justify-end opacity-90 sm:opacity-100">
             <img
               src="/assets/Cat.webp"
               alt="Grumpy Cat"
               width={270}
               height={210}
               decoding="async"
-              className="h-full w-full object-cover object-right"
+              className="h-full w-full object-cover object-right drop-shadow-[0_4px_12px_rgba(0,0,0,0.16)] dark:drop-shadow-none"
             />
           </div>
 
           <p
             role="doc-subtitle"
-            className="keep-dark font-bricolage font-bold text-3xl sm:text-[40px] text-white text-center z-10 px-4 leading-tight sm:leading-[48px] tracking-[-1.6px]"
+            className="font-bricolage font-bold text-3xl sm:text-[40px] text-zinc-950 dark:text-white text-center z-10 px-4 leading-tight sm:leading-[48px] tracking-[-1.6px]"
           >
             Finally found me!!
           </p>
@@ -64,7 +64,7 @@ export default function HeroSection() {
         <div className="flex items-start justify-between px-2 sm:px-4 mb-2 relative">
           <div
             onClick={() => setIsAvatarModalOpen(true)}
-            className="w-20 h-20 sm:w-24 sm:h-24 rounded-[18px] overflow-hidden border-2 border-white shadow-2xl flex-shrink-0 relative -mt-10 sm:-mt-12 z-30 bg-black cursor-pointer group transform-gpu transition-all duration-300 ease-out hover:-rotate-3 hover:scale-105"
+            className="w-20 h-20 sm:w-24 sm:h-24 rounded-[18px] overflow-hidden border-2 border-white ring-1 ring-zinc-200/80 dark:ring-0 shadow-lg dark:shadow-2xl flex-shrink-0 relative -mt-10 sm:-mt-12 z-30 bg-zinc-100 dark:bg-black cursor-pointer group transform-gpu transition-all duration-300 ease-out hover:-rotate-3 hover:scale-105"
             title="Click to view photo"
           >
             <img
@@ -81,7 +81,7 @@ export default function HeroSection() {
             href={RESUME_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="resume-btn mt-3 px-4 py-1 sm:px-5 sm:py-1.5 rounded-full border border-white/40 bg-black/80 text-white font-urbanist text-xs sm:text-sm font-medium tracking-tight italic active:scale-95 cursor-pointer shadow-md inline-block"
+            className="resume-btn mt-3 px-4 py-1 sm:px-5 sm:py-1.5 rounded-full border border-zinc-300 dark:border-white/40 bg-white dark:bg-black/80 text-zinc-900 dark:text-white font-urbanist text-xs sm:text-sm font-medium tracking-tight italic active:scale-95 cursor-pointer shadow-sm dark:shadow-md inline-block"
           >
             My Resume
           </a>
@@ -118,7 +118,7 @@ export default function HeroSection() {
                     target={item.id === 'email' ? undefined : '_blank'}
                     rel={item.id === 'email' ? undefined : 'noopener noreferrer'}
                     aria-label={item.ariaLabel}
-                    className="text-gray-300 hover:text-white transition-colors"
+                    className="text-zinc-600 hover:text-zinc-950 dark:text-gray-300 dark:hover:text-white transition-colors"
                   >
                     <SocialIcon id={item.id} />
                   </a>
@@ -134,7 +134,6 @@ export default function HeroSection() {
 
             <div className="ml-auto mr-3 sm:mr-5">
               <ImagesBadge
-                text="Gallery View"
                 images={[
                   "/assets/collage-elements/mountain_polaroid.webp",
                   "/assets/collage-elements/sayan_portrait.webp",

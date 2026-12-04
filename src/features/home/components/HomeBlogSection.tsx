@@ -1,10 +1,9 @@
 'use client';
 
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import { blogsData } from '../../blogs/data/blogsData';
 import BlogFeedList from '../../blogs/components/BlogFeedList';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
+import { ViewAllLink } from '../../../components/ui/view-all-link';
 
 export default function HomeBlogSection() {
   return (
@@ -23,15 +22,7 @@ export default function HomeBlogSection() {
       />
 
       <BlurFade delay={BLUR_FADE_DELAY * 14}>
-        <div className="flex justify-center mt-5 sm:mt-6">
-          <Link
-            href="/blogs"
-            className="keep-dark px-6 py-2.5 rounded-full border border-black/10 dark:border-white/20 bg-neutral-900 dark:bg-[#161616] hover:bg-neutral-800 active:scale-95 text-white font-medium text-xs sm:text-sm shadow-md transition-all cursor-pointer flex items-center space-x-2 group"
-          >
-            <span className="text-white">View All Blogs</span>
-            <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </div>
+        <ViewAllLink href="/blogs" label="View All Blogs" className="mt-5 sm:mt-6" />
       </BlurFade>
     </section>
   );
