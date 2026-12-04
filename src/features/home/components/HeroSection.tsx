@@ -7,13 +7,7 @@ import { useRouter } from 'next/navigation';
 import { ImagesBadge } from '../../../components/ui/images-badge';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
 
-export default function HeroSection({
-  onOpenResume,
-  onOpenHackathonModal,
-}: {
-  onOpenResume?: () => void;
-  onOpenHackathonModal?: () => void;
-}) {
+export default function HeroSection() {
   const router = useRouter();
   const [isAvatarModalOpen, setIsAvatarModalOpen] = useState(false);
 

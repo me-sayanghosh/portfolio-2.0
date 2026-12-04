@@ -10,7 +10,7 @@ import DirectionAwareAboutHero from '@/src/components/ui/direction-aware-selecti
 import AboutBentoAndCommitsSection from './AboutBentoAndCommitsSection';
 import BlurFade, { BLUR_FADE_DELAY } from '@/src/components/ui/blur-fade';
 
-export default function AboutSection({ onOpenResume }: { onOpenResume?: () => void }) {
+export default function AboutSection() {
   const router = useRouter();
 
   const stories = [
@@ -66,7 +66,7 @@ export default function AboutSection({ onOpenResume }: { onOpenResume?: () => vo
 
         {/* 2. Interactive Animated Collage Grid Section */}
         <BlurFade delay={BLUR_FADE_DELAY * 3}>
-          <AboutCollageSection onOpenResume={onOpenResume} />
+          <AboutCollageSection />
         </BlurFade>
 
         {/* 3. Bio Section: Large First Paragraph + Small Highlighted Community/Hackathon Paragraphs */}

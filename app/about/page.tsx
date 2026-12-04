@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import AboutClient from './AboutClient';
+import { AboutPage } from '../../src/features/about';
 import { BASE_URL, buildBreadcrumbSchema, createGraphJsonLd } from '../../src/lib/jsonLd';
 import { createPageMetadata } from '../../src/lib/metadata';
 
@@ -39,7 +39,7 @@ export default function AboutRoute() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <AboutClient />
+      <AboutPage />
     </>
   );
 }

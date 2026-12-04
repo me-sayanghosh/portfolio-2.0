@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import HomeClient from './HomeClient';
+import { HomePage } from '../src/features/home';
 import { BASE_URL, createGraphJsonLd } from '../src/lib/jsonLd';
 import { createPageMetadata } from '../src/lib/metadata';
 
@@ -38,7 +38,7 @@ export default function HomeRoute() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
       />
-      <HomeClient />
+      <HomePage />
     </>
   );
 }
