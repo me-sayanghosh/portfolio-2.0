@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { projectsData } from '../../projects/data/projectsData';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
+import { ViewAllLink } from '../../../components/ui/view-all-link';
 
 export default function HomeProjectsSection() {
   const featuredProjects = projectsData.slice(0, 3);
@@ -56,15 +57,7 @@ export default function HomeProjectsSection() {
       </div>
 
       <BlurFade delay={BLUR_FADE_DELAY * 11 + featuredProjects.length * 0.05}>
-        <div className="flex justify-center mt-6">
-          <Link
-            href="/projects"
-            className="keep-dark px-6 py-2.5 rounded-full border border-black/10 dark:border-white/20 bg-neutral-900 dark:bg-[#181818] hover:bg-neutral-800 dark:hover:bg-neutral-800 text-white font-medium text-xs sm:text-sm shadow-md transition-all active:scale-95 cursor-pointer flex items-center space-x-2 group"
-          >
-            <span className="text-white">View All Projects</span>
-            <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </div>
+        <ViewAllLink href="/projects" label="View All Projects" />
       </BlurFade>
     </section>
   );
