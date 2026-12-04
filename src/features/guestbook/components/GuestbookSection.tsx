@@ -145,9 +145,9 @@ export default function GuestbookSection() {
               <button
                 type="button"
                 onClick={() => setIsSignInModalOpen(true)}
-                className="keep-dark px-4 py-1.5 rounded-lg border border-amber-600/70 bg-[#22160d] hover:bg-[#2c1d12] text-amber-500 font-medium text-xs sm:text-sm shadow-sm transition-colors cursor-pointer"
+                className="px-4 py-1.5 rounded-lg border border-amber-300 hover:border-amber-400 dark:border-amber-600/70 bg-amber-50 hover:bg-amber-100/80 dark:bg-[#22160d] dark:hover:bg-[#2c1d12] text-amber-700 dark:text-amber-500 font-medium text-xs sm:text-sm shadow-sm transition-colors cursor-pointer"
               >
-                <span className="text-amber-500 font-medium">Sign in</span>
+                <span>Sign in</span>
               </button>
               <span className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-sans font-medium">
                 To leave a message
@@ -158,9 +158,9 @@ export default function GuestbookSection() {
               <button
                 type="button"
                 onClick={() => setIsMessageModalOpen(true)}
-                className="keep-dark px-4 py-1.5 rounded-lg border border-zinc-900 dark:border-zinc-700/80 bg-zinc-900 dark:bg-[#1e1e22] text-white hover:bg-zinc-800 dark:hover:bg-[#27272c] font-medium text-xs sm:text-sm shadow-sm transition-colors cursor-pointer"
+                className="px-4 py-1.5 rounded-lg border border-zinc-200 hover:border-zinc-300 dark:border-zinc-700/80 dark:hover:border-zinc-600 bg-white hover:bg-zinc-100 dark:bg-[#1e1e22] dark:hover:bg-[#27272c] text-zinc-900 dark:text-white font-medium text-xs sm:text-sm shadow-sm transition-colors cursor-pointer"
               >
-                <span className="text-white font-medium">Leave a message</span>
+                <span>Leave a message</span>
               </button>
               <span className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-sans font-medium">
                 for future visitors
@@ -207,7 +207,7 @@ export default function GuestbookSection() {
 
               return (
                 <BlurFade key={entry._id} delay={BLUR_FADE_DELAY * 3 + index * 0.04}>
-                  <div className="py-4 flex justify-between items-start gap-4 group hover:bg-white/[0.02] transition-colors rounded-lg px-2">
+                  <div className="py-4 flex justify-between items-start gap-4 group hover:bg-zinc-100/70 dark:hover:bg-white/[0.02] transition-colors rounded-lg px-2">
                     <div className="flex gap-3.5 sm:gap-4 flex-1 min-w-0">
                       {entry.image ? (
                         <img
