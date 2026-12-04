@@ -134,7 +134,6 @@ export default function HeroSection() {
 
             <div className="ml-auto mr-3 sm:mr-5">
               <ImagesBadge
-                text="Gallery View"
                 images={[
                   "/assets/collage-elements/mountain_polaroid.webp",
                   "/assets/collage-elements/sayan_portrait.webp",
