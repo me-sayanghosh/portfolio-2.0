@@ -1,21 +1,14 @@
-import React from 'react';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
 
 export default function HomeEducationSection() {
   return (
     <section className="py-6 max-w-4xl mx-auto px-4 sm:px-6">
-      
-      {/* Title with Bricolage Grotesque Font */}
       <BlurFade delay={BLUR_FADE_DELAY * 15}>
-        <h2
-          className="font-bricolage text-3xl sm:text-4xl font-bold text-white mb-6 tracking-tight"
-          style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
-        >
+        <h2 className="font-bricolage text-3xl sm:text-4xl font-bold text-white mb-6 tracking-tight">
           Education <span className="text-amber-500">.</span>
         </h2>
       </BlurFade>
 
-      {/* Minimalist Text Layout matching Screenshot */}
       <BlurFade delay={BLUR_FADE_DELAY * 16}>
         <div className="space-y-1">
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">

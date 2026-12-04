@@ -1,6 +1,5 @@
 'use client';
 
-import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { blogsData } from '../../blogs/data/blogsData';
@@ -9,17 +8,12 @@ import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
 export default function HomeBlogSection() {
   return (
     <section className="py-6 max-w-4xl mx-auto px-4 sm:px-6">
-      {/* Title */}
       <BlurFade delay={BLUR_FADE_DELAY * 12}>
-        <h2
-          className="font-bricolage text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4 sm:mb-6 tracking-tight"
-          style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
-        >
+        <h2 className="font-bricolage text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4 sm:mb-6 tracking-tight">
           Blogs <span className="text-amber-500">.</span>
         </h2>
       </BlurFade>
 
-      {/* Editorial Divided Blog Feed Matching Requested Style */}
       <div className="divide-y divide-white/10 border-t border-b border-white/10 mb-6">
         {blogsData.slice(0, 5).map((blog, index) => (
           <BlurFade key={blog.id} delay={BLUR_FADE_DELAY * 13 + index * 0.04}>
@@ -38,7 +32,6 @@ export default function HomeBlogSection() {
         ))}
       </div>
 
-      {/* View All Blogs Button */}
       <BlurFade delay={BLUR_FADE_DELAY * 14}>
         <div className="flex justify-center mt-5 sm:mt-6">
           <Link
