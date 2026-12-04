@@ -16,7 +16,7 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const blog = blogsData.find((b) => b.id === id || b.slug === id);
+  const blog = blogsData.find((b) => b.id === id);
 
   if (!blog) {
     return {
@@ -66,7 +66,7 @@ export default async function BlogDetailRoute({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const blog = blogsData.find((b) => b.id === id || b.slug === id);
+  const blog = blogsData.find((b) => b.id === id);
 
   if (!blog) {
     notFound();

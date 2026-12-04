@@ -67,9 +67,6 @@ export const websiteEntity = {
     'Personal portfolio, engineering blogs, and projects by Sayan Ghosh — Full-Stack Developer and AI Builder.',
 };
 
-/**
- * Wraps entities into a standard Schema.org @graph container with a single top-level @context
- */
 export function createGraphJsonLd(...entities: Record<string, unknown>[]) {
   return {
     '@context': 'https://schema.org',
@@ -100,17 +97,16 @@ export function buildBlogPostingSchema(blog: BlogItem) {
   const parsedDate = new Date(blog.date);
   const isoDate = isNaN(parsedDate.getTime()) ? new Date().toISOString() : parsedDate.toISOString();
 
-  const totalWords = blog.sections.reduce((acc, section) => {
-    const headingWords = section.heading ? section.heading.trim().split(/\s+/).filter(Boolean).length : 0;
-    const bodyWords = section.body ? section.body.trim().split(/\s+/).filter(Boolean).length : 0;
-    const calloutWords = section.callout ? section.callout.trim().split(/\s+/).filter(Boolean).length : 0;
-    const bulletsWords = section.bullets ? section.bullets.join(' ').trim().split(/\s+/).filter(Boolean).length : 0;
-    return acc + headingWords + bodyWords + calloutWords + bulletsWords;
-  }, blog.excerpt.trim().split(/\s+/).filter(Boolean).length);
-
   const fullText = blog.sections
-    .map((s) => [s.heading, s.body, s.callout, s.bullets?.join('. ')].filter(Boolean).join('\n\n'))
+    .map((s) =>
+      [s.heading, s.body, s.callout, s.bullets?.join('. '), s.codeSnippet?.code]
+        .filter(Boolean)
+        .join('\n\n')
+    )
     .join('\n\n');
+
+  const countWords = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
+  const totalWords = countWords(blog.excerpt) + countWords(fullText);
 
   const coverUrl = blog.coverImage.startsWith('http') ? blog.coverImage : `${BASE_URL}${blog.coverImage}`;
   const ogImageUrl = `${BASE_URL}/blogs/${blog.id}/opengraph-image`;
@@ -135,10 +131,7 @@ export function buildBlogPostingSchema(blog: BlogItem) {
       image: `${BASE_URL}${blog.author.avatar}`,
     },
     publisher: {
-      '@type': 'Person',
-      name: 'Sayan Ghosh',
-      url: BASE_URL,
-      image: `${BASE_URL}/assets/profile-avatar.webp`,
+      '@id': `${BASE_URL}/#person`,
     },
     image: [ogImageUrl, coverUrl],
     url: `${BASE_URL}/blogs/${blog.id}`,
@@ -162,9 +155,7 @@ export function buildProjectSchema(project: Project) {
     applicationCategory: 'DeveloperApplication',
     operatingSystem: 'Any Web Browser',
     author: {
-      '@type': 'Person',
-      name: 'Sayan Ghosh',
-      url: BASE_URL,
+      '@id': `${BASE_URL}/#person`,
     },
     image: [bannerUrl, ogImageUrl],
     screenshot: bannerUrl,
@@ -212,7 +203,7 @@ export function buildCollectionSchema(
   };
 }
 
-export function buildGallerySchema(items: { title: string; img: string }[]) {
+export function buildGallerySchema(items: { title: string; img: string }[] = []) {
   const url = `${BASE_URL}/gallery`;
   return {
     '@type': 'ImageGallery',
@@ -222,15 +213,17 @@ export function buildGallerySchema(items: { title: string; img: string }[]) {
       'Photo moments from hackathons, developer conferences, tech meetups, and speaking engagements attended by Sayan Ghosh.',
     url,
     author: {
-      '@type': 'Person',
-      name: 'Sayan Ghosh',
-      url: BASE_URL,
+      '@id': `${BASE_URL}/#person`,
     },
-    image: items.map((item) => ({
-      '@type': 'ImageObject',
-      name: item.title,
-      contentUrl: item.img.startsWith('http') ? item.img : `${BASE_URL}${item.img}`,
-    })),
+    ...(items.length > 0
+      ? {
+          image: items.map((item) => ({
+            '@type': 'ImageObject',
+            name: item.title,
+            contentUrl: item.img.startsWith('http') ? item.img : `${BASE_URL}${item.img}`,
+          })),
+        }
+      : {}),
   };
 }
 

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef } from 'react';
-import { motion, useInView, Variants } from 'framer-motion';
+import { motion, useInView, Variants, type UseInViewOptions } from 'framer-motion';
 
 export interface BlurFadeProps {
   children: React.ReactNode;
@@ -14,7 +14,7 @@ export interface BlurFadeProps {
   delay?: number;
   yOffset?: number;
   inView?: boolean;
-  inViewMargin?: string;
+  inViewMargin?: UseInViewOptions['margin'];
   blur?: string;
 }
 
@@ -30,12 +30,12 @@ export default function BlurFade({
   blur = '6px',
 }: BlurFadeProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const inViewResult = useInView(ref, { once: true, margin: inViewMargin as any });
+  const inViewResult = useInView(ref, { once: true, margin: inViewMargin });
   const isInView = !inView || inViewResult;
 
   const defaultVariants: Variants = {
-    hidden: { y: yOffset, opacity: 0 },
-    visible: { y: 0, opacity: 1 },
+    hidden: { y: yOffset, opacity: 0, filter: `blur(${blur})` },
+    visible: { y: 0, opacity: 1, filter: 'blur(0px)' },
   };
 
   const combinedVariants = variant || defaultVariants;

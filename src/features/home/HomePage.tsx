@@ -1,4 +1,5 @@
-import React from 'react';
+'use client';
+
 import { motion } from 'framer-motion';
 import HeroSection from './components/HeroSection';
 import HomeAboutSection from './components/HomeAboutSection';
@@ -9,7 +10,7 @@ import HomeExperienceSection from './components/HomeExperienceSection';
 import HomeAchievementsSection from './components/HomeAchievementsSection';
 import { ContactAndSignature } from '../contact';
 
-export default function HomePage({ onOpenResume, onOpenHackathonModal }: { onOpenResume?: () => void; onOpenHackathonModal?: () => void }) {
+export default function HomePage() {
   return (
     <motion.div
       key="home-page"
@@ -18,29 +19,13 @@ export default function HomePage({ onOpenResume, onOpenHackathonModal }: { onOpe
       exit={{ opacity: 0, y: -15 }}
       transition={{ duration: 0.35, ease: 'easeInOut' }}
     >
-      <HeroSection
-        onOpenResume={onOpenResume}
-        onOpenHackathonModal={onOpenHackathonModal}
-      />
-      
-      {/* About & Skills Section */}
+      <HeroSection />
       <HomeAboutSection />
-
-      {/* Experience Section on Home Page */}
       <HomeExperienceSection />
-
-      {/* Projects Section on Home Page */}
       <HomeProjectsSection />
-
-      {/* Blogs Section on Home Page */}
       <HomeBlogSection />
-
-      {/* Education Section on Home Page */}
       <HomeEducationSection />
-
-      {/* Achievements Section on Home Page */}
       <HomeAchievementsSection />
-      
       <ContactAndSignature />
     </motion.div>
   );

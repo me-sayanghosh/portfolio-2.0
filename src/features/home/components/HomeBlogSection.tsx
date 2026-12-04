@@ -1,44 +1,27 @@
 'use client';
 
-import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { blogsData } from '../../blogs/data/blogsData';
+import BlogFeedList from '../../blogs/components/BlogFeedList';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
 
 export default function HomeBlogSection() {
   return (
     <section className="py-6 max-w-4xl mx-auto px-4 sm:px-6">
-      {/* Title */}
       <BlurFade delay={BLUR_FADE_DELAY * 12}>
-        <h2
-          className="font-bricolage text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4 sm:mb-6 tracking-tight"
-          style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
-        >
+        <h2 className="font-bricolage text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4 sm:mb-6 tracking-tight">
           Blogs <span className="text-amber-500">.</span>
         </h2>
       </BlurFade>
 
-      {/* Editorial Divided Blog Feed Matching Requested Style */}
-      <div className="divide-y divide-white/10 border-t border-b border-white/10 mb-6">
-        {blogsData.slice(0, 5).map((blog, index) => (
-          <BlurFade key={blog.id} delay={BLUR_FADE_DELAY * 13 + index * 0.04}>
-            <Link
-              href={`/blogs/${blog.id}`}
-              className="block py-3.5 sm:py-4 px-2 sm:px-3 hover:bg-white/[0.03] active:bg-white/[0.06] transition-colors cursor-pointer group select-none rounded-md"
-            >
-              <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-amber-400 group-active:text-amber-400 transition-colors tracking-tight leading-snug">
-                {blog.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-gray-400 font-sans mt-1 line-clamp-1 sm:line-clamp-2 leading-relaxed">
-                {blog.excerpt}
-              </p>
-            </Link>
-          </BlurFade>
-        ))}
-      </div>
+      <BlogFeedList
+        items={blogsData.slice(0, 5)}
+        headingLevel="h3"
+        delayStepIndex={13}
+        className="mb-6"
+      />
 
-      {/* View All Blogs Button */}
       <BlurFade delay={BLUR_FADE_DELAY * 14}>
         <div className="flex justify-center mt-5 sm:mt-6">
           <Link

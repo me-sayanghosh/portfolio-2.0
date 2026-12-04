@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { BASE_URL } from '../src/lib/jsonLd';
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -8,13 +9,8 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         disallow: ['/api/'],
       },
-      {
-        userAgent: ['Googlebot', 'Bingbot', 'Applebot', 'DuckDuckBot'],
-        allow: '/',
-        disallow: ['/api/'],
-      },
     ],
-    sitemap: 'https://thesayan.vercel.app/sitemap.xml',
-    host: 'https://thesayan.vercel.app',
+    sitemap: `${BASE_URL}/sitemap.xml`,
+    host: BASE_URL,
   };
 }

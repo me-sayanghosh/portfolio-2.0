@@ -9,7 +9,7 @@ export interface IGuestbookEntry extends Document {
   updatedAt: Date;
 }
 
-const GuestbookEntrySchema: Schema = new Schema(
+const GuestbookEntrySchema = new Schema<IGuestbookEntry>(
   {
     name: { type: String, required: true, trim: true, maxlength: 100 },
     email: { type: String, required: true, trim: true, lowercase: true, index: true },

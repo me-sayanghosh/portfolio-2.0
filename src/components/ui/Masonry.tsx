@@ -4,20 +4,48 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import './Masonry.css';
 
-const useMedia = (queries: string[], values: number[], defaultValue: number) => {
-  const get = () => {
-    if (typeof window === 'undefined') return defaultValue;
-    return values[queries.findIndex(q => matchMedia(q).matches)] ?? defaultValue;
-  };
+export interface MasonryItemData {
+  id: string;
+  img: string;
+  title?: string;
+  url?: string;
+  height: number;
+}
 
-  const [value, setValue] = useState(get);
+interface MasonryGridItem<T extends MasonryItemData = MasonryItemData> {
+  item: T;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+interface MasonryProps<T extends MasonryItemData = MasonryItemData> {
+  items: T[];
+  onItemClick?: (item: T) => void;
+  ease?: string;
+  duration?: number;
+  stagger?: number;
+  animateFrom?: 'top' | 'bottom' | 'left' | 'right' | 'center' | 'random';
+  scaleOnHover?: boolean;
+  hoverScale?: number;
+  blurToFocus?: boolean;
+}
+
+const useMedia = (queries: string[], values: number[], defaultValue: number) => {
+  const [value, setValue] = useState(() => {
+    if (typeof window === 'undefined') return defaultValue;
+    return values[queries.findIndex((q) => matchMedia(q).matches)] ?? defaultValue;
+  });
 
   useEffect(() => {
-    const handler = () => setValue(get);
-    queries.forEach(q => matchMedia(q).addEventListener('change', handler));
-    return () => queries.forEach(q => matchMedia(q).removeEventListener('change', handler));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [queries]);
+    const update = () => {
+      setValue(values[queries.findIndex((q) => matchMedia(q).matches)] ?? defaultValue);
+    };
+    const mqls = queries.map((q) => matchMedia(q));
+    mqls.forEach((mql) => mql.addEventListener('change', update));
+    return () => mqls.forEach((mql) => mql.removeEventListener('change', update));
+  }, [queries, values, defaultValue]);
 
   return value;
 };
@@ -39,7 +67,17 @@ const useMeasure = (): [React.RefObject<HTMLDivElement | null>, { width: number;
   return [ref, size];
 };
 
-const MasonryItem = ({ item, onItemClick, handleMouseEnter, handleMouseLeave }: any) => {
+function MasonryItem<T extends MasonryItemData>({
+  item,
+  onItemClick,
+  onMouseEnter,
+  onMouseLeave,
+}: {
+  item: T;
+  onItemClick?: (item: T) => void;
+  onMouseEnter: (item: T) => void;
+  onMouseLeave: (item: T) => void;
+}) {
   const [isLoaded, setIsLoaded] = useState(false);
 
   return (
@@ -53,18 +91,16 @@ const MasonryItem = ({ item, onItemClick, handleMouseEnter, handleMouseLeave }: 
           window.open(item.url, '_blank', 'noopener');
         }
       }}
-      onMouseEnter={e => handleMouseEnter(e, item)}
-      onMouseLeave={e => handleMouseLeave(e, item)}
+      onMouseEnter={() => onMouseEnter(item)}
+      onMouseLeave={() => onMouseLeave(item)}
     >
       <div className="item-img relative overflow-hidden bg-neutral-900/90">
-        {/* Skeleton Shimmer Loading Placeholder */}
         {!isLoaded && (
           <div className="absolute inset-0 bg-neutral-800/80 animate-pulse flex items-center justify-center">
             <div className="w-8 h-8 rounded-full border-2 border-amber-500/30 border-t-amber-500 animate-spin" />
           </div>
         )}
 
-        {/* Real Image */}
         <img
           src={item.img}
           alt={item.title || 'Gallery item'}
@@ -78,12 +114,12 @@ const MasonryItem = ({ item, onItemClick, handleMouseEnter, handleMouseLeave }: 
       </div>
     </div>
   );
-};
+}
 
 const MASONRY_QUERIES = ['(min-width: 768px)'];
 const MASONRY_VALUES = [3];
 
-const Masonry = ({
+export default function Masonry<T extends MasonryItemData>({
   items,
   onItemClick,
   ease = 'power3.out',
@@ -93,53 +129,17 @@ const Masonry = ({
   scaleOnHover = true,
   hoverScale = 0.95,
   blurToFocus = false,
-  colorShiftOnHover = false
-}: any) => {
-  const columns = useMedia(
-    MASONRY_QUERIES,
-    MASONRY_VALUES,
-    2
-  );
-
+}: MasonryProps<T>) {
+  const columns = useMedia(MASONRY_QUERIES, MASONRY_VALUES, 2);
   const [containerRef, { width }] = useMeasure();
 
-  const getInitialPosition = (item: any, _index?: number) => {
-    const containerRect = containerRef.current?.getBoundingClientRect();
-    if (!containerRect) return { x: item.x, y: item.y };
-
-    let direction = animateFrom;
-
-    if (animateFrom === 'random') {
-      const directions = ['top', 'bottom', 'left', 'right'];
-      direction = directions[Math.floor(Math.random() * directions.length)];
-    }
-
-    switch (direction) {
-      case 'top':
-        return { x: item.x, y: -200 };
-      case 'bottom':
-        return { x: item.x, y: window.innerHeight + 200 };
-      case 'left':
-        return { x: -200, y: item.y };
-      case 'right':
-        return { x: window.innerWidth + 200, y: item.y };
-      case 'center':
-        return {
-          x: containerRect.width / 2 - item.w / 2,
-          y: containerRect.height / 2 - item.h / 2
-        };
-      default:
-        return { x: item.x, y: item.y + 100 };
-    }
-  };
-
-  const grid = useMemo(() => {
+  const grid: MasonryGridItem<T>[] = useMemo(() => {
     if (!width) return [];
 
     const colHeights = new Array(columns).fill(0);
     const columnWidth = width / columns;
 
-    return items.map(child => {
+    return items.map((child) => {
       const col = colHeights.indexOf(Math.min(...colHeights));
       const x = columnWidth * col;
       const height = columnWidth * (child.height / 360);
@@ -147,13 +147,13 @@ const Masonry = ({
 
       colHeights[col] += height;
 
-      return { ...child, x, y, w: columnWidth, h: height };
+      return { item: child, x, y, w: columnWidth, h: height };
     });
   }, [columns, items, width]);
 
   const maxGridHeight = useMemo(() => {
     if (!grid.length) return 600;
-    return Math.max(...grid.map(i => i.y + i.h)) + 20;
+    return Math.max(...grid.map((i) => i.y + i.h)) + 20;
   }, [grid]);
 
   const hasMounted = useRef(false);
@@ -161,107 +161,107 @@ const Masonry = ({
   useLayoutEffect(() => {
     if (!grid.length) return;
 
-    grid.forEach((item, index) => {
-      const selector = `[data-key="${item.id}"]`;
+    const getInitialPosition = (entry: MasonryGridItem<T>) => {
+      const containerRect = containerRef.current?.getBoundingClientRect();
+      if (!containerRect) return { x: entry.x, y: entry.y };
+
+      let direction: string = animateFrom;
+      if (animateFrom === 'random') {
+        const directions = ['top', 'bottom', 'left', 'right'];
+        direction = directions[Math.floor(Math.random() * directions.length)];
+      }
+
+      switch (direction) {
+        case 'top':
+          return { x: entry.x, y: -200 };
+        case 'bottom':
+          return { x: entry.x, y: window.innerHeight + 200 };
+        case 'left':
+          return { x: -200, y: entry.y };
+        case 'right':
+          return { x: window.innerWidth + 200, y: entry.y };
+        case 'center':
+          return {
+            x: containerRect.width / 2 - entry.w / 2,
+            y: containerRect.height / 2 - entry.h / 2,
+          };
+        default:
+          return { x: entry.x, y: entry.y + 100 };
+      }
+    };
+
+    grid.forEach((entry, index) => {
+      const selector = `[data-key="${entry.item.id}"]`;
       const animationProps = {
-        x: item.x,
-        y: item.y,
-        width: item.w,
-        height: item.h
+        x: entry.x,
+        y: entry.y,
+        width: entry.w,
+        height: entry.h,
       };
 
       if (!hasMounted.current) {
-        const initialPos = getInitialPosition(item, index);
-        const initialState = {
-          opacity: 0,
-          x: initialPos.x,
-          y: initialPos.y,
-          width: item.w,
-          height: item.h,
-          ...(blurToFocus && { filter: 'blur(10px)' })
-        };
-
-        gsap.fromTo(selector, initialState, {
-          opacity: 1,
-          ...animationProps,
-          ...(blurToFocus && { filter: 'blur(0px)' }),
-          duration: 0.8,
-          ease: 'power3.out',
-          delay: index * stagger
-        });
+        const initialPos = getInitialPosition(entry);
+        gsap.fromTo(
+          selector,
+          {
+            opacity: 0,
+            x: initialPos.x,
+            y: initialPos.y,
+            width: entry.w,
+            height: entry.h,
+            ...(blurToFocus && { filter: 'blur(10px)' }),
+          },
+          {
+            opacity: 1,
+            ...animationProps,
+            ...(blurToFocus && { filter: 'blur(0px)' }),
+            duration: 0.8,
+            ease: 'power3.out',
+            delay: index * stagger,
+          }
+        );
       } else {
         gsap.to(selector, {
           ...animationProps,
-          duration: duration,
-          ease: ease,
-          overwrite: 'auto'
+          duration,
+          ease,
+          overwrite: 'auto',
         });
       }
     });
 
     hasMounted.current = true;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [grid, stagger, animateFrom, blurToFocus, duration, ease]);
+  }, [grid, stagger, animateFrom, blurToFocus, duration, ease, containerRef]);
 
-  const handleMouseEnter = (e: any, item: any) => {
-    const element = e.currentTarget;
-    const selector = `[data-key="${item.id}"]`;
-
-    if (scaleOnHover) {
-      gsap.to(selector, {
-        scale: hoverScale,
-        duration: 0.3,
-        ease: 'power2.out'
-      });
-    }
-
-    if (colorShiftOnHover) {
-      const overlay = element.querySelector('.color-overlay');
-      if (overlay) {
-        gsap.to(overlay, {
-          opacity: 0.3,
-          duration: 0.3
-        });
-      }
-    }
+  const handleMouseEnter = (item: T) => {
+    if (!scaleOnHover) return;
+    gsap.to(`[data-key="${item.id}"]`, {
+      scale: hoverScale,
+      duration: 0.3,
+      ease: 'power2.out',
+    });
   };
 
-  const handleMouseLeave = (e: any, item: any) => {
-    const element = e.currentTarget;
-    const selector = `[data-key="${item.id}"]`;
-
-    if (scaleOnHover) {
-      gsap.to(selector, {
-        scale: 1,
-        duration: 0.3,
-        ease: 'power2.out'
-      });
-    }
-
-    if (colorShiftOnHover) {
-      const overlay = element.querySelector('.color-overlay');
-      if (overlay) {
-        gsap.to(overlay, {
-          opacity: 0,
-          duration: 0.3
-        });
-      }
-    }
+  const handleMouseLeave = (item: T) => {
+    if (!scaleOnHover) return;
+    gsap.to(`[data-key="${item.id}"]`, {
+      scale: 1,
+      duration: 0.3,
+      ease: 'power2.out',
+    });
   };
 
   return (
     <div ref={containerRef} className="list" style={{ minHeight: `${maxGridHeight}px` }}>
-      {grid.map(item => (
+      {grid.map((entry) => (
         <MasonryItem
-          key={item.id}
-          item={item}
+          key={entry.item.id}
+          item={entry.item}
           onItemClick={onItemClick}
-          handleMouseEnter={handleMouseEnter}
-          handleMouseLeave={handleMouseLeave}
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
         />
       ))}
     </div>
   );
-};
-
-export default Masonry;
+}

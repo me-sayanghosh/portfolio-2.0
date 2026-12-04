@@ -3,26 +3,16 @@
 import React, { createContext, useContext, useState } from 'react';
 import ModalPopUp from '../components/ModalPopUp';
 
-export interface ModalContextType {
+interface ModalContextValue {
   isHackathonModalOpen: boolean;
   openHackathonModal: () => void;
   closeHackathonModal: () => void;
-  openResume: () => void;
 }
 
-const ModalContext = createContext<ModalContextType>({
-  isHackathonModalOpen: false,
-  openHackathonModal: () => {},
-  closeHackathonModal: () => {},
-  openResume: () => {},
-});
+const ModalContext = createContext<ModalContextValue | null>(null);
 
 export function ModalProvider({ children }: { children: React.ReactNode }) {
   const [isHackathonModalOpen, setIsHackathonModalOpen] = useState(false);
-
-  const openResume = () => {
-    window.open('https://drive.google.com/file/d/1GhAigb1WHr6OWLokCNuCMpiZ2e2W_ZA5/view?usp=sharing', '_blank');
-  };
 
   return (
     <ModalContext.Provider
@@ -30,7 +20,6 @@ export function ModalProvider({ children }: { children: React.ReactNode }) {
         isHackathonModalOpen,
         openHackathonModal: () => setIsHackathonModalOpen(true),
         closeHackathonModal: () => setIsHackathonModalOpen(false),
-        openResume,
       }}
     >
       {children}
@@ -43,6 +32,10 @@ export function ModalProvider({ children }: { children: React.ReactNode }) {
 }
 
 export function useModal() {
-  return useContext(ModalContext);
+  const ctx = useContext(ModalContext);
+  if (!ctx) {
+    throw new Error('useModal must be used within ModalProvider');
+  }
+  return ctx;
 }
 

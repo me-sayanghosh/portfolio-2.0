@@ -1,38 +1,17 @@
 import type { Metadata } from 'next';
 import { ProjectsPage } from '../../src/features/projects';
 import { projectsData } from '../../src/features/projects/data/projectsData';
-import { BASE_URL, buildBreadcrumbSchema, buildCollectionSchema, createGraphJsonLd } from '../../src/lib/jsonLd';
+import { buildBreadcrumbSchema, buildCollectionSchema, createGraphJsonLd } from '../../src/lib/jsonLd';
+import { createPageMetadata } from '../../src/lib/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: 'Projects',
   description:
     'Explore web apps, AI tools, and scalable software systems built by Sayan Ghosh including DropTalk, HoopIt, PrepDost, and CodeReviewer AI.',
-  alternates: {
-    canonical: `${BASE_URL}/projects`,
-  },
-  openGraph: {
-    title: 'Projects | Sayan Ghosh Portfolio',
-    description:
-      'Explore web applications, real-time architectures, and AI tools built by Sayan Ghosh.',
-    url: `${BASE_URL}/projects`,
-    images: [
-      {
-        url: '/opengraph-image',
-        width: 1200,
-        height: 630,
-        alt: 'Sayan Ghosh Projects',
-        type: 'image/png',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Projects | Sayan Ghosh Portfolio',
-    description:
-      'Explore web applications, real-time architectures, and AI tools built by Sayan Ghosh.',
-    images: ['/twitter-image'],
-  },
-};
+  ogDescription:
+    'Explore web applications, real-time architectures, and AI tools built by Sayan Ghosh.',
+  path: '/projects',
+});
 
 export default function ProjectsRoute() {
   const collection = buildCollectionSchema(

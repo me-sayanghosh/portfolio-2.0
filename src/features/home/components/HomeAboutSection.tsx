@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
@@ -77,131 +76,62 @@ function TextLinkPreview({ href, text, imgSrc, alt }: TextLinkPreviewProps) {
   );
 }
 
+const TECH_STACK = [
+  { name: 'TypeScript', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
+  { name: 'JavaScript', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
+  { name: 'Python', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
+  { name: 'React', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
+  { name: 'Next.js', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg' },
+  { name: 'Tailwind', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg' },
+  { name: 'Node.js', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
+  { name: 'Flask', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg' },
+  { name: 'WebSocket', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/socketio/socketio-original.svg' },
+  { name: 'PostgreSQL', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
+  { name: 'MongoDB', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg' },
+  { name: 'Redis', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg' },
+  { name: 'Supabase', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg' },
+  { name: 'Firebase', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg' },
+  { name: 'AWS', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg' },
+  { name: 'Docker', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg' },
+  { name: 'Vercel', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg' },
+  { name: 'GitHub Actions', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg' },
+  { name: 'Postman', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg' },
+  { name: 'Git', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg' },
+  { name: 'Figma', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg' },
+];
+
 export default function HomeAboutSection() {
-  const router = useRouter();
-
-  const techStack = [
-    {
-      name: 'TypeScript',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg'
-    },
-    {
-      name: 'JavaScript',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg'
-    },
-    {
-      name: 'Python',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg'
-    },
-    {
-      name: 'React',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg'
-    },
-    {
-      name: 'Next.js',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg'
-    },
-    {
-      name: 'Tailwind',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg'
-    },
-    {
-      name: 'Node.js',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg'
-    },
-    {
-      name: 'Flask',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg'
-    },
-    {
-      name: 'WebSocket',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/socketio/socketio-original.svg'
-    },
-    {
-      name: 'PostgreSQL',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg'
-    },
-    {
-      name: 'MongoDB',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg'
-    },
-    {
-      name: 'Redis',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg'
-    },
-    {
-      name: 'Supabase',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg'
-    },
-    {
-      name: 'Firebase',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg'
-    },
-    {
-      name: 'AWS',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg'
-    },
-    {
-      name: 'Docker',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg'
-    },
-    {
-      name: 'Vercel',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg'
-    },
-    {
-      name: 'GitHub Actions',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg'
-    },
-    {
-      name: 'Postman',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg'
-    },
-    {
-      name: 'Git',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg'
-    },
-    {
-      name: 'Figma',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg'
-    }
-  ];
-
   return (
     <section className="py-6 max-w-4xl mx-auto px-4 sm:px-6">
-      
-      {/* Intro Paragraph 1 & 2 */}
       <BlurFade delay={BLUR_FADE_DELAY * 5}>
         <p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-3 font-sans">
-          A Final-year student spends most days building full-stack products. Recently built{' '}
+          Final-year CS student building full-stack products. Recently built{' '}
           <TextLinkPreview
             href="https://osci.osconnect.org/"
             text="OSConnect"
             imgSrc="/assets/osconnect-preview.webp"
             alt="Open Source Connect India"
           />
-          , used by 1500+ users. Currently Building{' '}
+          , used by 1500+ users. Currently building{' '}
           <TextLinkPreview
             href="https://drop-talk.vercel.app/"
             text="DropTalk"
             imgSrc="/assets/droptalk-banner.webp"
             alt="DropTalk Workspace"
           />
-          , shipping features, fixing bugs, and learning things you don't get from tutorials.
+          , shipping features, fixing bugs, and learning things you don&apos;t get from tutorials.
         </p>
 
-        {/* Connecting Lines to Skills */}
         <p className="text-xs sm:text-sm text-gray-400 leading-relaxed mb-6 font-sans">
-          Driven by curiosity and hands-on execution, I specialize in architecting scalable backend APIs and responsive web interfaces. Here are the core tools and technologies I work with:
+          I mostly work on backend APIs and responsive web interfaces using:
         </p>
       </BlurFade>
 
-      {/* Tech Stack Pills Grid: Grayscale B&W by default -> Full Color on Hover */}
       <BlurFade delay={BLUR_FADE_DELAY * 6}>
         <div className="flex flex-wrap gap-2 sm:gap-2.5 mb-8">
-          {techStack.map((tech, i) => (
+          {TECH_STACK.map((tech) => (
             <div
-              key={i}
+              key={tech.name}
               className="group flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-[#222222] border border-[#333333] hover:border-white/30 hover:bg-[#2a2a2a] transition-all duration-300 cursor-pointer shadow-sm"
             >
               <img
@@ -211,7 +141,7 @@ export default function HomeAboutSection() {
                 height={18}
                 loading="lazy"
                 decoding="async"
-                className="w-4 h-4 sm:w-4.5 sm:h-4.5 object-contain filter grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
+                className="w-4 h-4 sm:w-[18px] sm:h-[18px] object-contain filter grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
               />
               <span className="text-xs sm:text-sm font-medium text-gray-300 group-hover:text-white transition-colors">
                 {tech.name}
@@ -221,7 +151,6 @@ export default function HomeAboutSection() {
         </div>
       </BlurFade>
 
-      {/* More About Me Button */}
       <BlurFade delay={BLUR_FADE_DELAY * 7}>
         <div className="flex justify-center">
           <Link
