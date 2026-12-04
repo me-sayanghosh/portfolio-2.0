@@ -58,7 +58,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedSnippetIndex, setCopiedSnippetIndex] = useState<number | null>(null);
 
-  const blog = blogsData.find((b) => b.id === id || b.slug === id);
+  const blog = blogsData.find((b) => b.id === id);
 
   if (!blog) {
     notFound();

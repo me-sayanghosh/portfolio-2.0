@@ -20,7 +20,7 @@ export default async function Image({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const blog = blogsData.find((b) => b.id === id || b.slug === id);
+  const blog = blogsData.find((b) => b.id === id);
 
   const title = blog?.title || 'Engineering Blog | Sayan Ghosh';
   const tag = blog?.tags[0] || 'Software Engineering';
