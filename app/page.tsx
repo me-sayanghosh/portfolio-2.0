@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import HomeClient from './HomeClient';
-import { BASE_URL, buildBreadcrumbSchema } from '../src/lib/jsonLd';
+import { BASE_URL, createGraphJsonLd } from '../src/lib/jsonLd';
 
 export const metadata: Metadata = {
   title: {
@@ -38,8 +38,7 @@ export const metadata: Metadata = {
 };
 
 export default function HomeRoute() {
-  const homeJsonLd = {
-    '@context': 'https://schema.org',
+  const homeJsonLd = createGraphJsonLd({
     '@type': 'ProfilePage',
     '@id': `${BASE_URL}/#profile`,
     url: BASE_URL,
@@ -49,10 +48,7 @@ export default function HomeRoute() {
     mainEntity: {
       '@id': `${BASE_URL}/#person`,
     },
-    about: {
-      '@id': `${BASE_URL}/#person`,
-    },
-  };
+  });
 
   return (
     <>
