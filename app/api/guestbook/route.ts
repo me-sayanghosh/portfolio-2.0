@@ -4,15 +4,16 @@ import { authOptions } from '../../../src/lib/auth';
 import { connectToDatabase } from '../../../src/lib/mongodb';
 import GuestbookEntry from '../../../src/models/GuestbookEntry';
 
-// In-memory fallback if MONGODB_URI is not yet provided
-let memoryEntries: Array<{
+interface FallbackEntry {
   _id: string;
   name: string;
   email: string;
   image?: string;
   message: string;
   createdAt: string;
-}> = [];
+}
+
+let memoryEntries: FallbackEntry[] = [];
 
 export async function GET() {
   try {
@@ -25,13 +26,11 @@ export async function GET() {
       return NextResponse.json({ entries });
     }
 
-    // Return in-memory entries if MONGODB_URI is not yet configured
     return NextResponse.json({ entries: memoryEntries, isDemo: true });
-  } catch (error: any) {
-    console.error('Error fetching guestbook entries:', error);
+  } catch {
     return NextResponse.json(
-      { error: 'Failed to load guestbook entries', entries: memoryEntries, isDemo: true },
-      { status: 200 }
+      { error: 'Failed to load guestbook entries' },
+      { status: 500 }
     );
   }
 }
@@ -39,18 +38,19 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
+    const userEmail = session?.user?.email;
 
-    if (!session || !session.user || !session.user.email) {
+    if (!userEmail) {
       return NextResponse.json(
-        { error: 'You must be signed in with Google to leave a message.' },
+        { error: 'You must be signed in to leave a message.' },
         { status: 401 }
       );
     }
 
     const body = await req.json();
-    const message = body.message?.trim();
+    const message = typeof body?.message === 'string' ? body.message.trim() : '';
 
-    if (!message || message.length === 0) {
+    if (!message) {
       return NextResponse.json(
         { error: 'Message cannot be empty.' },
         { status: 400 }
@@ -64,34 +64,30 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const entryData = {
+      name: session.user.name || 'Anonymous',
+      email: userEmail,
+      image: session.user.image || '',
+      message,
+    };
+
     if (process.env.MONGODB_URI) {
       await connectToDatabase();
-      const newEntry = await GuestbookEntry.create({
-        name: session.user.name || 'Anonymous',
-        email: session.user.email,
-        image: session.user.image || '',
-        message,
-      });
-
+      const newEntry = await GuestbookEntry.create(entryData);
       return NextResponse.json({ success: true, entry: newEntry }, { status: 201 });
     }
 
-    // Fallback for development without MONGODB_URI set
-    const fallbackEntry = {
+    const fallbackEntry: FallbackEntry = {
       _id: `mem-${Date.now()}`,
-      name: session.user.name || 'Anonymous',
-      email: session.user.email,
-      image: session.user.image || '',
-      message,
+      ...entryData,
       createdAt: new Date().toISOString(),
     };
     memoryEntries.unshift(fallbackEntry);
 
     return NextResponse.json({ success: true, entry: fallbackEntry }, { status: 201 });
-  } catch (error: any) {
-    console.error('Error submitting guestbook entry:', error);
+  } catch {
     return NextResponse.json(
-      { error: error.message || 'Failed to submit message.' },
+      { error: 'Failed to submit message.' },
       { status: 500 }
     );
   }
@@ -100,22 +96,17 @@ export async function POST(req: NextRequest) {
 export async function DELETE(req: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
+    const userEmail = session?.user?.email;
 
-    if (!session || !session.user || !session.user.email) {
-      return NextResponse.json(
-        { error: 'Unauthorized' },
-        { status: 401 }
-      );
+    if (!userEmail) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
 
     if (!id) {
-      return NextResponse.json(
-        { error: 'Missing entry ID' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'Missing entry ID' }, { status: 400 });
     }
 
     if (process.env.MONGODB_URI) {
@@ -123,13 +114,10 @@ export async function DELETE(req: NextRequest) {
       const entry = await GuestbookEntry.findById(id);
 
       if (!entry) {
-        return NextResponse.json(
-          { error: 'Entry not found' },
-          { status: 404 }
-        );
+        return NextResponse.json({ error: 'Entry not found' }, { status: 404 });
       }
 
-      if (entry.email.toLowerCase() !== session.user.email.toLowerCase()) {
+      if (entry.email.toLowerCase() !== userEmail.toLowerCase()) {
         return NextResponse.json(
           { error: 'You are only allowed to delete your own messages.' },
           { status: 403 }
@@ -140,17 +128,13 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ success: true });
     }
 
-    // Fallback memory delete
+    const normalizedEmail = userEmail.toLowerCase();
     memoryEntries = memoryEntries.filter(
-      (e) => !(e._id === id && e.email.toLowerCase() === session.user.email!.toLowerCase())
+      (e) => !(e._id === id && e.email.toLowerCase() === normalizedEmail)
     );
 
     return NextResponse.json({ success: true });
-  } catch (error: any) {
-    console.error('Error deleting guestbook entry:', error);
-    return NextResponse.json(
-      { error: 'Failed to delete entry.' },
-      { status: 500 }
-    );
+  } catch {
+    return NextResponse.json({ error: 'Failed to delete entry.' }, { status: 500 });
   }
 }
