@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Trash2, Loader2, MessageSquare, Sparkles, X } from 'lucide-react';
 import GuestbookModal from './GuestbookModal';
 import { CloudShader } from '@/components/ui/cloud-shader';
-import { timeAgo } from '../../../lib/utils/timeAgo';
+import { timeAgo } from '../../../lib/utils';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
 
 interface Entry {
