@@ -1,38 +1,17 @@
 import type { Metadata } from 'next';
 import AboutClient from './AboutClient';
 import { BASE_URL, buildBreadcrumbSchema, createGraphJsonLd } from '../../src/lib/jsonLd';
+import { createPageMetadata } from '../../src/lib/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: 'About Me',
   description:
     'About Sayan Ghosh — Full-Stack Developer and AI Engineer based in Kalyani, India. Read about my engineering background, technical journey, tech stack, and values.',
-  alternates: {
-    canonical: `${BASE_URL}/about`,
-  },
-  openGraph: {
-    title: 'About Sayan Ghosh | Full-Stack & AI Engineer',
-    description:
-      'Learn more about Sayan Ghosh, his technical background, engineering journey, and core software stack.',
-    url: `${BASE_URL}/about`,
-    type: 'profile',
-    images: [
-      {
-        url: '/opengraph-image',
-        width: 1200,
-        height: 630,
-        alt: 'About Sayan Ghosh',
-        type: 'image/png',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'About Sayan Ghosh | Full-Stack & AI Engineer',
-    description:
-      'Learn more about Sayan Ghosh, his technical background, engineering journey, and core software stack.',
-    images: ['/twitter-image'],
-  },
-};
+  ogDescription:
+    'Learn more about Sayan Ghosh, his technical background, engineering journey, and core software stack.',
+  path: '/about',
+  ogType: 'profile',
+});
 
 export default function AboutRoute() {
   const aboutPage = {

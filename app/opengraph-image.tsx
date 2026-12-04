@@ -8,7 +8,7 @@ export const size = {
 };
 export const contentType = 'image/png';
 
-export default async function Image() {
+export default function Image() {
   return new ImageResponse(
     (
       <div
@@ -26,7 +26,6 @@ export default async function Image() {
           border: '1px solid rgba(255, 255, 255, 0.1)',
         }}
       >
-        {/* Top Header Pill */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
           <div
             style={{
@@ -57,7 +56,6 @@ export default async function Image() {
           </div>
         </div>
 
-        {/* Center Main Content */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <h1
             style={{
@@ -80,11 +78,10 @@ export default async function Image() {
               lineHeight: 1.4,
             }}
           >
-            Transforming complex problems into elegant, scalable solutions.
+            Full-stack software engineer building web apps, APIs, and AI tools.
           </p>
         </div>
 
-        {/* Bottom Tech Stack Tags */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
           <div style={{ display: 'flex', gap: '12px' }}>
             {['Next.js', 'React', 'TypeScript', 'Node.js', 'Python', 'AI Systems'].map((tech) => (

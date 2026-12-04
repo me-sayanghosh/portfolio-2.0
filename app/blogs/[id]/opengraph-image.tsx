@@ -26,6 +26,8 @@ export default async function Image({
   const tag = blog?.tags[0] || 'Software Engineering';
   const readTime = blog?.readTime || '5 min read';
   const date = blog?.date || '2026';
+  const authorName = blog?.author.name || 'Sayan Ghosh';
+  const authorRole = blog?.author.role || 'Full-Stack & AI Engineer';
 
   return new ImageResponse(
     (
@@ -45,7 +47,6 @@ export default async function Image({
           border: '1px solid rgba(255, 255, 255, 0.1)',
         }}
       >
-        {/* Top Badges */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <div
@@ -79,7 +80,6 @@ export default async function Image({
           </div>
         </div>
 
-        {/* Center: Blog Title */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <h1
             style={{
@@ -97,7 +97,6 @@ export default async function Image({
           </h1>
         </div>
 
-        {/* Bottom Author Row */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
             <div
@@ -118,8 +117,8 @@ export default async function Image({
               <span>SG</span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ fontSize: '18px', fontWeight: 700, color: '#f3f4f6' }}>Sayan Ghosh</span>
-              <span style={{ fontSize: '14px', color: '#9ca3af' }}>Full-Stack & AI Engineer</span>
+              <span style={{ fontSize: '18px', fontWeight: 700, color: '#f3f4f6' }}>{authorName}</span>
+              <span style={{ fontSize: '14px', color: '#9ca3af' }}>{authorRole}</span>
             </div>
           </div>
 

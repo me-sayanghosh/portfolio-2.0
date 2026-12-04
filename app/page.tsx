@@ -1,41 +1,23 @@
 import type { Metadata } from 'next';
 import HomeClient from './HomeClient';
 import { BASE_URL, createGraphJsonLd } from '../src/lib/jsonLd';
+import { createPageMetadata } from '../src/lib/metadata';
 
-export const metadata: Metadata = {
-  title: {
-    absolute: 'Sayan Ghosh | Full-Stack & AI Engineer',
-  },
+export const metadata: Metadata = createPageMetadata({
+  title: 'Sayan Ghosh',
+  absoluteTitle: 'Sayan Ghosh | Full-Stack & AI Engineer',
   description:
-    'Official portfolio of Sayan Ghosh — Full-Stack Developer, AI Enthusiast, and Open-Source Builder based in Kalyani, West Bengal. Building high-performance web apps, AI tools, and scalable distributed systems.',
-  alternates: {
-    canonical: BASE_URL,
+    'Official portfolio of Sayan Ghosh — Full-Stack Developer, AI Engineer, and Open-Source Builder based in Kalyani, West Bengal.',
+  ogDescription:
+    'Full-stack developer and AI engineer building web apps, APIs, and distributed systems in Kalyani, India.',
+  image: {
+    url: '/opengraph-image',
+    width: 1200,
+    height: 630,
+    alt: 'Sayan Ghosh - Full-Stack Developer & AI Engineer',
+    type: 'image/png',
   },
-  openGraph: {
-    title: 'Sayan Ghosh | Full-Stack Developer & AI Engineer',
-    description:
-      'Transforming complex problems into elegant, scalable solutions. Full-stack developer and AI builder based in Kalyani, India.',
-    url: BASE_URL,
-    siteName: 'Sayan Ghosh Portfolio',
-    type: 'website',
-    images: [
-      {
-        url: '/opengraph-image',
-        width: 1200,
-        height: 630,
-        alt: 'Sayan Ghosh - Full-Stack Developer & AI Engineer',
-        type: 'image/png',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Sayan Ghosh | Full-Stack Developer & AI Engineer',
-    description:
-      'Transforming complex problems into elegant, scalable solutions. Full-stack developer and AI builder based in Kalyani, India.',
-    images: ['/twitter-image'],
-  },
-};
+});
 
 export default function HomeRoute() {
   const homeJsonLd = createGraphJsonLd({

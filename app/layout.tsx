@@ -9,7 +9,7 @@ import RegisterSW from '../src/components/RegisterSW';
 import PWAInstallPrompt from '../src/components/PWAInstallPrompt';
 import { ThemeProvider } from '../src/components/ThemeProvider';
 import AuthProvider from '../src/components/AuthProvider';
-import { rootJsonLd } from '../src/lib/jsonLd';
+import { BASE_URL, rootJsonLd } from '../src/lib/jsonLd';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -36,12 +36,13 @@ const urbanist = Urbanist({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://thesayan.vercel.app'),
+  metadataBase: new URL(BASE_URL),
   title: {
     default: 'Sayan Ghosh | Full-Stack & AI Engineer',
     template: '%s | Sayan Ghosh',
   },
-  description: 'Personal portfolio of Sayan Ghosh — Full-Stack Developer, AI Enthusiast, and Open-Source Builder based in Kalyani, West Bengal. Transforming complex problems into elegant, scalable solutions.',
+  description:
+    'Personal portfolio of Sayan Ghosh — Full-Stack Developer, AI Engineer, and Open-Source Builder based in Kalyani, West Bengal.',
   keywords: [
     'Sayan Ghosh',
     'Sayan',
@@ -60,22 +61,23 @@ export const metadata: Metadata = {
     'HoopIt',
     'PrepDost',
   ],
-  authors: [{ name: 'Sayan Ghosh', url: 'https://thesayan.vercel.app' }],
+  authors: [{ name: 'Sayan Ghosh', url: BASE_URL }],
   creator: 'Sayan Ghosh',
   publisher: 'Sayan Ghosh',
   alternates: {
-    canonical: 'https://thesayan.vercel.app',
+    canonical: BASE_URL,
     types: {
-      'application/rss+xml': [{ url: 'https://thesayan.vercel.app/feed.xml', title: 'Sayan Ghosh — RSS Feed' }],
+      'application/rss+xml': [{ url: `${BASE_URL}/feed.xml`, title: 'Sayan Ghosh — RSS Feed' }],
     },
   },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://thesayan.vercel.app',
+    url: BASE_URL,
     siteName: 'Sayan Ghosh Portfolio',
     title: 'Sayan Ghosh | Full-Stack & AI Engineer',
-    description: 'Transforming complex problems into elegant, scalable solutions. Full-stack developer and AI builder based in Kalyani, India.',
+    description:
+      'Full-stack developer and AI engineer building web apps, APIs, and distributed systems in Kalyani, India.',
     images: [
       {
         url: '/opengraph-image',
@@ -89,15 +91,16 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Sayan Ghosh | Full-Stack & AI Engineer',
-    description: 'Transforming complex problems into elegant, scalable solutions. Full-stack developer and AI builder based in Kalyani, India.',
+    description:
+      'Full-stack developer and AI engineer building web apps, APIs, and distributed systems in Kalyani, India.',
     creator: '@SayanDev01',
-    images: ['/twitter-image'],
+    images: ['/opengraph-image'],
   },
   verification: {
-    google: process.env.GOOGLE_SITE_VERIFICATION || process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
-    yandex: process.env.YANDEX_VERIFICATION || process.env.NEXT_PUBLIC_YANDEX_VERIFICATION,
-    other: process.env.BING_VERIFICATION || process.env.NEXT_PUBLIC_BING_VERIFICATION
-      ? { 'msvalidate.01': (process.env.BING_VERIFICATION || process.env.NEXT_PUBLIC_BING_VERIFICATION)! }
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    yandex: process.env.YANDEX_VERIFICATION,
+    other: process.env.BING_VERIFICATION
+      ? { 'msvalidate.01': process.env.BING_VERIFICATION }
       : undefined,
   },
   category: 'technology',
@@ -152,7 +155,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(rootJsonLd) }}
         />
       </head>
-      <body className={`${plusJakartaSans.variable} ${bricolageGrotesque.variable} ${newsreader.variable} ${urbanist.variable} bg-[#fafafa] dark:bg-[#121212] text-neutral-900 dark:text-white transition-colors duration-300 min-h-screen font-sans antialiased selection:bg-amber-500/30 selection:text-amber-800 dark:selection:text-amber-200`}>
+      <body className={`${plusJakartaSans.variable} ${bricolageGrotesque.variable} ${newsreader.variable} ${urbanist.variable} transition-colors duration-300 min-h-screen font-sans antialiased selection:bg-amber-500/30 selection:text-amber-800 dark:selection:text-amber-200`}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <AuthProvider>
             <RegisterSW />

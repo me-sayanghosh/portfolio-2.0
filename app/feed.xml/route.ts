@@ -1,19 +1,25 @@
 import { NextResponse } from 'next/server';
 import { blogsData } from '../../src/features/blogs/data/blogsData';
+import { BASE_URL, personEntity } from '../../src/lib/jsonLd';
 
 export const dynamic = 'force-static';
-export const revalidate = 86400; // Cache 1 day
+export const revalidate = 86400;
+
+function getImageMimeType(path: string): string {
+  const lower = path.toLowerCase();
+  if (lower.endsWith('.png')) return 'image/png';
+  if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) return 'image/jpeg';
+  return 'image/webp';
+}
 
 export async function GET() {
-  const baseUrl = 'https://thesayan.vercel.app';
-
   const rssItems = blogsData
     .map((blog) => {
       const pubDate = new Date(blog.date).toUTCString();
-      const blogUrl = `${baseUrl}/blogs/${blog.id}`;
+      const blogUrl = `${BASE_URL}/blogs/${blog.id}`;
       const imageUrl = blog.coverImage.startsWith('http')
         ? blog.coverImage
-        : `${baseUrl}${blog.coverImage}`;
+        : `${BASE_URL}${blog.coverImage}`;
 
       return `    <item>
       <title><![CDATA[${blog.title}]]></title>
@@ -21,22 +27,24 @@ export async function GET() {
       <guid isPermaLink="true">${blogUrl}</guid>
       <description><![CDATA[${blog.excerpt}]]></description>
       <pubDate>${pubDate}</pubDate>
-      <author>sayanghosh1887@gmail.com (${blog.author.name})</author>
+      <author>${personEntity.email} (${blog.author.name})</author>
       ${blog.tags.map((tag) => `<category>${tag}</category>`).join('\n      ')}
-      <enclosure url="${imageUrl}" length="0" type="image/webp" />
+      <enclosure url="${imageUrl}" length="0" type="${getImageMimeType(blog.coverImage)}" />
     </item>`;
     })
     .join('\n');
+
+  const latestDate = blogsData[0]?.date ? new Date(blogsData[0].date).toUTCString() : new Date().toUTCString();
 
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Sayan Ghosh — Engineering Blogs &amp; Perspectives</title>
-    <link>${baseUrl}/blogs</link>
-    <description>Deep dives, technical architectures, and practical engineering lessons on Python, AI workflows, and modern web systems by Sayan Ghosh.</description>
+    <link>${BASE_URL}/blogs</link>
+    <description>Technical articles and engineering notes on Python, AI workflows, and web systems by Sayan Ghosh.</description>
     <language>en-us</language>
-    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
-    <atom:link href="${baseUrl}/feed.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>${latestDate}</lastBuildDate>
+    <atom:link href="${BASE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
 ${rssItems}
   </channel>
 </rss>`;
