@@ -1,12 +1,11 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTheme } from 'next-themes';
-import createGlobe from 'cobe';
-import { MapPin, SquareDashed } from 'lucide-react';
-
-// ─── 1. TECH ICONS FOR SKILLS CARD ──────────────────────────────────────────
+import createGlobe, { type COBEOptions, type Globe } from 'cobe';
+import { MapPin, Send, SquareDashed } from 'lucide-react';
+import type { ContributionDay } from '../../../../app/api/github/contributions/route';
 const TECH_ROW_1 = [
   {
     name: 'C++',
@@ -122,11 +121,7 @@ const TECH_ROW_2 = [
   },
   {
     name: 'Postman',
-    svg: (
-      <svg viewBox="0 0 24 24" className="w-9 h-9 fill-current" aria-label="Postman">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.5v-2h-2v2h2zm-1-3.5c-.55 0-1-.45-1-1V8c0-.55.45-1 1-1s1 .45 1 1v4c0 .55-.45 1-1 1z" />
-      </svg>
-    ),
+    svg: <Send className="w-8 h-8" strokeWidth={1.75} aria-label="Postman" />,
   },
   {
     name: 'Figma',
@@ -146,11 +141,24 @@ const TECH_ROW_2 = [
   },
 ];
 
-// ─── 2. LOCATION GLOBE COMPONENT (COBE) ──────────────────────────────────────
+function getGlobeTheme(isDark: boolean): Pick<
+  COBEOptions,
+  'dark' | 'mapBrightness' | 'baseColor' | 'markerColor' | 'glowColor'
+> {
+  return {
+    dark: isDark ? 1 : 0,
+    mapBrightness: isDark ? 4.8 : 3.4,
+    baseColor: isDark ? [0.12, 0.12, 0.14] : [1, 1, 1],
+    markerColor: isDark ? [1, 1, 1] : [0.15, 0.15, 0.15],
+    glowColor: isDark ? [0.15, 0.15, 0.18] : [0.93, 0.93, 0.96],
+  };
+}
+
 function InteractiveLocationGlobe() {
   const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const globeRef = useRef<Globe | null>(null);
   const pointerInteracting = useRef<number | null>(null);
   const pointerInteractionMovement = useRef(0);
 
@@ -159,18 +167,18 @@ function InteractiveLocationGlobe() {
   }, []);
 
   const isDark = mounted ? resolvedTheme !== 'light' : true;
+  const isDarkRef = useRef(isDark);
+  isDarkRef.current = isDark;
 
   useEffect(() => {
     let phi = 0.8;
     let width = 0;
-    let animFrame: number;
+    let animFrame = 0;
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     const onResize = () => {
-      if (canvas) {
-        width = canvas.offsetWidth;
-      }
+      width = canvas.offsetWidth;
     };
     window.addEventListener('resize', onResize);
     onResize();
@@ -181,45 +189,41 @@ function InteractiveLocationGlobe() {
       height: 700 * 2,
       phi: 0.8,
       theta: 0.28,
-      dark: isDark ? 1 : 0,
       diffuse: 1.2,
       mapSamples: 9000,
-      mapBrightness: isDark ? 4.8 : 3.4,
-      baseColor: isDark ? [0.12, 0.12, 0.14] : [1, 1, 1],
-      markerColor: isDark ? [1, 1, 1] : [0.15, 0.15, 0.15],
-      glowColor: isDark ? [0.15, 0.15, 0.18] : [0.93, 0.93, 0.96],
-      markers: [
-        // Kolkata, India coordinates
-        { location: [22.5726, 88.3639], size: 0.085 },
-      ],
+      markers: [{ location: [22.5726, 88.3639], size: 0.085 }],
+      ...getGlobeTheme(isDarkRef.current),
     });
+    globeRef.current = globe;
 
     let isVisible = false;
 
     const animate = () => {
       if (!isVisible) return;
-      if (!pointerInteracting.current) {
+      if (pointerInteracting.current === null) {
         phi += 0.0035;
       }
-      const currentPhi = phi + pointerInteractionMovement.current;
       globe.update({
-        phi: currentPhi,
+        phi: phi + pointerInteractionMovement.current,
         width: (width || 350) * 2,
         height: (width || 350) * 2,
       });
       animFrame = requestAnimationFrame(animate);
     };
 
-    const observer = new IntersectionObserver(([entry]) => {
-      const becameVisible = entry.isIntersecting;
-      if (becameVisible && !isVisible) {
-        isVisible = true;
-        animFrame = requestAnimationFrame(animate);
-      } else if (!becameVisible && isVisible) {
-        isVisible = false;
-        cancelAnimationFrame(animFrame);
-      }
-    }, { threshold: 0.05 });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const becameVisible = entry.isIntersecting;
+        if (becameVisible && !isVisible) {
+          isVisible = true;
+          animFrame = requestAnimationFrame(animate);
+        } else if (!becameVisible && isVisible) {
+          isVisible = false;
+          cancelAnimationFrame(animFrame);
+        }
+      },
+      { threshold: 0.05 }
+    );
 
     observer.observe(canvas);
 
@@ -227,8 +231,13 @@ function InteractiveLocationGlobe() {
       observer.disconnect();
       cancelAnimationFrame(animFrame);
       globe.destroy();
+      globeRef.current = null;
       window.removeEventListener('resize', onResize);
     };
+  }, []);
+
+  useEffect(() => {
+    globeRef.current?.update(getGlobeTheme(isDark));
   }, [isDark]);
 
   return (
@@ -250,7 +259,7 @@ function InteractiveLocationGlobe() {
       onPointerOut={() => {
         pointerInteracting.current = null;
       }}
-      onMouseMove={(e) => {
+      onPointerMove={(e) => {
         if (pointerInteracting.current !== null) {
           const delta = e.clientX - pointerInteracting.current;
           pointerInteractionMovement.current = delta * 0.005;
@@ -259,30 +268,18 @@ function InteractiveLocationGlobe() {
     >
       <canvas
         ref={canvasRef}
-        style={{
-          width: '100%',
-          height: '100%',
-          maxWidth: '100%',
-          aspectRatio: '1/1',
-        }}
+        className="w-full h-full max-w-full aspect-square"
       />
     </div>
   );
 }
 
-// ─── 3. GITHUB CONTRIBUTIONS CALENDAR COMPONENT ─────────────────────────────
-interface ContributionDay {
-  date: string;
-  count: number;
-  level: number;
-}
-
 const COLOR_LEVELS = [
-  'bg-[#ebedf0] dark:bg-[#161b22] border border-neutral-300/40 dark:border-white/[0.04]', // Level 0 (Empty)
-  'bg-[#9be9a8] dark:bg-[#0e4429]',                                                      // Level 1
-  'bg-[#40c463] dark:bg-[#006d32]',                                                      // Level 2
-  'bg-[#30a14e] dark:bg-[#26a641]',                                                      // Level 3
-  'bg-[#216e39] dark:bg-[#39d353]',                                                      // Level 4 (High)
+  'bg-[#ebedf0] dark:bg-[#161b22] border border-neutral-300/40 dark:border-white/[0.04]',
+  'bg-[#9be9a8] dark:bg-[#0e4429]',
+  'bg-[#40c463] dark:bg-[#006d32]',
+  'bg-[#30a14e] dark:bg-[#26a641]',
+  'bg-[#216e39] dark:bg-[#39d353]',
 ];
 
 function formatContributionDate(dateStr: string): string {
@@ -311,6 +308,7 @@ export default function AboutBentoAndCommitsSection() {
   const [contributions, setContributions] = useState<ContributionDay[]>([]);
   const [totalContributions, setTotalContributions] = useState<number | null>(null);
   const [selectedYear, setSelectedYear] = useState<string>('last');
+  const [retryKey, setRetryKey] = useState(0);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [hoveredCell, setHoveredCell] = useState<HoveredCellInfo | null>(null);
@@ -332,7 +330,6 @@ export default function AboutBentoAndCommitsSection() {
     setIsLoading(true);
     setError(null);
 
-    // Fetch dynamic contributions via server-side cached API route
     fetch(`/api/github/contributions?username=me-sayanghosh&year=${selectedYear}`)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP error ${res.status}`);
@@ -347,9 +344,8 @@ export default function AboutBentoAndCommitsSection() {
           setError(data?.error || 'Failed to load GitHub activity');
         }
       })
-      .catch((err) => {
+      .catch(() => {
         if (!isMounted) return;
-        console.error('GitHub contributions fetch failed:', err);
         setError('Unable to load GitHub contributions right now');
       })
       .finally(() => {
@@ -359,15 +355,16 @@ export default function AboutBentoAndCommitsSection() {
     return () => {
       isMounted = false;
     };
-  }, [selectedYear]);
+  }, [selectedYear, retryKey]);
 
-  // Split contributions into columns of 7 days (weeks)
-  const weeks: ContributionDay[][] = [];
-  for (let i = 0; i < contributions.length; i += 7) {
-    weeks.push(contributions.slice(i, i + 7));
-  }
+  const weeks = useMemo(() => {
+    const grouped: ContributionDay[][] = [];
+    for (let i = 0; i < contributions.length; i += 7) {
+      grouped.push(contributions.slice(i, i + 7));
+    }
+    return grouped;
+  }, [contributions]);
 
-  // Calculate month labels aligned to week columns
   const monthLabels = useMemo(() => {
     if (!weeks.length) return [];
     const labels: { month: string; colIndex: number }[] = [];
@@ -391,11 +388,8 @@ export default function AboutBentoAndCommitsSection() {
 
   return (
     <div className="pt-8 pb-4 space-y-10">
-      {/* ─── ROW 1: BENTO CARDS ("I'm here" + "Skills") ───────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {/* Card 1: "I'm here" with Cobe 3D Globe */}
         <div className="relative overflow-hidden rounded-2xl bg-white dark:bg-[#121212] border border-neutral-200/80 dark:border-white/10 p-5 h-[230px] sm:h-[250px] flex flex-col justify-between group shadow-[0_2px_12px_rgba(0,0,0,0.04)] dark:shadow-lg transition-colors">
-          {/* Card Header */}
           <div className="relative z-10 flex flex-col">
             <h3 className="font-bold tracking-tight text-neutral-900 dark:text-white text-base sm:text-lg flex items-center gap-2">
               <MapPin className="h-4 w-4 text-neutral-500 dark:text-zinc-400" />
@@ -406,13 +400,10 @@ export default function AboutBentoAndCommitsSection() {
             </p>
           </div>
 
-          {/* Interactive Dotted 3D Globe with Pinpoint Beacon */}
           <InteractiveLocationGlobe />
         </div>
 
-        {/* Card 2: "Skills" with Scrolling Marquee Rows */}
         <div className="relative overflow-hidden rounded-2xl bg-white dark:bg-[#121212] border border-neutral-200/80 dark:border-white/10 p-5 h-[230px] sm:h-[250px] flex flex-col justify-between group shadow-[0_2px_12px_rgba(0,0,0,0.04)] dark:shadow-lg transition-colors">
-          {/* Card Header */}
           <div className="relative z-10 flex flex-col mb-2">
             <h3 className="font-bold tracking-tight text-neutral-900 dark:text-white text-base sm:text-lg flex items-center gap-2">
               <SquareDashed className="h-4 w-4 text-blue-500" />
@@ -423,26 +414,23 @@ export default function AboutBentoAndCommitsSection() {
             </p>
           </div>
 
-          {/* Scrolling Marquee Rows */}
           <div className="relative flex flex-col justify-center gap-4 py-2 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
-            {/* Row 1: Marquee Left */}
             <div className="flex w-max gap-6 animate-[marquee_22s_linear_infinite] group-hover:[animation-play-state:paused] text-neutral-800 dark:text-white/85 transition-colors">
               {[...TECH_ROW_1, ...TECH_ROW_1].map((tech, idx) => (
                 <div
                   key={`row1-${tech.name}-${idx}`}
-                  className="flex items-center justify-center shrink-0 hover:scale-115 transition-transform duration-200 cursor-pointer"
+                  className="flex items-center justify-center shrink-0 hover:scale-[1.15] transition-transform duration-200 cursor-pointer"
                 >
                   {tech.svg}
                 </div>
               ))}
             </div>
 
-            {/* Row 2: Marquee Right */}
             <div className="flex w-max gap-6 animate-[marquee_24s_linear_infinite_reverse] group-hover:[animation-play-state:paused] text-neutral-800 dark:text-white/85 transition-colors">
               {[...TECH_ROW_2, ...TECH_ROW_2].map((tech, idx) => (
                 <div
                   key={`row2-${tech.name}-${idx}`}
-                  className="flex items-center justify-center shrink-0 hover:scale-115 transition-transform duration-200 cursor-pointer"
+                  className="flex items-center justify-center shrink-0 hover:scale-[1.15] transition-transform duration-200 cursor-pointer"
                 >
                   {tech.svg}
                 </div>
@@ -452,15 +440,12 @@ export default function AboutBentoAndCommitsSection() {
         </div>
       </div>
 
-      {/* ─── ROW 2: "Commits Over Claims ." WITH GITHUB HEATMAP ──────────── */}
       <section className="space-y-4">
-        {/* Title & Dynamic Year Switcher */}
         <div className="flex items-center justify-between gap-3">
           <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-neutral-900 dark:text-white flex items-baseline gap-1">
             Commits Over Claims<span className="text-amber-500">.</span>
           </h2>
 
-          {/* Interactive Year Selector (Hidden on mobile) */}
           <div className="hidden sm:flex items-center gap-0.5 bg-neutral-100 dark:bg-white/[0.04] p-0.5 rounded-lg border border-black/5 dark:border-white/10">
             {[
               { id: 'last', label: 'Last Year' },
@@ -483,14 +468,12 @@ export default function AboutBentoAndCommitsSection() {
           </div>
         </div>
 
-        {/* Slideable Heatmap: ONLY the heatmap (month labels + grid) is slideable on mobile */}
         <div className="relative w-full overflow-hidden">
           <div
             className="w-full overflow-x-auto pb-2 pt-1 touch-pan-x [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
             onScroll={() => setHoveredCell(null)}
           >
             <div className="min-w-[650px] sm:min-w-[700px] md:min-w-full flex flex-col gap-2">
-              {/* Month Labels Aligned With Starting Columns */}
               <div className="relative h-4 w-full select-none text-[11px] sm:text-xs text-neutral-600 dark:text-neutral-400 font-sans font-medium">
                 {monthLabels.map(({ month, colIndex }) => (
                   <span
@@ -505,13 +488,12 @@ export default function AboutBentoAndCommitsSection() {
                 ))}
               </div>
 
-              {/* 53 Columns Grid Spanning Full Width (Matching Bento Cards) */}
               {error && !weeks.length ? (
                 <div className="flex items-center justify-center py-10 text-xs text-neutral-500 dark:text-neutral-400">
                   <span>{error}</span>
                   <button
                     type="button"
-                    onClick={() => setSelectedYear((y) => (y === 'last' ? 'last' : 'last'))}
+                    onClick={() => setRetryKey((k) => k + 1)}
                     className="ml-3 px-2.5 py-1 text-xs rounded-md bg-neutral-100 dark:bg-white/10 hover:bg-neutral-200 dark:hover:bg-white/20 text-neutral-700 dark:text-white transition-colors cursor-pointer"
                   >
                     Retry
@@ -573,7 +555,6 @@ export default function AboutBentoAndCommitsSection() {
           </div>
         </div>
 
-        {/* Footer Summary & Legend (STATIC, NOT slideable, stays visible across mobile screen) */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-[13px] font-sans pt-1 text-neutral-600 dark:text-neutral-400 select-none w-full">
           <span className="font-medium text-neutral-900 dark:text-white/90">
             {totalContributions !== null
@@ -583,7 +564,6 @@ export default function AboutBentoAndCommitsSection() {
               : 'Loading contributions...'}
           </span>
 
-          {/* Less / More Legend */}
           <div className="flex items-center gap-1.5 text-xs text-neutral-600 dark:text-neutral-400">
             <span>Less</span>
             {COLOR_LEVELS.map((cls, idx) => (
@@ -596,12 +576,11 @@ export default function AboutBentoAndCommitsSection() {
           </div>
         </div>
 
-        {/* Floating Tooltip via Portal (Never clipped by container or overflow) */}
         {mounted && hoveredCell && createPortal(
           (() => {
             const isFlipped = hoveredCell.top < 65;
             const halfWidth = 125;
-            const windowW = typeof window !== 'undefined' ? window.innerWidth : 1000;
+            const windowW = window.innerWidth;
             const safeLeft = Math.max(halfWidth + 12, Math.min(hoveredCell.x, windowW - halfWidth - 12));
             const arrowOffset = Math.max(-halfWidth + 24, Math.min(halfWidth - 24, hoveredCell.x - safeLeft));
 
