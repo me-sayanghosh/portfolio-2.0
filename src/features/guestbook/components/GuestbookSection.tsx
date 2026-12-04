@@ -2,9 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Trash2, Loader2, MessageSquare, Sparkles, X } from 'lucide-react';
-import GuestbookModal from './GuestbookModal';
+import { Trash2, Loader2, MessageSquare, X } from 'lucide-react';
+import GuestbookModal, { DialogShell } from './GuestbookModal';
 import { CloudShader } from '@/components/ui/cloud-shader';
 import { timeAgo } from '../../../lib/utils';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
@@ -29,7 +28,6 @@ export default function GuestbookSection() {
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  // Fetch entries
   const fetchEntries = async () => {
     try {
       const res = await fetch('/api/guestbook');
@@ -37,8 +35,8 @@ export default function GuestbookSection() {
       if (data.entries) {
         setEntries(data.entries);
       }
-    } catch (err) {
-      console.error('Failed to load guestbook entries:', err);
+    } catch {
+      // keep empty state on network error
     } finally {
       setIsLoading(false);
     }
@@ -48,7 +46,6 @@ export default function GuestbookSection() {
     fetchEntries();
   }, []);
 
-  // Submit message
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!messageText.trim() || isSubmitting) return;
@@ -74,14 +71,15 @@ export default function GuestbookSection() {
         setMessageText('');
         setIsMessageModalOpen(false);
       }
-    } catch (err: any) {
-      setErrorMessage(err.message || 'Something went wrong. Please try again.');
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error ? err.message : 'Something went wrong. Please try again.'
+      );
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  // Delete message
   const handleDelete = async (id: string) => {
     if (deletingId) return;
     setDeletingId(id);
@@ -95,10 +93,10 @@ export default function GuestbookSection() {
         setEntries((prev) => prev.filter((entry) => entry._id !== id));
       } else {
         const data = await res.json();
-        alert(data.error || 'Failed to delete message');
+        setErrorMessage(data.error || 'Failed to delete message');
       }
-    } catch (err) {
-      console.error('Error deleting entry:', err);
+    } catch {
+      setErrorMessage('Failed to delete message');
     } finally {
       setDeletingId(null);
     }
@@ -106,21 +104,15 @@ export default function GuestbookSection() {
 
   return (
     <div className="space-y-8 mt-4">
-      {/* ─── Artistic Quote Banner with Cloud Shader & Rotating Circular Badge ─── */}
       <BlurFade delay={BLUR_FADE_DELAY * 1}>
-        <div className="keep-dark relative overflow-hidden rounded-2xl h-48 sm:h-60 border border-zinc-200/80 dark:border-white/10 shadow-xl flex items-center justify-center p-6 text-center select-none group">
-          {/* Aceternity Cloud Shader Background */}
+        <div className="keep-dark relative overflow-hidden rounded-2xl h-48 sm:h-60 border border-zinc-200/80 dark:border-white/10 shadow-xl flex items-center justify-center p-6 text-center select-none">
           <CloudShader className="absolute inset-0 w-full h-full min-h-0 pointer-events-none" speed={1} count={6} />
-
-          {/* Subtle Overlay Vignette for Text Contrast & Depth */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-black/25 pointer-events-none" />
 
-          {/* Centered Atmospheric Serif Quote */}
           <h2 className="relative z-10 font-serif italic text-2xl sm:text-3xl md:text-4xl text-white tracking-tight max-w-lg leading-snug drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
             &ldquo;Write something. Future me will smile.&rdquo;
           </h2>
 
-          {/* Rotating Circular Stamp Badge in Bottom Right Corner */}
           <div className="absolute -bottom-7 -right-7 sm:-bottom-8 sm:-right-8 w-28 h-28 sm:w-32 sm:h-32 pointer-events-none z-10 flex items-center justify-center">
             <svg
               className="w-full h-full animate-[spin_14s_linear_infinite]"
@@ -141,7 +133,6 @@ export default function GuestbookSection() {
         </div>
       </BlurFade>
 
-      {/* ─── Auth Action Area: Sign In or Leave a message ─── */}
       <BlurFade delay={BLUR_FADE_DELAY * 2}>
         <div className="pt-1">
           {status === 'loading' ? (
@@ -150,7 +141,6 @@ export default function GuestbookSection() {
               <span>Checking authentication...</span>
             </div>
           ) : status !== 'authenticated' || !session ? (
-            /* Logged-out State: Sign in button */
             <div className="flex items-center gap-3">
               <button
                 type="button"
@@ -164,7 +154,6 @@ export default function GuestbookSection() {
               </span>
             </div>
           ) : (
-            /* Logged-in State: Leave a message button */
             <div className="flex items-center gap-3">
               <button
                 type="button"
@@ -181,7 +170,6 @@ export default function GuestbookSection() {
         </div>
       </BlurFade>
 
-      {/* ─── Recent Messages List ─── */}
       <div className="space-y-6 mt-8 sm:mt-10">
         <BlurFade delay={BLUR_FADE_DELAY * 3}>
           <h2 className="text-2xl sm:text-3xl font-serif font-normal tracking-tight text-zinc-900 dark:text-zinc-200">
@@ -190,7 +178,6 @@ export default function GuestbookSection() {
         </BlurFade>
 
         {isLoading ? (
-          /* Loading Skeletons */
           <div className="divide-y divide-zinc-200 dark:divide-zinc-800">
             {[1, 2, 3].map((i) => (
               <div key={i} className="py-4 flex gap-4 animate-pulse">
@@ -203,7 +190,6 @@ export default function GuestbookSection() {
             ))}
           </div>
         ) : entries.length === 0 ? (
-          /* Empty State */
           <BlurFade delay={BLUR_FADE_DELAY * 4}>
             <div className="p-8 text-center rounded-2xl border border-dashed border-zinc-300 dark:border-white/10 text-zinc-500 dark:text-zinc-400">
               <MessageSquare className="w-8 h-8 mx-auto mb-2 text-zinc-400" />
@@ -212,7 +198,6 @@ export default function GuestbookSection() {
             </div>
           </BlurFade>
         ) : (
-          /* Messages List */
           <div className="divide-y divide-zinc-200 dark:divide-zinc-800/80">
             {entries.map((entry, index) => {
               const isOwner =
@@ -224,7 +209,6 @@ export default function GuestbookSection() {
                 <BlurFade key={entry._id} delay={BLUR_FADE_DELAY * 3 + index * 0.04}>
                   <div className="py-4 flex justify-between items-start gap-4 group hover:bg-white/[0.02] transition-colors rounded-lg px-2">
                     <div className="flex gap-3.5 sm:gap-4 flex-1 min-w-0">
-                      {/* User Avatar */}
                       {entry.image ? (
                         <img
                           src={entry.image}
@@ -237,7 +221,6 @@ export default function GuestbookSection() {
                         </div>
                       )}
 
-                      {/* Content */}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2.5 flex-wrap">
                           <span className="font-semibold text-sm text-zinc-900 dark:text-white">
@@ -253,7 +236,6 @@ export default function GuestbookSection() {
                       </div>
                     </div>
 
-                    {/* Delete Button (Owner Only) */}
                     {isOwner && (
                       <button
                         type="button"
@@ -278,77 +260,55 @@ export default function GuestbookSection() {
         )}
       </div>
 
-      {/* ─── Leave a Message Modal Dialog (Image 3) ─── */}
-      <AnimatePresence>
-        {isMessageModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            {/* Backdrop */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsMessageModalOpen(false)}
-              className="fixed inset-0 bg-black/75 backdrop-blur-sm"
+      <DialogShell
+        isOpen={isMessageModalOpen}
+        onClose={() => setIsMessageModalOpen(false)}
+        cardClassName="max-w-sm sm:max-w-md rounded-2xl bg-white dark:bg-[#141416] border border-zinc-200 dark:border-zinc-800 p-6"
+      >
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white font-sans">
+            Write Something Nice :3
+          </h2>
+          <button
+            type="button"
+            onClick={() => setIsMessageModalOpen(false)}
+            aria-label="Close dialog"
+            className="p-1 rounded-lg text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <textarea
+              id="modal-guestbook-message"
+              value={messageText}
+              onChange={(e) => setMessageText(e.target.value)}
+              placeholder="Leave a message..."
+              rows={4}
+              maxLength={500}
+              required
+              disabled={isSubmitting}
+              className="w-full rounded-xl bg-zinc-50 dark:bg-[#1e1e22] border border-zinc-200 dark:border-zinc-700/80 p-3.5 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50 dark:focus:border-zinc-500 transition-all resize-none"
             />
-
-            {/* Dialog Card */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="relative w-full max-w-sm sm:max-w-md rounded-2xl bg-white dark:bg-[#141416] border border-zinc-200 dark:border-zinc-800 shadow-2xl p-6 z-10"
-            >
-              {/* Header with Title & Close Icon */}
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white font-sans">
-                  Write Something Nice :3
-                </h2>
-                <button
-                  type="button"
-                  onClick={() => setIsMessageModalOpen(false)}
-                  aria-label="Close dialog"
-                  className="p-1 rounded-lg text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              {/* Form */}
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <textarea
-                    id="modal-guestbook-message"
-                    value={messageText}
-                    onChange={(e) => setMessageText(e.target.value)}
-                    placeholder="Leave a message..."
-                    rows={4}
-                    maxLength={500}
-                    required
-                    disabled={isSubmitting}
-                    className="w-full rounded-xl bg-zinc-50 dark:bg-[#1e1e22] border border-zinc-200 dark:border-zinc-700/80 p-3.5 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50 dark:focus:border-zinc-500 transition-all resize-none"
-                  />
-                </div>
-
-                {errorMessage && (
-                  <p className="text-xs text-red-500 font-medium">{errorMessage}</p>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting || !messageText.trim()}
-                  className="keep-dark inline-flex items-center justify-center gap-2 px-5 py-2 rounded-lg text-sm font-medium bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-[#52525b] dark:hover:bg-[#5f5f69] transition-colors disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
-                >
-                  {isSubmitting && <Loader2 className="w-4 h-4 animate-spin text-white" />}
-                  <span className="text-white">Sign</span>
-                </button>
-              </form>
-            </motion.div>
           </div>
-        )}
-      </AnimatePresence>
 
-      {/* ─── Sign In Dialog Modal ─── */}
+          {errorMessage && (
+            <p className="text-xs text-red-500 font-medium">{errorMessage}</p>
+          )}
+
+          <button
+            type="submit"
+            disabled={isSubmitting || !messageText.trim()}
+            className="keep-dark inline-flex items-center justify-center gap-2 px-5 py-2 rounded-lg text-sm font-medium bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-[#52525b] dark:hover:bg-[#5f5f69] transition-colors disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+          >
+            {isSubmitting && <Loader2 className="w-4 h-4 animate-spin text-white" />}
+            <span className="text-white">Sign</span>
+          </button>
+        </form>
+      </DialogShell>
+
       <GuestbookModal
         isOpen={isSignInModalOpen}
         onClose={() => setIsSignInModalOpen(false)}
