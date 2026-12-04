@@ -15,37 +15,35 @@ const STATIC_ASSETS = [
   '/assets/devdotcommunity-logo.webp'
 ];
 
-// Install Event: Cache app shell
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      console.log('[SW] Pre-caching static assets');
-      return cache.addAll(STATIC_ASSETS);
-    }).then(() => self.skipWaiting())
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        Promise.allSettled(STATIC_ASSETS.map((asset) => cache.add(asset)))
+      )
+      .then(() => self.skipWaiting())
   );
 });
 
-// Activate Event: Cleanup stale caches
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cache) => {
-          if (cache !== CACHE_NAME) {
-            console.log('[SW] Deleting old cache:', cache);
-            return caches.delete(cache);
-          }
-        })
-      );
-    }).then(() => self.clients.claim())
+    caches
+      .keys()
+      .then((cacheNames) =>
+        Promise.all(
+          cacheNames
+            .filter((cache) => cache !== CACHE_NAME)
+            .map((cache) => caches.delete(cache))
+        )
+      )
+      .then(() => self.clients.claim())
   );
 });
 
-// Fetch Event: Stale-While-Revalidate for images/static, Network-First for HTML
 self.addEventListener('fetch', (event) => {
   const { request } = event;
 
-  // Ignore non-GET requests, extension requests, or Next.js dev/HMR assets
   if (
     request.method !== 'GET' ||
     !request.url.startsWith('http') ||
@@ -55,37 +53,39 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Handle navigation (HTML pages) - Network First, fallback to cache
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
         .then((response) => {
           const responseClone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
+          caches
+            .open(CACHE_NAME)
+            .then((cache) => cache.put(request, responseClone))
+            .catch(() => {});
           return response;
         })
-        .catch(() => {
-          return caches.match(request).then((cachedResponse) => {
-            if (cachedResponse) return cachedResponse;
-            return caches.match('/');
-          });
+        .catch(async () => {
+          const cachedResponse = await caches.match(request);
+          return cachedResponse || (await caches.match('/')) || Response.error();
         })
     );
     return;
   }
 
-  // Handle static assets & images - Stale While Revalidate
   event.respondWith(
     caches.match(request).then((cachedResponse) => {
       const fetchPromise = fetch(request)
         .then((networkResponse) => {
           if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
             const responseClone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
+            caches
+              .open(CACHE_NAME)
+              .then((cache) => cache.put(request, responseClone))
+              .catch(() => {});
           }
           return networkResponse;
         })
-        .catch(() => cachedResponse);
+        .catch(() => cachedResponse || Response.error());
 
       return cachedResponse || fetchPromise;
     })

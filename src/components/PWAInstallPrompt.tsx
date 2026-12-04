@@ -15,23 +15,22 @@ export default function PWAInstallPrompt() {
   const [isInstalled, setIsInstalled] = useState(false);
 
   useEffect(() => {
-    // Check if already in standalone app mode
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone;
+    const isStandalone =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
     if (isStandalone) {
       setIsInstalled(true);
       return;
     }
 
-    // Handle beforeinstallprompt event
+    let promptTimer: ReturnType<typeof setTimeout> | undefined;
+
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
 
-      // Check if user previously dismissed in this session
-      const isDismissed = sessionStorage.getItem('pwa_prompt_dismissed');
-      if (!isDismissed) {
-        // Small delay to allow page load before showing prompt
-        setTimeout(() => setShowPrompt(true), 3000);
+      if (!sessionStorage.getItem('pwa_prompt_dismissed')) {
+        promptTimer = setTimeout(() => setShowPrompt(true), 3000);
       }
     };
 
@@ -39,13 +38,13 @@ export default function PWAInstallPrompt() {
       setIsInstalled(true);
       setShowPrompt(false);
       setDeferredPrompt(null);
-      console.log('[PWA] Application successfully installed');
     };
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
     window.addEventListener('appinstalled', handleAppInstalled);
 
     return () => {
+      if (promptTimer) clearTimeout(promptTimer);
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
       window.removeEventListener('appinstalled', handleAppInstalled);
     };
@@ -54,11 +53,8 @@ export default function PWAInstallPrompt() {
   const handleInstallClick = async () => {
     if (!deferredPrompt) return;
 
-    // Show the native browser install prompt
     await deferredPrompt.prompt();
-
-    const { outcome } = await deferredPrompt.userChoice;
-    console.log(`[PWA] Installation outcome: ${outcome}`);
+    await deferredPrompt.userChoice;
 
     setDeferredPrompt(null);
     setShowPrompt(false);
@@ -69,13 +65,12 @@ export default function PWAInstallPrompt() {
     sessionStorage.setItem('pwa_prompt_dismissed', 'true');
   };
 
-  if (isInstalled || !showPrompt || !deferredPrompt) {
-    return null;
-  }
+  const isVisible = !isInstalled && showPrompt && Boolean(deferredPrompt);
 
   return (
     <AnimatePresence>
-      <motion.div
+      {isVisible && (
+        <motion.div
         initial={{ opacity: 0, y: 50, scale: 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 30, scale: 0.95 }}
@@ -93,7 +88,7 @@ export default function PWAInstallPrompt() {
               Install Portfolio App
             </h3>
             <p className="text-xs text-neutral-300 mt-1 leading-relaxed">
-              Install Sayan&apos;s portfolio for fast offline access and an app-like experience.
+              Add this portfolio to your home screen for quick offline access.
             </p>
 
             <div className="mt-3 flex items-center gap-2">
@@ -122,6 +117,7 @@ export default function PWAInstallPrompt() {
           </button>
         </div>
       </motion.div>
+      )}
     </AnimatePresence>
   );
 }
