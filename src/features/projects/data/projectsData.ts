@@ -13,9 +13,7 @@ export interface Project {
   id: string;
   title: string;
   tag: string;
-  tagBg: string;
   subtitle: string;
-  bannerBg: string;
   bannerImg: string;
   logoImg?: string;
   icon: string;
@@ -34,16 +32,14 @@ export const projectsData: Project[] = [
     id: 'droptalk',
     title: 'DropTalk',
     tag: 'web',
-    tagBg: 'bg-blue-600 text-white font-bold',
-    subtitle: 'A high-velocity real-time encrypted chat workspace with E2EE, AI copilot, threaded replies, and presence mapping.',
-    bannerBg: 'from-[#1D4ED8] to-[#1E3A8A]',
+    subtitle: 'Real-time encrypted chat workspace with E2EE, AI summaries, threaded replies, and presence mapping.',
     bannerImg: '/assets/droptalk-banner.webp',
     logoImg: '/assets/droptalk-logo.webp',
     icon: '💬',
     tags: ['React', 'Vite', 'Node.js', 'Express', 'Socket.IO', 'MongoDB', 'Redis', 'Gemini AI', 'JWT', 'WebCrypto API'],
     overview: 'DropTalk is a feature-based modular real-time chat application engineered with React (Vite), Node.js (Express), Socket.IO, MongoDB, and Redis. It delivers end-to-end RSA/AES encryption, instant WebSocket broadcasts, AI-powered summaries & suggestions via Gemini, threaded replies, real-time presence mapping, role-based moderation, and offline message queueing.',
     features: [
-      'E2EE RSA-OAEP Encryption: Client-side key generation with server-side public key distribution — zero plaintext on the wire.',
+      'E2EE RSA-OAEP Encryption: Client-side key generation with server-side public key distribution so no plaintext crosses the wire.',
       'Real-Time Socket Sync: Instant WebSocket broadcasts via Socket.IO with Redis adapter for multi-instance scaling.',
       'Gemini AI Copilot: AI-powered conversation summaries and smart reply suggestions powered by Google Gemini.',
       'Threaded Replies & Read Receipts: Full thread support with delivery and read receipt tracking.',
@@ -76,14 +72,12 @@ export const projectsData: Project[] = [
     id: 'hoopit',
     title: 'Hoopit',
     tag: 'web',
-    tagBg: 'bg-purple-600 text-white font-bold',
     subtitle: 'A full-stack URL shortener with real-time analytics, folder organization, and geolocation tracking.',
-    bannerBg: 'from-[#EA580C] to-[#C2410C]',
     bannerImg: '/assets/hoopit-banner.webp',
     logoImg: '/assets/hoopit-logo.webp',
     icon: '🔗',
     tags: ['Node.js', 'Express', 'React 19', 'Vite', 'MongoDB', 'Mongoose', 'JWT', 'geoip-lite', 'Leaflet', 'Tailwind CSS'],
-    overview: 'Hoopit combines a Node.js + Express backend with a React + Vite frontend to turn long, unwieldy URLs into clean, shareable links — while giving you a full analytics dashboard to track clicks, devices, browsers, referrers, and geolocation in real time.',
+    overview: 'Hoopit combines a Node.js + Express backend with a React + Vite frontend to turn long, unwieldy URLs into clean, shareable links, backed by an analytics dashboard tracking clicks, devices, browsers, referrers, and geolocation in real time.',
     features: [
       'Shorten & Custom Aliases: Turn long URLs into clean links with optional custom alias support.',
       'Folder Organization: Group links into structured folders for easy management.',
@@ -117,9 +111,7 @@ export const projectsData: Project[] = [
     id: 'prepdost',
     title: 'PrepDost',
     tag: 'web',
-    tagBg: 'bg-purple-600 text-white font-bold',
     subtitle: 'AI-powered interview preparation platform built with MERN + Gemini AI.',
-    bannerBg: 'from-[#F59E0B] to-[#D97706]',
     bannerImg: '/assets/prepdost-banner.webp',
     logoImg: '/assets/prepdost-logo.webp',
     icon: '🎓',
@@ -157,9 +149,7 @@ export const projectsData: Project[] = [
     id: 'codereviewer-ai',
     title: 'CodeReviewer AI',
     tag: 'Developer Tools',
-    tagBg: 'bg-white/20 text-white font-medium',
     subtitle: 'Full-stack AI code review web app that analyzes submitted code and returns structured feedback with verdicts, scores, and refactored code.',
-    bannerBg: 'from-[#E11D48] to-[#BE123C]',
     bannerImg: '/assets/codereviewer-banner.webp',
     logoImg: '/assets/codereviewer-logo.webp',
     icon: '🤖',
@@ -192,9 +182,7 @@ export const projectsData: Project[] = [
     id: 'veritas-weather',
     title: 'Veritas AI Weather Engine',
     tag: 'Analytics',
-    tagBg: 'bg-slate-700/80 text-white font-medium',
-    subtitle: 'Engineered a weather forecasting engine displaying complex meteorological datasets.',
-    bannerBg: 'from-[#1E293B] to-[#0F172A]',
+    subtitle: 'Interactive weather forecast dashboard with 7-day charts and atmospheric metrics.',
     bannerImg: '/assets/b91090124f830732de45724a6f591436543ed934.webp',
     icon: '🌧️',
     tags: ['React', 'Chart.js', 'Framer Motion', 'TailwindCSS'],
