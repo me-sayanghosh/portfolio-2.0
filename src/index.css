@@ -2,28 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #fafafa;
-  --foreground: #09090b;
-  --card: #ffffff;
-  --card-foreground: #09090b;
-  --border: #e4e4e7;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --accent: #f4f4f5;
-}
-
-.dark {
-  --background: #121212;
-  --foreground: #fafafa;
-  --card: #18181b;
-  --card-foreground: #fafafa;
-  --border: rgba(255, 255, 255, 0.1);
-  --muted: #27272a;
-  --muted-foreground: #9f9fa9;
-  --accent: #27272a;
-}
-
 @layer base {
   body {
     font-family: var(--font-sans), 'Plus Jakarta Sans', 'Inter', sans-serif;
@@ -68,7 +46,7 @@
   background: #3a3a3a;
 }
 
-/* Smooth Light Mode Color System (Matching thatdevguy.in) */
+/* Light mode color overrides */
 html:not(.dark) body {
   background-color: #fafafa !important;
   color: #09090b !important;
@@ -138,14 +116,10 @@ html:not(.dark) .text-gray-100:not(.keep-dark):not(.keep-dark *) {
   color: #18181b !important;
 }
 
-html:not(.dark) p.text-gray-200:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .text-gray-200:not(.keep-dark):not(.keep-dark *) {
   color: #27272a !important;
 }
 
-html:not(.dark) p.text-gray-300:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) p.text-gray-400:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) span.text-gray-400:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) span.text-neutral-400:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .text-gray-300:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .text-gray-400:not(.keep-dark):not(.keep-dark *) {
@@ -271,7 +245,7 @@ html.lenis, html.lenis body {
   }
 }
 
-/* Squircle smooth geometry transition (Matching thatdevguy.in) */
+/* Squircle border transition */
 .squircle {
   corner-shape: squircle;
   transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
@@ -282,51 +256,4 @@ html.lenis, html.lenis body {
   corner-shape: round;
   transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
-
-/* Staggered Blur-Fade Animation (Matching thatdevguy.in) */
-.bf {
-  opacity: 1;
-  filter: blur(0px);
-  transform: var(--bf-t1, translateY(0));
-  animation: bf-in var(--bf-dur, 0.4s) ease-out var(--bf-delay, 40ms) backwards;
-}
-
-@keyframes bf-in {
-  0% {
-    opacity: 0;
-    filter: blur(var(--bf-blur, 6px));
-    transform: var(--bf-t0, translateY(35px));
-  }
-  100% {
-    opacity: 1;
-    filter: blur(0px);
-    transform: var(--bf-t1, translateY(0));
-  }
-}
-
-/* Waving Hand Emoji Animation on Hover (Matching thatdevguy.in) */
-@keyframes wave-hand {
-  0%, 100% {
-    transform: rotate(0deg);
-  }
-  20%, 60% {
-    transform: rotate(-25deg);
-  }
-  40%, 80% {
-    transform: rotate(10deg);
-  }
-}
-
-.wave-on-hover {
-  display: inline-block;
-  transform-origin: 70% 70%;
-  transition: transform 0.2s ease-in-out;
-}
-
-.wave-on-hover:hover,
-.wave-on-hover:focus-visible {
-  animation: wave-hand 1.4s ease-in-out infinite;
-}
-
-
 
