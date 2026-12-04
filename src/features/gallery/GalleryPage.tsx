@@ -177,7 +177,6 @@ export default function GalleryPage() {
           scaleOnHover={true}
           hoverScale={0.96}
           blurToFocus={true}
-          colorShiftOnHover={false}
         />
       </div>
 

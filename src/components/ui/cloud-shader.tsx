@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "../../lib/utils";
 
 export type CloudShaderProps = {
   className?: string;
@@ -236,17 +236,17 @@ export const CloudShader = ({
   const paramsRef = useRef({
     speed,
     count,
-    cloudColor,
-    skyTopColor,
-    skyBottomColor,
+    cloud: parseHex(cloudColor),
+    skyTop: parseHex(skyTopColor),
+    skyBottom: parseHex(skyBottomColor),
   });
 
   paramsRef.current = {
     speed,
     count,
-    cloudColor,
-    skyTopColor,
-    skyBottomColor,
+    cloud: parseHex(cloudColor),
+    skyTop: parseHex(skyTopColor),
+    skyBottom: parseHex(skyBottomColor),
   };
 
   useEffect(() => {
@@ -323,15 +323,12 @@ export const CloudShader = ({
       if (!running || !isIntersecting) return;
       const p = paramsRef.current;
       const elapsed = reduceMotion ? 0 : ((now - start) / 1000) * p.speed;
-      const cloud = parseHex(p.cloudColor);
-      const skyTop = parseHex(p.skyTopColor);
-      const skyBottom = parseHex(p.skyBottomColor);
 
       gl.uniform1f(loc.time, elapsed);
       gl.uniform1f(loc.count, Math.min(6, Math.max(1, p.count)));
-      gl.uniform3f(loc.cloud, cloud[0], cloud[1], cloud[2]);
-      gl.uniform3f(loc.skyTop, skyTop[0], skyTop[1], skyTop[2]);
-      gl.uniform3f(loc.skyBottom, skyBottom[0], skyBottom[1], skyBottom[2]);
+      gl.uniform3f(loc.cloud, p.cloud[0], p.cloud[1], p.cloud[2]);
+      gl.uniform3f(loc.skyTop, p.skyTop[0], p.skyTop[1], p.skyTop[2]);
+      gl.uniform3f(loc.skyBottom, p.skyBottom[0], p.skyBottom[1], p.skyBottom[2]);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       frame = requestAnimationFrame(draw);
     };

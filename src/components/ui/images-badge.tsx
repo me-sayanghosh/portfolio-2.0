@@ -39,10 +39,7 @@ export function ImagesBadge({
 }: ImagesBadgeProps) {
   const [isHovered, setIsHovered] = useState(false);
 
-  // Limit to max 3 images
   const displayImages = images ? images.slice(0, 3) : [];
-
-  // Calculate folder tab dimensions proportionally
   const tabWidth = folderSize.width * 0.375;
   const tabHeight = folderSize.height * 0.25;
 
@@ -61,17 +58,13 @@ export function ImagesBadge({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Tooltip Popup on Hover */}
-      {!isHovered && (
-        <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 scale-95 group-hover:scale-100 transition-all duration-200 pointer-events-none z-30">
-          <div className="bg-[#262626] border border-white/20 text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-xl whitespace-nowrap relative">
-            {text}
-            <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[#262626]" />
-          </div>
+      <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 scale-95 group-hover:scale-100 transition-all duration-200 pointer-events-none z-30">
+        <div className="bg-[#262626] border border-white/20 text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-xl whitespace-nowrap relative">
+          {text}
+          <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[#262626]" />
         </div>
-      )}
+      </div>
 
-      {/* Folder Container */}
       <motion.div
         className={cn(
           "relative flex-shrink-0 transition-all duration-300 transform-gpu",
@@ -83,9 +76,7 @@ export function ImagesBadge({
           transformStyle: "preserve-3d",
         }}
       >
-        {/* Folder Back */}
         <div className="absolute inset-0 rounded-[4px] bg-gradient-to-b from-amber-400 to-amber-500 shadow-md">
-          {/* Folder Tab */}
           <div
             className="absolute left-0.5 rounded-t-[2px] bg-gradient-to-b from-amber-300 to-amber-400"
             style={{
@@ -96,11 +87,9 @@ export function ImagesBadge({
           />
         </div>
 
-        {/* Images that pop out */}
         {displayImages.map((image, index) => {
           const totalImages = displayImages.length;
 
-          // Calculate rotation based on index
           const baseRotation =
             totalImages === 1
               ? 0
@@ -108,7 +97,6 @@ export function ImagesBadge({
                 ? (index - 0.5) * hoverRotation
                 : (index - 1) * hoverRotation;
 
-          // Hover positions - fan out
           const hoverY = hoverTranslateY - (totalImages - 1 - index) * 3;
           const hoverX =
             totalImages === 1
@@ -117,7 +105,6 @@ export function ImagesBadge({
                 ? (index - 0.5) * hoverSpread
                 : (index - 1) * hoverSpread;
 
-          // Teaser positions - slight peek from folder
           const teaseY = -4 - (totalImages - 1 - index) * 1;
           const teaseRotation =
             totalImages === 1
@@ -161,7 +148,6 @@ export function ImagesBadge({
           );
         })}
 
-        {/* Folder Front (flattens on hover) */}
         <motion.div
           className="absolute inset-x-0 bottom-0 h-[85%] origin-bottom rounded-[4px] bg-gradient-to-b from-amber-300 to-amber-400 shadow-md"
           animate={{
@@ -178,7 +164,6 @@ export function ImagesBadge({
             zIndex: 20,
           }}
         >
-          {/* Folder line detail */}
           <div className="absolute top-1 right-1 left-1 h-px bg-amber-200/50" />
         </motion.div>
       </motion.div>
