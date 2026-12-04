@@ -8,8 +8,10 @@ import {
   useTransform,
   useReducedMotion,
   type TargetAndTransition,
+  type Variants,
 } from 'framer-motion';
-import { cn } from '@/src/lib/utils';
+import { Layers, Server, Sparkles } from 'lucide-react';
+import { cn } from '../../lib/utils';
 
 export type Direction = 'top' | 'bottom' | 'left' | 'right';
 
@@ -34,7 +36,7 @@ const CLIP_PATHS: Record<Direction, string> = {
   bottom: 'inset(100% 0% 0% 0%)',
 };
 
-const FILL_VARIANTS = {
+const FILL_VARIANTS: Variants = {
   hidden: (dir: Direction) => ({ clipPath: CLIP_PATHS[dir] }),
   shown: { clipPath: 'inset(0% 0% 0% 0%)' },
 };
@@ -98,9 +100,6 @@ function RollingNumber({ value, instant }: { value: number; instant?: boolean })
   );
 }
 
-const CAVEAT_FONT_URL =
-  'https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap';
-
 const ARROW_PATH =
   'M76 9 C 62 3, 47 8, 43 19 C 39 31, 54 33, 50 23 C 46 13, 25 20, 11 41';
 const HEAD_PATH =
@@ -162,7 +161,7 @@ export function SelectionHint({
         animate={{ opacity: 1, rotate: -8, scale: 1 }}
         transition={{ type: 'spring', bounce: 0.5, duration: 0.5, delay: 0.25 }}
         className="-mt-[0.55em] ml-[0.1em] origin-bottom-left text-[0.72em] leading-none font-semibold tracking-normal whitespace-nowrap text-neutral-600 dark:text-neutral-300"
-        style={{ fontFamily: "Caveat, 'Bradley Hand', 'Segoe Print', cursive" }}
+        style={{ fontFamily: "var(--font-caveat), 'Bradley Hand', 'Segoe Print', cursive" }}
       >
         {label}
       </motion.span>
@@ -191,7 +190,7 @@ export function DirectionAwareItem({
   children,
   className,
 }: DirectionAwareItemProps) {
-  const containerRef = useRef<HTMLElement>(null);
+  const containerRef = useRef<HTMLAnchorElement & HTMLSpanElement>(null);
   const elementsRef = useRef<(HTMLElement | null)[]>([]);
 
   const [selected, setSelected] = useState<{
@@ -262,34 +261,25 @@ export function DirectionAwareItem({
         y: { duration: 0.2, ease: 'easeOut', delay: 0.12 },
       };
 
-  const Tag = item.href ? 'a' : 'span';
-  const tagProps = item.href
-    ? {
-        href: item.href,
-        target: item.href.startsWith('http') ? '_blank' : undefined,
-        rel: item.href.startsWith('http') ? 'noreferrer' : undefined,
+  const sharedWrapperProps = {
+    ref: containerRef,
+    'aria-label': item.label,
+    onPointerLeave: clearSelection,
+    onFocus: (e: React.FocusEvent<HTMLElement>) => {
+      if (e.currentTarget.matches(':focus-visible')) {
+        setDirection((d) => ({ ...d, enter: 'left' }));
+        selectLayer(0);
       }
-    : {};
+    },
+    onBlur: clearSelection,
+    className: cn(
+      'relative inline-flex items-baseline gap-[0.25em] whitespace-nowrap text-neutral-900 dark:text-white font-medium outline-none select-none cursor-pointer',
+      className
+    ),
+  };
 
-  return (
-    <Tag
-      ref={containerRef as any}
-      {...tagProps}
-      aria-label={item.label}
-      onPointerLeave={clearSelection}
-      onFocus={(e) => {
-        if (e.currentTarget.matches(':focus-visible')) {
-          setDirection((d) => ({ ...d, enter: 'left' }));
-          selectLayer(0);
-        }
-      }}
-      onBlur={clearSelection}
-      className={cn(
-        'relative inline-flex items-baseline gap-[0.25em] whitespace-nowrap text-neutral-900 dark:text-white font-medium outline-none select-none cursor-pointer',
-        className
-      )}
-    >
-      {/* Layer 0: Icon / Avatar */}
+  const innerContent = (
+    <>
       {item.icon && (
         <span
           ref={setRef(0)}
@@ -308,7 +298,6 @@ export function DirectionAwareItem({
         </span>
       )}
 
-      {/* Layer 1..N: Individual Words */}
       {item.words.map((word, idx) => {
         const layerIdx = item.icon ? idx + 1 : idx;
         return (
@@ -323,7 +312,6 @@ export function DirectionAwareItem({
         );
       })}
 
-      {/* Direction-Aware Icon Fill */}
       <AnimatePresence custom={direction.exit}>
         {iconBox && item.icon && (
           <motion.span
@@ -332,7 +320,7 @@ export function DirectionAwareItem({
             className="pointer-events-none absolute isolate text-white"
             style={{ ...iconBox, backgroundColor: color }}
             custom={direction.enter}
-            variants={FILL_VARIANTS as any}
+            variants={FILL_VARIANTS}
             initial="hidden"
             animate="shown"
             exit="hidden"
@@ -357,7 +345,6 @@ export function DirectionAwareItem({
         )}
       </AnimatePresence>
 
-      {/* Figma Selection Frame with 4 Corner Handles */}
       <AnimatePresence>
         {frameBox && (
           <motion.span
@@ -393,7 +380,6 @@ export function DirectionAwareItem({
         )}
       </AnimatePresence>
 
-      {/* Live Size Pill: Width × Height */}
       {showSize && selected && frameBox && (
         <motion.span
           aria-hidden
@@ -422,8 +408,23 @@ export function DirectionAwareItem({
       )}
 
       {children}
-    </Tag>
+    </>
   );
+
+  if (item.href) {
+    return (
+      <a
+        {...sharedWrapperProps}
+        href={item.href}
+        target={item.href.startsWith('http') ? '_blank' : undefined}
+        rel={item.href.startsWith('http') ? 'noreferrer' : undefined}
+      >
+        {innerContent}
+      </a>
+    );
+  }
+
+  return <span {...sharedWrapperProps}>{innerContent}</span>;
 }
 
 export interface DirectionAwareParagraphProps {
@@ -434,18 +435,8 @@ export interface DirectionAwareParagraphProps {
   className?: string;
 }
 
-export function DirectionAwareAboutHero({
-  color = '#3074FE',
-  showSize = true,
-  bounce = 0.15,
-  hint = 'hover here',
-  className,
-}: DirectionAwareParagraphProps) {
-  const reduceMotion = useReducedMotion() ?? false;
-  const [hintHidden, setHintHidden] = useState(false);
-
-  // 1. Sayan's Real Avatar -> developer and builder
-  const developerItem: DirectionAwareItemData = {
+const ABOUT_HERO_ITEMS: Record<'developer' | 'fullstack' | 'backend' | 'ai', DirectionAwareItemData> = {
+  developer: {
     label: 'developer and builder',
     words: ['developer', 'and', 'builder'],
     icon: (filled) => (
@@ -461,10 +452,8 @@ export function DirectionAwareAboutHero({
         )}
       />
     ),
-  };
-
-  // 2. Full-stack Products -> Clean Dark Box with Minimal Icon
-  const fullstackItem: DirectionAwareItemData = {
+  },
+  fullstack: {
     label: 'live, full-stack products',
     words: ['live,', 'full-stack', 'products'],
     icon: (filled) => (
@@ -474,25 +463,11 @@ export function DirectionAwareAboutHero({
           filled ? 'ring-1 ring-white/70' : 'dark:ring-1 dark:ring-white/15'
         )}
       >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="size-[0.65em]"
-        >
-          <polygon points="12 2 2 7 12 12 22 7 12 2" />
-          <polyline points="2 17 12 22 22 17" />
-          <polyline points="2 12 12 17 22 12" />
-        </svg>
+        <Layers className="size-[0.65em]" strokeWidth={2.2} />
       </span>
     ),
-  };
-
-  // 3. Backend Systems -> Clean Deep Blue/Sky Minimal Icon
-  const backendItem: DirectionAwareItemData = {
+  },
+  backend: {
     label: 'backend systems',
     words: ['backend', 'systems'],
     icon: (filled) => (
@@ -502,26 +477,11 @@ export function DirectionAwareAboutHero({
           filled ? 'ring-1 ring-white/70' : ''
         )}
       >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="size-[0.65em]"
-        >
-          <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
-          <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
-          <line x1="6" x2="6.01" y1="6" y2="6" />
-          <line x1="6" x2="6.01" y1="18" y2="18" />
-        </svg>
+        <Server className="size-[0.65em]" strokeWidth={2.2} />
       </span>
     ),
-  };
-
-  // 4. AI-Powered Apps -> Clean Violet Minimal Icon
-  const aiItem: DirectionAwareItemData = {
+  },
+  ai: {
     label: 'AI-powered apps',
     words: ['AI-powered', 'apps'],
     icon: (filled) => (
@@ -531,20 +491,21 @@ export function DirectionAwareAboutHero({
           filled ? 'ring-1 ring-white/70' : ''
         )}
       >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="size-[0.65em]"
-        >
-          <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
-        </svg>
+        <Sparkles className="size-[0.65em]" strokeWidth={2.2} />
       </span>
     ),
-  };
+  },
+};
+
+export function DirectionAwareAboutHero({
+  color = '#3074FE',
+  showSize = true,
+  bounce = 0.15,
+  hint = 'hover here',
+  className,
+}: DirectionAwareParagraphProps) {
+  const reduceMotion = useReducedMotion() ?? false;
+  const [hintHidden, setHintHidden] = useState(false);
 
   const sharedProps = {
     color,
@@ -561,12 +522,9 @@ export function DirectionAwareAboutHero({
         className
       )}
     >
-      {hint ? (
-        <link rel="stylesheet" href={CAVEAT_FONT_URL} precedence="default" />
-      ) : null}
       I&apos;m a{' '}
       <span className="whitespace-nowrap">
-        <DirectionAwareItem item={developerItem} {...sharedProps}>
+        <DirectionAwareItem item={ABOUT_HERO_ITEMS.developer} {...sharedProps}>
           {hint ? (
             <SelectionHint
               label={hint}
@@ -578,10 +536,10 @@ export function DirectionAwareAboutHero({
       </span>{' '}
       from India who learns by doing — I dive into problems first and check the
       docs later. Years of corporate experience? Not yet. A track record of
-      shipping <DirectionAwareItem item={fullstackItem} {...sharedProps} /> that
+      shipping <DirectionAwareItem item={ABOUT_HERO_ITEMS.fullstack} {...sharedProps} /> that
       solve real problems? Absolutely. From{' '}
-      <DirectionAwareItem item={backendItem} {...sharedProps} /> to{' '}
-      <DirectionAwareItem item={aiItem} {...sharedProps} />, I enjoy building
+      <DirectionAwareItem item={ABOUT_HERO_ITEMS.backend} {...sharedProps} /> to{' '}
+      <DirectionAwareItem item={ABOUT_HERO_ITEMS.ai} {...sharedProps} />, I enjoy building
       things that work and scale, especially on the backend, where the hard
       problems live.
     </p>

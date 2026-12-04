@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import '../src/index.css';
-import { Plus_Jakarta_Sans, Bricolage_Grotesque, Newsreader, Urbanist } from 'next/font/google';
+import { Plus_Jakarta_Sans, Bricolage_Grotesque, Newsreader, Urbanist, Caveat } from 'next/font/google';
 import Navbar from '../src/components/Navbar';
 import Footer from '../src/components/Footer';
 import SmoothScroll from '../src/components/SmoothScroll';
@@ -32,6 +32,13 @@ const newsreader = Newsreader({
 const urbanist = Urbanist({
   subsets: ['latin'],
   variable: '--font-urbanist',
+  display: 'swap',
+});
+
+const caveat = Caveat({
+  subsets: ['latin'],
+  weight: ['600'],
+  variable: '--font-caveat',
   display: 'swap',
 });
 
@@ -155,7 +162,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(rootJsonLd) }}
         />
       </head>
-      <body className={`${plusJakartaSans.variable} ${bricolageGrotesque.variable} ${newsreader.variable} ${urbanist.variable} transition-colors duration-300 min-h-screen font-sans antialiased selection:bg-amber-500/30 selection:text-amber-800 dark:selection:text-amber-200`}>
+      <body className={`${plusJakartaSans.variable} ${bricolageGrotesque.variable} ${newsreader.variable} ${urbanist.variable} ${caveat.variable} transition-colors duration-300 min-h-screen font-sans antialiased selection:bg-amber-500/30 selection:text-amber-800 dark:selection:text-amber-200`}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <AuthProvider>
             <RegisterSW />
