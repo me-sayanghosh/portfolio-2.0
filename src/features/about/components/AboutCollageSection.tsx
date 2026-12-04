@@ -110,13 +110,6 @@ export default function AboutCollageSection() {
             >
               <img src="/assets/collage-elements/cat_laptop_polaroid.webp" alt="Cat Laptop" className="w-full h-auto drop-shadow-2xl" />
             </div>
-
-            <div
-              className="absolute top-0 right-0 w-[24.7%] z-30 -rotate-[8deg] transition-all duration-300 origin-bottom-left group-hover/photo-stack:translate-x-1 group-hover/photo-stack:rotate-[15deg] group-hover/cat-photo:!scale-[1.4] group-hover/cat-photo:!rotate-[45deg]"
-              title="Paperclip"
-            >
-              <img src="/assets/collage-elements/paperclip.webp" alt="Paperclip" className="w-full h-auto drop-shadow" />
-            </div>
           </div>
 
           <div
@@ -131,6 +124,13 @@ export default function AboutCollageSection() {
             title="Food Dish"
           >
             <img src="/assets/collage-elements/food_polaroid.webp" alt="Food Dish" className="w-full h-auto drop-shadow-2xl" />
+          </div>
+
+          <div
+            className="absolute top-[22.22%] left-[74.41%] w-[3.94%] z-[60] pointer-events-none -rotate-[8deg] transition-all duration-300 origin-bottom-left group-hover/photo-stack:translate-x-1 group-hover/photo-stack:rotate-[15deg]"
+            title="Paperclip"
+          >
+            <img src="/assets/collage-elements/paperclip.webp" alt="Paperclip" className="w-full h-auto drop-shadow" />
           </div>
         </div>
 
