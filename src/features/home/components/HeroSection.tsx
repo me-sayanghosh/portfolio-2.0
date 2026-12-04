@@ -81,7 +81,7 @@ export default function HeroSection() {
             href={RESUME_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="resume-btn mt-3 px-4 py-1 sm:px-5 sm:py-1.5 rounded-full border border-white/40 bg-black/80 text-white font-urbanist text-xs sm:text-sm font-medium tracking-tight italic active:scale-95 cursor-pointer shadow-md inline-block"
+            className="resume-btn mt-3 px-4 py-1 sm:px-5 sm:py-1.5 rounded-full border border-zinc-300 dark:border-white/40 bg-white dark:bg-black/80 text-zinc-900 dark:text-white font-urbanist text-xs sm:text-sm font-medium tracking-tight italic active:scale-95 cursor-pointer shadow-sm dark:shadow-md inline-block"
           >
             My Resume
           </a>

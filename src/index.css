@@ -108,7 +108,7 @@ html:not(.dark) h4:not(.keep-dark):not(.keep-dark *) {
   color: #09090b !important;
 }
 
-html:not(.dark) .text-white:not(.keep-dark):not(.keep-dark *):not(.resume-btn) {
+html:not(.dark) .text-white:not(.keep-dark):not(.keep-dark *) {
   color: #09090b !important;
 }
 
@@ -132,16 +132,29 @@ html:not(.dark) img[src*="signature"] {
   mix-blend-mode: multiply !important;
 }
 
-/* Resume button remains sharp black in light mode */
+/* Resume button in Light Mode */
 html:not(.dark) .resume-btn {
-  background-color: #09090b !important;
-  color: #ffffff !important;
-  border-color: #27272a !important;
+  background-color: #ffffff !important;
+  color: #18181b !important;
+  border-color: #d4d4d8 !important;
+}
+
+html:not(.dark) .resume-btn::before {
+  background-color: rgba(24, 24, 27, 0.12);
+}
+
+html:not(.dark) .resume-btn::after {
+  background-color: #18181b;
 }
 
 html:not(.dark) .resume-btn:hover {
-  color: #09090b !important;
-  border-color: #09090b !important;
+  color: #ffffff !important;
+  border-color: #18181b !important;
+}
+
+html:not(.dark) .resume-btn:hover::before,
+html:not(.dark) .resume-btn:hover::after {
+  background-color: #18181b;
 }
 
 /* Borders in Light Mode */

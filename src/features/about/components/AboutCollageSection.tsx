@@ -15,7 +15,7 @@ export default function AboutCollageSection() {
         href={RESUME_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="resume-btn absolute top-3.5 right-3.5 px-3 py-1 sm:px-5 sm:py-1.5 rounded-full border border-zinc-800 dark:border-white/40 bg-zinc-950 dark:bg-[#0D0F15] text-white font-urbanist text-[11px] sm:text-sm font-medium tracking-tight italic active:scale-95 cursor-pointer shadow-lg z-50 transition-transform inline-flex items-center justify-center"
+        className="resume-btn absolute top-3.5 right-3.5 px-3 py-1 sm:px-5 sm:py-1.5 rounded-full border border-zinc-300 dark:border-white/40 bg-white dark:bg-[#0D0F15] text-zinc-900 dark:text-white font-urbanist text-[11px] sm:text-sm font-medium tracking-tight italic active:scale-95 cursor-pointer shadow-sm dark:shadow-lg z-50 transition-transform inline-flex items-center justify-center"
       >
         My Resume
       </a>
