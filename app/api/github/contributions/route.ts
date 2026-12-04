@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
     const res = await fetch(
       `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=${encodeURIComponent(year)}`,
       {
-        next: { revalidate: 3600 }, // Server-side ISR cache: 1 hour
+        next: { revalidate: 3600 },
         headers: { 'User-Agent': 'PortfolioBot/1.0' },
       }
     );
@@ -49,9 +49,9 @@ export async function GET(request: NextRequest) {
       total,
       contributions: days,
     });
-  } catch (error: any) {
+  } catch {
     return NextResponse.json(
-      { success: false, error: error?.message || 'Failed to fetch contributions' },
+      { success: false, error: 'Failed to fetch contributions' },
       { status: 500 }
     );
   }

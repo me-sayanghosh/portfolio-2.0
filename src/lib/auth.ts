@@ -1,13 +1,25 @@
-import { NextAuthOptions } from 'next-auth';
+import { NextAuthOptions, DefaultSession } from 'next-auth';
 import GoogleProvider from 'next-auth/providers/google';
 import GithubProvider from 'next-auth/providers/github';
 
+declare module 'next-auth' {
+  interface Session {
+    user: {
+      id?: string;
+    } & DefaultSession['user'];
+  }
+}
+
 export const authOptions: NextAuthOptions = {
   providers: [
-    GoogleProvider({
-      clientId: process.env.GOOGLE_CLIENT_ID || '',
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET || '',
-    }),
+    ...(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+      ? [
+          GoogleProvider({
+            clientId: process.env.GOOGLE_CLIENT_ID,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+          }),
+        ]
+      : []),
     ...(process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET
       ? [
           GithubProvider({
@@ -17,14 +29,14 @@ export const authOptions: NextAuthOptions = {
         ]
       : []),
   ],
-  secret: process.env.NEXTAUTH_SECRET || 'development_secret_change_in_production',
+  secret: process.env.NEXTAUTH_SECRET,
   session: {
     strategy: 'jwt',
   },
   callbacks: {
     async session({ session, token }) {
-      if (session.user && token) {
-        (session.user as any).id = token.sub;
+      if (session.user && token.sub) {
+        session.user.id = token.sub;
       }
       return session;
     },
