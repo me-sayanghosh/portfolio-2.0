@@ -57,9 +57,9 @@ export const personEntity = {
 export const websiteEntity = {
   '@type': 'WebSite',
   '@id': `${BASE_URL}/#website`,
-  url: BASE_URL,
-  name: 'Sayan Ghosh — Portfolio & Engineering Blog',
-  alternateName: ['Sayan Ghosh Portfolio', 'Sayan Ghosh Developer'],
+  url: `${BASE_URL}/`,
+  name: SITE_NAME,
+  alternateName: ['Sayan Ghosh Portfolio', 'thesayan.vercel.app'],
   publisher: {
     '@id': `${BASE_URL}/#person`,
   },
@@ -75,7 +75,7 @@ export function createGraphJsonLd(...entities: Record<string, unknown>[]) {
   };
 }
 
-export const rootJsonLd = createGraphJsonLd(personEntity, websiteEntity);
+export const rootJsonLd = createGraphJsonLd(personEntity);
 
 export function buildBreadcrumbSchema(items: { name: string; url: string }[]) {
   return {
