@@ -2,6 +2,7 @@ import { BlogItem } from '../features/blogs/data/blogsData';
 import { Project } from '../features/projects/data/projectsData';
 
 export const BASE_URL = 'https://thesayan.vercel.app';
+export const SITE_NAME = 'Sayan Ghosh';
 
 export const personEntity = {
   '@type': 'Person',
