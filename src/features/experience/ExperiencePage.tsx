@@ -17,15 +17,8 @@ export default function ExperiencePage() {
   };
 
   return (
-    <motion.div
-      key="experience-page"
-      initial={{ opacity: 0, y: 15 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -15 }}
-      transition={{ duration: 0.35, ease: 'easeInOut' }}
-      className="pt-3 sm:pt-24 pb-16 max-w-4xl mx-auto px-4 sm:px-6"
-    >
-      <BlurFade delay={BLUR_FADE_DELAY * 1}>
+    <div className="pt-3 sm:pt-24 pb-16 max-w-4xl mx-auto px-4 sm:px-6">
+      <div>
         <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Experience' }]} />
 
         <div className="mb-6 sm:mb-8">
@@ -36,7 +29,7 @@ export default function ExperiencePage() {
             A detailed timeline of my engineering roles, developer internships, freelance products, and community initiatives.
           </p>
         </div>
-      </BlurFade>
+      </div>
 
       <div className="divide-y divide-white/10 mb-10">
         {experiencesData.map((exp, index) => {
@@ -124,6 +117,6 @@ export default function ExperiencePage() {
       <BlurFade delay={BLUR_FADE_DELAY * 3}>
         <ContactAndSignature />
       </BlurFade>
-    </motion.div>
+    </div>
   );
 }

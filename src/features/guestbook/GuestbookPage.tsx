@@ -1,20 +1,12 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import GuestbookSection from './components/GuestbookSection';
 import { ConnectSection } from '../contact';
 import Breadcrumb from '../../components/ui/Breadcrumb';
 
 export default function GuestbookPage() {
   return (
-    <motion.div
-      key="guestbook-page"
-      initial={{ opacity: 0, y: 15 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -15 }}
-      transition={{ duration: 0.35, ease: 'easeInOut' }}
-      className="pt-3 sm:pt-24 pb-16 max-w-4xl mx-auto px-4 sm:px-6"
-    >
+    <div className="pt-3 sm:pt-24 pb-16 max-w-4xl mx-auto px-4 sm:px-6">
       <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Guestbook' }]} />
 
       <div className="mb-6 sm:mb-8">
@@ -28,6 +20,6 @@ export default function GuestbookPage() {
 
       <GuestbookSection />
       <ConnectSection />
-    </motion.div>
+    </div>
   );
 }

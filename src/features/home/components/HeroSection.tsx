@@ -89,7 +89,7 @@ export default function HeroSection() {
       </BlurFade>
 
       <div className="px-1 sm:px-2 mt-2">
-        <BlurFade delay={BLUR_FADE_DELAY * 3}>
+        <div>
           <div className="flex items-center space-x-2.5 mb-1.5">
             <h1 className="font-bricolage font-bold text-3xl sm:text-[40px] text-white leading-tight sm:leading-[48px] tracking-[-1.6px]">
               Sayan Ghosh
@@ -106,7 +106,7 @@ export default function HeroSection() {
           <p className="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-3xl mb-6 font-sans">
             I am Sayan, a full-stack developer working out of Kalyani, India. I focus on building practical web products from the ground up — designing REST APIs, structuring databases, and shipping responsive interfaces.
           </p>
-        </BlurFade>
+        </div>
 
         <BlurFade delay={BLUR_FADE_DELAY * 4}>
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8">

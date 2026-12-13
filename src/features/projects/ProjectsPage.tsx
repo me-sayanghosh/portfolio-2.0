@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { projectsData } from './data/projectsData';
 import { ContactAndSignature } from '../contact';
 import BlurFade, { BLUR_FADE_DELAY } from '../../components/ui/blur-fade';
@@ -23,15 +22,9 @@ function getTagGradient(tag: string) {
 
 export default function ProjectsPage() {
   return (
-    <motion.div
-      key="projects-page"
-      initial={{ opacity: 0, y: 15 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -15 }}
-      transition={{ duration: 0.35, ease: 'easeInOut' }}
-    >
+    <div>
       <section className="pt-3 sm:pt-24 pb-16 max-w-4xl mx-auto px-4 sm:px-6">
-        <BlurFade delay={BLUR_FADE_DELAY * 1}>
+        <div>
           <Breadcrumb
             items={[{ label: 'Home', href: '/' }, { label: 'Projects' }]}
             className="mb-3 sm:mb-4"
@@ -45,7 +38,7 @@ export default function ProjectsPage() {
               Web apps, AI tools, and open-source software built by Sayan Ghosh.
             </p>
           </header>
-        </BlurFade>
+        </div>
 
         <section aria-label="Project list" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 mb-16">
           {projectsData.map((project, index) => (
@@ -110,6 +103,6 @@ export default function ProjectsPage() {
           <ContactAndSignature />
         </BlurFade>
       </section>
-    </motion.div>
+    </div>
   );
 }

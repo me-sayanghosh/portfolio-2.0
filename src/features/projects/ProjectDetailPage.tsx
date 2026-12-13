@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { notFound, useParams } from 'next/navigation';
-import { motion } from 'framer-motion';
 import { ArrowLeft, Github, ExternalLink, Copy, Check } from 'lucide-react';
 import { projectsData } from './data/projectsData';
 import Breadcrumb from '../../components/ui/Breadcrumb';
@@ -31,14 +30,7 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
   };
 
   return (
-    <motion.div
-      key={`project-detail-${project.id}`}
-      initial={{ opacity: 0, y: 15 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -15 }}
-      transition={{ duration: 0.35, ease: 'easeInOut' }}
-      className="pt-3 sm:pt-24 pb-16 max-w-4xl mx-auto px-4 sm:px-6"
-    >
+    <div className="pt-3 sm:pt-24 pb-16 max-w-4xl mx-auto px-4 sm:px-6">
       <Breadcrumb
         items={[
           { label: 'Home', href: '/' },
@@ -280,6 +272,6 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
           </div>
         )}
       </div>
-    </motion.div>
+    </div>
   );
 }

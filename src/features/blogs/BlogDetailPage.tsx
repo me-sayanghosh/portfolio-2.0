@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { notFound, useParams } from 'next/navigation';
-import { motion } from 'framer-motion';
 import {
   Calendar,
   Clock,
@@ -34,14 +33,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
   const moreArticles = blogsData.filter((b) => b.id !== blog.id).slice(0, 2);
 
   return (
-    <motion.div
-      key={`blog-detail-${blog.id}`}
-      initial={{ opacity: 0, y: 15 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -15 }}
-      transition={{ duration: 0.35, ease: 'easeInOut' }}
-      className="pt-3 sm:pt-24 pb-16 sm:pb-24 max-w-4xl mx-auto px-4 sm:px-6"
-    >
+    <div className="pt-3 sm:pt-24 pb-16 sm:pb-24 max-w-4xl mx-auto px-4 sm:px-6">
       <Breadcrumb
         items={[
           { label: 'Home', href: '/' },
@@ -244,6 +236,6 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
       )}
 
       <ContactAndSignature />
-    </motion.div>
+    </div>
   );
 }
