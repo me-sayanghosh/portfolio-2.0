@@ -9,7 +9,17 @@ function getImageMimeType(path: string): string {
   const lower = path.toLowerCase();
   if (lower.endsWith('.png')) return 'image/png';
   if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) return 'image/jpeg';
+  if (lower.endsWith('.svg')) return 'image/svg+xml';
   return 'image/webp';
+}
+
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
 }
 
 export async function GET() {
@@ -27,8 +37,8 @@ export async function GET() {
       <guid isPermaLink="true">${blogUrl}</guid>
       <description><![CDATA[${blog.excerpt}]]></description>
       <pubDate>${pubDate}</pubDate>
-      <author>${personEntity.email} (${blog.author.name})</author>
-      ${blog.tags.map((tag) => `<category>${tag}</category>`).join('\n      ')}
+      <author>${escapeXml(personEntity.email)} (${escapeXml(blog.author.name)})</author>
+      ${blog.tags.map((tag) => `<category>${escapeXml(tag)}</category>`).join('\n      ')}
       <enclosure url="${imageUrl}" length="0" type="${getImageMimeType(blog.coverImage)}" />
     </item>`;
     })
