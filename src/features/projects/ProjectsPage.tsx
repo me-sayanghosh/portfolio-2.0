@@ -75,7 +75,8 @@ export default function ProjectsPage() {
                           {project.logoImg ? (
                             <img
                               src={project.logoImg}
-                              alt={`${project.title} logo`}
+                              alt=""
+                              aria-hidden="true"
                               className="w-full h-full object-contain p-0.5"
                             />
                           ) : (

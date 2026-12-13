@@ -186,9 +186,9 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
       {moreArticles.length > 0 && (
         <div className="mb-14 sm:mb-16">
           <div className="flex items-center justify-between mb-4 sm:mb-6">
-            <h3 className="font-bricolage text-lg sm:text-2xl font-bold text-white tracking-tight">
+            <h2 className="font-bricolage text-lg sm:text-2xl font-bold text-white tracking-tight">
               More Articles
-            </h3>
+            </h2>
             <Link
               href="/blogs"
               className="text-xs sm:text-sm text-amber-500 hover:text-amber-400 font-semibold flex items-center gap-1 transition-colors cursor-pointer"
@@ -218,9 +218,9 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
                   <div className="flex items-center justify-end text-[10px] sm:text-[11px] text-gray-400 mb-1.5">
                     <span>{article.readTime}</span>
                   </div>
-                  <h4 className="text-xs sm:text-base font-bold text-white group-hover:text-amber-400 transition-colors line-clamp-2 mb-1.5 leading-snug">
+                  <h3 className="text-xs sm:text-base font-bold text-white group-hover:text-amber-400 transition-colors line-clamp-2 mb-1.5 leading-snug">
                     {article.title}
-                  </h4>
+                  </h3>
                   <p className="text-[11px] sm:text-xs text-gray-400 line-clamp-2 font-sans">
                     {article.excerpt}
                   </p>

@@ -28,7 +28,8 @@ export default function HomeProjectsSection() {
                 {project.logoImg ? (
                   <img
                     src={project.logoImg}
-                    alt={project.title}
+                    alt=""
+                    aria-hidden="true"
                     className="w-full h-full object-contain p-1"
                   />
                 ) : (

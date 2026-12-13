@@ -38,11 +38,13 @@ export default function ExperiencePage() {
 
           return (
             <BlurFade key={exp.id} delay={BLUR_FADE_DELAY * 2 + index * 0.04}>
-              <div
-                className="py-4 sm:py-5 px-2 sm:px-3 rounded-xl cursor-pointer group hover:bg-white/[0.02] transition-colors"
-                onClick={() => toggleExpand(exp.id)}
-              >
-                <div className="flex items-center justify-between gap-3 sm:gap-4 select-none">
+              <div className="py-4 sm:py-5 px-2 sm:px-3 rounded-xl group hover:bg-white/[0.02] transition-colors">
+                <button
+                  type="button"
+                  aria-expanded={isExpanded}
+                  onClick={() => toggleExpand(exp.id)}
+                  className="w-full text-left flex items-center justify-between gap-3 sm:gap-4 select-none cursor-pointer"
+                >
                   <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
                     <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-black border border-white/10 flex items-center justify-center shrink-0 overflow-hidden shadow-inner group-hover:scale-105 transition-transform duration-300">
                       {exp.logo ? (
@@ -71,7 +73,7 @@ export default function ExperiencePage() {
                       <ChevronDown className="w-4 h-4 text-gray-400 transition-transform duration-200" />
                     )}
                   </div>
-                </div>
+                </button>
 
                 <AnimatePresence>
                   {isExpanded && (

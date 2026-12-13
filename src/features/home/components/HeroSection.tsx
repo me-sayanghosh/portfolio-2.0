@@ -94,7 +94,7 @@ export default function HeroSection() {
             <h1 className="font-bricolage font-bold text-3xl sm:text-[40px] text-white leading-tight sm:leading-[48px] tracking-[-1.6px]">
               Sayan Ghosh
             </h1>
-            <svg className="w-6 h-6 sm:w-7 sm:h-7 text-[#1D9BF0] fill-current flex-shrink-0" viewBox="0 0 24 24">
+            <svg aria-hidden="true" className="w-6 h-6 sm:w-7 sm:h-7 text-[#1D9BF0] fill-current flex-shrink-0" viewBox="0 0 24 24">
               <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.79-4-4-4-.495 0-.965.084-1.4.238C14.55 2.475 13.18 1.6 11.6 1.6c-1.58 0-2.95.875-3.6 2.148-.435-.154-.905-.238-1.4-.238-2.21 0-4 1.79-4 4 0 .495.084.965.238 1.4C1.575 9.55.7 10.92.7 12.5c0 1.58.875 2.95 2.148 3.6-.154.435-.238.905-.238 1.4 0 2.21 1.79 4 4 4 .495 0 .965-.084 1.4-.238 1.35 1.273 2.72 2.148 4.3 2.148 1.58 0 2.95-.875 3.6-2.148.435.154.905.238 1.4.238 2.21 0 4-1.79 4-4 0-.495-.084-.965-.238-1.4 1.273-1.35 2.148-2.72 2.148-4.3zM9.6 17.2l-4.4-4.4 1.4-1.4 3 3 7.6-7.6 1.4 1.4-9 9z" />
             </svg>
           </div>
@@ -163,7 +163,7 @@ export default function HeroSection() {
               exit={{ scale: 0.85, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 350, damping: 25 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-md w-full bg-[#222222] border border-white/20 rounded-3xl overflow-hidden shadow-2xl cursor-default"
+              className="keep-dark relative max-w-md w-full bg-[#222222] border border-white/20 rounded-3xl overflow-hidden shadow-2xl cursor-default"
             >
               <button
                 type="button"
