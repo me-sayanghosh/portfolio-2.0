@@ -6,6 +6,8 @@ import ShareActions from './components/ShareActions';
 import { experiencesData } from '../experience/data/experiencesData';
 import { projectsData } from '../projects/data/projectsData';
 import { ContactAndSignature } from '../contact';
+import { SKILL_GROUPS } from '../../lib/data/skills';
+import { ACHIEVEMENTS } from '../../lib/data/achievements';
 import BlurFade, { BLUR_FADE_DELAY } from '../../components/ui/blur-fade';
 import Breadcrumb from '../../components/ui/Breadcrumb';
 import { ViewAllLink } from '../../components/ui/view-all-link';
@@ -24,20 +26,6 @@ const FACTS = [
   { label: 'Based in', value: 'Kalyani, West Bengal, India (IST, UTC+5:30)' },
   { label: 'Education', value: 'B.Tech in CSE, JIS College of Engineering (2023 - 2027)' },
   { label: 'Work I do', value: 'Backend APIs, web apps and AI tools' },
-];
-
-const SKILLS = [
-  { group: 'Frontend', items: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Tailwind CSS'] },
-  { group: 'Backend', items: ['Node.js', 'Express', 'Python', 'Flask', 'WebSockets'] },
-  { group: 'Data', items: ['PostgreSQL', 'MongoDB', 'Redis', 'Supabase', 'Firebase'] },
-  { group: 'AI', items: ['Gemini API', 'ML model integration'] },
-  { group: 'Tools', items: ['AWS', 'Docker', 'Vercel', 'GitHub Actions', 'Git', 'Postman', 'Figma'] },
-];
-
-const WINS = [
-  { title: '1st Runner-Up', event: 'App-e-teaser 2026, 12 hour Hyperthon' },
-  { title: 'HackFest Finalist', event: 'GeeksforGeeks Hackfest 2k26' },
-  { title: 'JISTECH Winner', event: 'RealWorld Problem Solution Hackathon 2025' },
 ];
 
 const hrefFor = (id: 'linkedin' | 'github') => SOCIAL_LINKS.find((link) => link.id === id)!.href;
@@ -184,9 +172,9 @@ export default function HirePage() {
 
       <Section title="Skills" delay={6}>
         <dl className="space-y-4">
-          {SKILLS.map((skill) => (
-            <div key={skill.group} className="flex flex-col sm:flex-row gap-2 sm:gap-4">
-              <dt className="sm:w-24 shrink-0 text-xs sm:text-sm text-gray-400 sm:pt-1.5">{skill.group}</dt>
+          {SKILL_GROUPS.map((skill) => (
+            <div key={skill.id} className="flex flex-col sm:flex-row gap-2 sm:gap-4">
+              <dt className="sm:w-24 shrink-0 text-xs sm:text-sm text-gray-400 sm:pt-1.5">{skill.name}</dt>
               <dd className="flex flex-wrap gap-2">
                 {skill.items.map((item) => (
                   <span
@@ -204,8 +192,8 @@ export default function HirePage() {
 
       <Section title="Wins" delay={7}>
         <ul className="space-y-4">
-          {WINS.map((win) => (
-            <li key={win.title}>
+          {ACHIEVEMENTS.map((win) => (
+            <li key={win.id}>
               <h3 className="text-base font-bold text-white tracking-tight">{win.title}</h3>
               <p className="text-xs sm:text-sm text-gray-400">{win.event}</p>
             </li>
