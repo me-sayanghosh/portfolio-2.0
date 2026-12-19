@@ -105,7 +105,8 @@ export default function HeroSection() {
           <p className="text-xs font-mono text-gray-400 mb-3">~ {PROFILE.role} at {PROFILE.company}</p>
 
           <p className="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-3xl mb-6 font-sans">
-            I am Sayan, a full-stack developer working out of Kalyani, India. I design REST APIs and databases and build responsive interfaces.
+            I am Sayan, a full-stack developer working out of Kalyani, India. I design REST APIs and databases and build responsive interfaces.{' '}
+            <Link href="/who-is-sayan-ghosh" className="underline underline-offset-4">Who is Sayan?</Link>
           </p>
         </div>
 
