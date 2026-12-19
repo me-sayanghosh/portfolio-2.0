@@ -21,6 +21,8 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
     notFound();
   }
 
+  const next = projectsData[(projectsData.indexOf(project) + 1) % projectsData.length];
+
   const handleCopyCode = () => {
     if (project.setupGuide) {
       copy(project.setupGuide.join('\n'), 'setup');
@@ -260,6 +262,12 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
             </div>
           </div>
         )}
+
+        <nav aria-label="More projects" className="flex justify-end pt-4">
+          <Link href={`/projects/${next.id}`} className="text-sm font-semibold text-white hover:underline underline-offset-4">
+            Next → {next.title}
+          </Link>
+        </nav>
       </div>
     </div>
   );
