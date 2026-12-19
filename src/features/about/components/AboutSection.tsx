@@ -7,6 +7,7 @@ import DirectionAwareAboutHero from '../../../components/ui/direction-aware-sele
 import AboutBentoAndCommitsSection from './AboutBentoAndCommitsSection';
 import AboutNow from './AboutNow';
 import AboutNumbers from './AboutNumbers';
+import AboutToolbox from './AboutToolbox';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
 import Breadcrumb from '../../../components/ui/Breadcrumb';
 
@@ -73,6 +74,8 @@ export default function AboutSection() {
         <AboutNow />
 
         <AboutNumbers />
+
+        <AboutToolbox />
 
         <div className="space-y-10 pt-6">
           {STORIES.map((story, index) => (
