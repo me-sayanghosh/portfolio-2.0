@@ -59,6 +59,11 @@ export default function Footer() {
       </div>
 
       <p className="text-xs text-gray-400 mb-4">
+        {PROFILE.supportUrl && (
+          <a href={PROFILE.supportUrl} target="_blank" rel="noopener noreferrer" className="mr-3 underline underline-offset-4">
+            ❤ Support me
+          </a>
+        )}
         Built with Next.js, Tailwind CSS and Vercel. Earlier version:{' '}
         <a href={PROFILE.previousPortfolio} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
           previous portfolio
