@@ -6,6 +6,7 @@ import HomeEducationSection from './components/HomeEducationSection';
 import HomeProjectsSection from './components/HomeProjectsSection';
 import HomeBlogSection from './components/HomeBlogSection';
 import HomeExperienceSection from './components/HomeExperienceSection';
+import HomeOssSection from './components/HomeOssSection';
 import HomeAchievementsSection from './components/HomeAchievementsSection';
 import { ContactAndSignature } from '../contact';
 
@@ -14,8 +15,9 @@ export default function HomePage() {
     <div>
       <HeroSection />
       <HomeAboutSection />
-      <HomeExperienceSection />
       <HomeProjectsSection />
+      <HomeOssSection />
+      <HomeExperienceSection />
       <HomeBlogSection />
       <HomeEducationSection />
       <HomeAchievementsSection />
