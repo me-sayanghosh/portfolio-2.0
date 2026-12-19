@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import PageJsonLd from '../../src/components/JsonLd';
 import PageShell, { SectionHeading } from '../../src/components/PageShell';
 import { SKILL_GROUPS } from '../../src/lib/data/skills';
 import { createPageMetadata } from '../../src/lib/metadata';
@@ -10,6 +11,7 @@ export const metadata: Metadata = createPageMetadata({ title: 'Skills', descript
 export default function SkillsRoute() {
   return (
     <PageShell crumb="Skills" title="Skills" description={description}>
+      <PageJsonLd path="/skills" name="Skills" description={description} />
       <nav aria-label="Skill groups" className="flex flex-wrap gap-2 mb-8">
         {SKILL_GROUPS.map((group) => (
           <a key={group.id} href={`#${group.id}`} className="px-3 py-1 rounded-full border border-white/15 text-xs text-gray-300 hover:border-white/40">
