@@ -39,7 +39,7 @@ export default function HeroSection() {
 
           <p
             role="doc-subtitle"
-            className="font-hero font-bold text-3xl sm:text-[40px] text-zinc-950 dark:text-white text-center z-10 px-4 leading-tight sm:leading-[48px] tracking-[-1.6px]"
+            className="font-hero font-bold text-3xl sm:text-[40px] text-zinc-950 dark:text-white text-center z-10 mr-14 sm:mr-0 px-4 leading-tight sm:leading-[48px] tracking-[-1.6px]"
           >
             Finally found me!!
           </p>
