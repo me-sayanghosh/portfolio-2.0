@@ -15,7 +15,7 @@ export default function HomeBlogSection() {
       </BlurFade>
 
       <BlogFeedList
-        items={blogsData.slice(0, 5)}
+        items={blogsData.slice(0, 3)}
         headingLevel="h3"
         delayStepIndex={13}
         className="mb-6"
