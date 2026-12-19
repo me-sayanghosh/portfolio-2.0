@@ -10,6 +10,7 @@ import {
   Copy,
   ArrowRight,
 } from 'lucide-react';
+import SubscribeBox from './components/SubscribeBox';
 import { headingId } from './slug';
 import { blogsData } from './data/blogsData';
 import { ContactAndSignature } from '../contact';
@@ -245,6 +246,8 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
           </div>
         </div>
       )}
+
+      <SubscribeBox />
 
       <ContactAndSignature />
     </div>
