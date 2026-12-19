@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ImagesBadge } from '../../../components/ui/images-badge';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
+import NowPlaying from '../../../components/NowPlaying';
 import { PROFILE } from '../../../lib/profile';
 import { RESUME_URL, SOCIAL_LINKS, type SocialLinkItem } from '../../../lib/constants';
 
@@ -129,6 +130,8 @@ export default function HeroSection() {
             I am Sayan, a full-stack developer working out of Kalyani, India. I design REST APIs and databases and build responsive interfaces.
           </p>
         </div>
+
+        <NowPlaying />
 
         <BlurFade delay={BLUR_FADE_DELAY * 4}>
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
