@@ -1,24 +1,16 @@
 'use client';
 
 import Link from 'next/link';
-import { projectsData } from './data/projectsData';
+import { projectsData, type Project } from './data/projectsData';
 import { ContactAndSignature } from '../contact';
 import BlurFade, { BLUR_FADE_DELAY } from '../../components/ui/blur-fade';
 import Breadcrumb from '../../components/ui/Breadcrumb';
 
-function getTagGradient(tag: string) {
-  const normalized = (tag || '').toLowerCase();
-  if (normalized.includes('web') || normalized.includes('fullstack')) {
-    return 'bg-gradient-to-r from-violet-600 to-violet-800 text-white';
-  }
-  if (normalized.includes('tool') || normalized.includes('dev') || normalized.includes('ai')) {
-    return 'bg-gradient-to-r from-blue-600 to-indigo-700 text-white';
-  }
-  if (normalized.includes('analytics') || normalized.includes('data')) {
-    return 'bg-gradient-to-r from-slate-600 to-slate-800 text-white';
-  }
-  return 'bg-gradient-to-r from-amber-600 to-amber-800 text-white';
-}
+const TAG_GRADIENTS: Record<Project['tag'], string> = {
+  web: 'from-violet-600 to-violet-800',
+  'Developer Tools': 'from-blue-600 to-indigo-700',
+  Analytics: 'from-slate-600 to-slate-800',
+};
 
 export default function ProjectsPage() {
   return (
@@ -60,9 +52,7 @@ export default function ProjectsPage() {
 
                       <div className="absolute top-2.5 left-2.5 z-10">
                         <span
-                          className={`inline-flex items-center rounded-md border border-white/20 px-2.5 py-0.5 text-[11px] sm:text-xs font-semibold shadow-md backdrop-blur-md ${getTagGradient(
-                            project.tag
-                          )}`}
+                          className={`inline-flex items-center rounded-md border border-white/20 px-2.5 py-0.5 text-[11px] sm:text-xs font-semibold shadow-md backdrop-blur-md bg-gradient-to-r text-white ${TAG_GRADIENTS[project.tag]}`}
                         >
                           {project.tag}
                         </span>

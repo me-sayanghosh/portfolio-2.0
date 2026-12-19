@@ -10,7 +10,7 @@ import Breadcrumb from '../../components/ui/Breadcrumb';
 import { renderFormattedText } from '../../lib/formatText';
 
 export default function ExperiencePage() {
-  const [expandedId, setExpandedId] = useState<string | null>(experiencesData[0]?.id || 'phicsit');
+  const [expandedId, setExpandedId] = useState<string | null>(experiencesData[0].id);
 
   const toggleExpand = (id: string) => {
     setExpandedId((prev) => (prev === id ? null : id));

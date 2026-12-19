@@ -12,7 +12,7 @@ export interface ApiEndpointItem {
 export interface Project {
   id: string;
   title: string;
-  tag: string;
+  tag: 'web' | 'Developer Tools' | 'Analytics';
   subtitle: string;
   bannerImg: string;
   logoImg?: string;

@@ -7,9 +7,6 @@ interface ViewAllLinkProps {
   className?: string;
 }
 
-/**
- * Centered pill CTA linking to the full section archive in both light and dark modes.
- */
 export function ViewAllLink({ href, label, className = 'mt-6' }: ViewAllLinkProps) {
   return (
     <div className={`flex justify-center ${className}`}>

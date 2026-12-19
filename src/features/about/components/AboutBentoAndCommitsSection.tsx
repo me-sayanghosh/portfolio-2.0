@@ -605,7 +605,6 @@ export default function AboutBentoAndCommitsSection() {
                   </span>
                 </p>
 
-                {/* Arrow Indicator */}
                 <div
                   className={`absolute w-2 h-2 rotate-45 bg-white dark:bg-[#161b22] border-neutral-200 dark:border-white/20 ${
                     isFlipped
