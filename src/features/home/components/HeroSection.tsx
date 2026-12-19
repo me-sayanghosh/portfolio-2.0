@@ -2,30 +2,15 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Linkedin, Mail, Github, Instagram, X } from 'lucide-react';
+import { X } from 'lucide-react';
+import SocialIcon from '../../../components/SocialIcon';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ImagesBadge } from '../../../components/ui/images-badge';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
-import { RESUME_URL, SOCIAL_LINKS, type SocialLinkItem } from '../../../lib/constants';
-
-function SocialIcon({ id }: { id: SocialLinkItem['id'] }) {
-  switch (id) {
-    case 'x':
-      return (
-        <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-        </svg>
-      );
-    case 'linkedin':
-      return <Linkedin className="w-6 h-6" />;
-    case 'email':
-      return <Mail className="w-6 h-6" />;
-    case 'github':
-      return <Github className="w-6 h-6" />;
-    case 'instagram':
-      return <Instagram className="w-6 h-6" />;
-  }
-}
+import NowPlaying from '../../../components/NowPlaying';
+import { PROFILE } from '../../../lib/profile';
+import { RESUME_URL, SOCIAL_LINKS } from '../../../lib/constants';
 
 export default function HeroSection() {
   const router = useRouter();
@@ -35,10 +20,15 @@ export default function HeroSection() {
     <section className="pt-3 sm:pt-24 pb-4 max-w-4xl mx-auto px-4 sm:px-6">
       <BlurFade delay={BLUR_FADE_DELAY * 1}>
         <div className="bg-gradient-to-r from-white via-[#fafafa] to-[#f4f4f5] dark:from-[#000000] dark:via-[#000000] dark:to-[#000000] border border-zinc-200/90 dark:border-white/10 rounded-2xl relative overflow-hidden h-[180px] sm:h-[210px] shadow-sm dark:shadow-2xl flex items-center justify-center transition-colors">
-          <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-20 flex items-center space-x-1.5 sm:space-x-2 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/95 dark:bg-[#222222]/90 backdrop-blur-sm border border-zinc-200 dark:border-white/10 text-[10px] sm:text-xs font-medium text-zinc-800 dark:text-white/80 shadow-sm dark:shadow-md select-none">
+          <Link
+            href="/hire"
+            title="Hire me"
+            className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-20 flex items-center space-x-1.5 sm:space-x-2 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/95 dark:bg-[#222222]/90 backdrop-blur-sm border border-zinc-200 dark:border-white/10 text-[10px] sm:text-xs font-medium text-zinc-800 dark:text-white/80 shadow-sm dark:shadow-md select-none hover:border-zinc-400 dark:hover:border-white/30 transition-colors"
+          >
             <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 dark:bg-emerald-300 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.55)] dark:shadow-[0_0_8px_#10b981]" />
             <span>Open for new projects</span>
-          </div>
+            <span aria-hidden="true">→</span>
+          </Link>
 
           <div className="absolute right-0 top-0 bottom-0 w-[200px] sm:w-[270px] pointer-events-none overflow-hidden rounded-r-2xl flex items-center justify-end opacity-90 sm:opacity-100">
             <img
@@ -77,6 +67,15 @@ export default function HeroSection() {
             />
           </div>
 
+          <div className="flex items-center gap-2">
+          <a
+            href={SOCIAL_LINKS.find((link) => link.id === 'x')!.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 px-4 py-1 sm:px-5 sm:py-1.5 rounded-full border border-white/20 bg-[#222222] text-white font-urbanist text-xs sm:text-sm font-medium italic hover:border-white/40 active:scale-95 transition-all"
+          >
+            Connect
+          </a>
           <a
             href={RESUME_URL}
             target="_blank"
@@ -85,6 +84,7 @@ export default function HeroSection() {
           >
             My Resume
           </a>
+          </div>
         </div>
       </BlurFade>
 
@@ -102,11 +102,15 @@ export default function HeroSection() {
           <p className="font-sans text-lg sm:text-[20px] font-medium text-gray-200 mb-3 tracking-[-0.8px] leading-[24px]">
             Building web apps, backend APIs, and AI tools.
           </p>
+          <p className="text-xs font-mono text-gray-400 mb-3">~ {PROFILE.role} at {PROFILE.company}</p>
 
           <p className="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-3xl mb-6 font-sans">
-            I am Sayan, a full-stack developer working out of Kalyani, India. I design REST APIs and databases and build responsive interfaces.
+            I am Sayan, a full-stack developer working out of Kalyani, India. I design REST APIs and databases and build responsive interfaces.{' '}
+            <Link href="/who-is-sayan-ghosh" className="underline underline-offset-4">Who is Sayan?</Link>
           </p>
         </div>
+
+        <NowPlaying />
 
         <BlurFade delay={BLUR_FADE_DELAY * 4}>
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8">

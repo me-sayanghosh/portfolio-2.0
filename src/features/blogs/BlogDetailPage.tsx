@@ -10,6 +10,8 @@ import {
   Copy,
   ArrowRight,
 } from 'lucide-react';
+import SubscribeBox from './components/SubscribeBox';
+import { headingId } from './slug';
 import { blogsData } from './data/blogsData';
 import { ContactAndSignature } from '../contact';
 import Breadcrumb from '../../components/ui/Breadcrumb';
@@ -28,7 +30,15 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
   if (!blog) {
     notFound();
   }
-  const moreArticles = blogsData.filter((b) => b.id !== blog.id).slice(0, 2);
+  const byDate = [...blogsData].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+  const position = byDate.findIndex((b) => b.id === blog.id);
+  const older = byDate[position - 1];
+  const newer = byDate[position + 1];
+  const shared = (tags: string[]) => tags.filter((t) => blog.tags.includes(t)).length;
+  const moreArticles = blogsData
+    .filter((b) => b.id !== blog.id)
+    .sort((a, b) => shared(b.tags) - shared(a.tags))
+    .slice(0, 2);
 
   return (
     <div className="pt-3 sm:pt-24 pb-16 sm:pb-24 max-w-4xl mx-auto px-4 sm:px-6">
@@ -47,9 +57,10 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
           {blog.title}
         </h1>
 
-        <p className="text-xs sm:text-base md:text-lg text-gray-300 leading-relaxed font-sans">
-          {blog.excerpt}
-        </p>
+        <div className="p-4 rounded-xl border border-white/10 bg-[#181818]">
+          <p className="text-xs font-semibold text-amber-500 mb-1">TL;DR</p>
+          <p className="text-xs sm:text-base text-gray-300 leading-relaxed">{blog.excerpt}</p>
+        </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-b border-white/10 py-3">
           <div className="flex items-center gap-2.5 sm:gap-3">
@@ -114,11 +125,22 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
         </div>
       )}
 
+      <nav aria-label="In this article" className="mb-8 text-sm">
+        <p className="text-xs font-semibold text-gray-400 mb-2">In this article</p>
+        <ol className="space-y-1 text-gray-300">
+          {blog.sections.flatMap((s) => (s.heading ? [s.heading] : [])).map((heading) => (
+            <li key={heading}>
+              <a href={`#${headingId(heading)}`} className="hover:underline underline-offset-4">{heading}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
       <article className="space-y-6 sm:space-y-8 font-sans text-gray-300 leading-relaxed text-sm sm:text-base">
         {blog.sections.map((section, idx) => (
           <div key={idx} className="space-y-2.5 sm:space-y-3.5">
             {section.heading && (
-              <h2 className="text-lg sm:text-2xl font-bold text-white tracking-tight pt-2 sm:pt-3">
+              <h2 id={headingId(section.heading)} className="scroll-mt-24 text-lg sm:text-2xl font-bold text-white tracking-tight pt-2 sm:pt-3">
                 {section.heading}
               </h2>
             )}
@@ -232,6 +254,13 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
           </div>
         </div>
       )}
+
+      <nav aria-label="Older and newer posts" className="mt-8 flex justify-between gap-4 text-sm text-gray-300">
+        {older ? <Link href={`/blogs/${older.id}`} className="hover:underline">← {older.title}</Link> : <span />}
+        {newer && <Link href={`/blogs/${newer.id}`} className="text-right hover:underline">{newer.title} →</Link>}
+      </nav>
+
+      <SubscribeBox />
 
       <ContactAndSignature />
     </div>

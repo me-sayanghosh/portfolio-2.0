@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { PROFILE } from '../../../lib/profile';
+import { CONTACT_EMAIL } from '../../../lib/constants';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
 
 interface TextLinkPreviewProps {
@@ -125,6 +127,13 @@ export default function HomeAboutSection() {
         <p className="text-xs sm:text-sm text-gray-400 leading-relaxed mb-6 font-sans">
           I mostly work on backend APIs and responsive web interfaces using:
         </p>
+        <ul className="-mt-3 mb-6 space-y-1 text-xs sm:text-sm text-gray-400 font-sans">
+          <li>→ {PROFILE.name}</li>
+          <li>→ {PROFILE.location}</li>
+          <li>
+            → <a href={`mailto:${CONTACT_EMAIL}`} className="hover:underline underline-offset-4">{CONTACT_EMAIL}</a>
+          </li>
+        </ul>
       </BlurFade>
 
       <BlurFade delay={BLUR_FADE_DELAY * 6}>

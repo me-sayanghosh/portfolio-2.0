@@ -3,6 +3,7 @@ import '../src/index.css';
 import { Plus_Jakarta_Sans, Bricolage_Grotesque, Newsreader, Urbanist, Caveat } from 'next/font/google';
 import Navbar from '../src/components/Navbar';
 import Footer from '../src/components/Footer';
+import SocialRail from '../src/components/SocialRail';
 import SmoothScroll from '../src/components/SmoothScroll';
 import { ModalProvider } from '../src/context/ModalContext';
 import RegisterSW from '../src/components/RegisterSW';
@@ -76,6 +77,8 @@ export const metadata: Metadata = {
     canonical: BASE_URL,
     types: {
       'application/rss+xml': [{ url: `${BASE_URL}/feed.xml`, title: 'Sayan Ghosh — RSS Feed' }],
+      'text/plain': [{ url: `${BASE_URL}/llms.txt`, title: 'llms.txt' }],
+      'application/json': [{ url: `${BASE_URL}/knowledge.json`, title: 'Profile data' }],
     },
   },
   openGraph: {
@@ -172,6 +175,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <ModalProvider>
               <SmoothScroll>
                 <Navbar />
+                <SocialRail />
                 <main className="min-h-screen pb-24 md:pb-0">
                   {children}
                 </main>

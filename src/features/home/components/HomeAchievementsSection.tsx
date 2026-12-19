@@ -2,25 +2,8 @@
 
 import { motion } from 'framer-motion';
 import { useModal } from '../../../context/ModalContext';
+import { ACHIEVEMENTS } from '../../../lib/data/achievements';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
-
-const ACHIEVEMENTS = [
-  {
-    id: 'app-e-teaser',
-    title: '1st Runner-Up',
-    event: 'App-e-teaser 2026 - 12 hours Hyperthon',
-  },
-  {
-    id: 'gfg-hackfest',
-    title: 'HackFest Finalist',
-    event: 'GeeksforGeeks - Hackfest 2k26 (Click to view story)',
-  },
-  {
-    id: 'jistech-winner',
-    title: 'JISTECH Winner',
-    event: 'JISTECH - RealWorld Problem Solution Hackathon 2025',
-  },
-];
 
 export default function HomeAchievementsSection() {
   const { openHackathonModal } = useModal();
@@ -52,6 +35,7 @@ export default function HomeAchievementsSection() {
               </h3>
               <p className="text-xs sm:text-sm text-gray-400 font-sans">
                 {ach.event}
+                {ach.id === 'gfg-hackfest' && ' (Click to view story)'}
               </p>
             </motion.div>
           </BlurFade>

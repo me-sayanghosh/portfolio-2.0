@@ -5,6 +5,12 @@ import AboutMeBanner from './AboutMeBanner';
 import AboutCollageSection from './AboutCollageSection';
 import DirectionAwareAboutHero from '../../../components/ui/direction-aware-selection';
 import AboutBentoAndCommitsSection from './AboutBentoAndCommitsSection';
+import AboutNow from './AboutNow';
+import AboutNumbers from './AboutNumbers';
+import AboutToolbox from './AboutToolbox';
+import AboutPath from './AboutPath';
+import AboutOffScreen from './AboutOffScreen';
+import AboutKeepReading from './AboutKeepReading';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
 import Breadcrumb from '../../../components/ui/Breadcrumb';
 
@@ -67,6 +73,18 @@ export default function AboutSection() {
         <BlurFade delay={BLUR_FADE_DELAY * 5}>
           <AboutBentoAndCommitsSection />
         </BlurFade>
+
+        <AboutNow />
+
+        <AboutNumbers />
+
+        <AboutToolbox />
+
+        <AboutPath />
+
+        <AboutOffScreen />
+
+        <AboutKeepReading />
 
         <div className="space-y-10 pt-6">
           {STORIES.map((story, index) => (

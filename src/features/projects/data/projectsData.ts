@@ -12,7 +12,7 @@ export interface ApiEndpointItem {
 export interface Project {
   id: string;
   title: string;
-  tag: 'web' | 'Developer Tools' | 'Analytics';
+  tag: 'web' | 'Developer Tools' | 'Analytics' | 'Desktop';
   subtitle: string;
   bannerImg: string;
   logoImg?: string;
@@ -28,6 +28,45 @@ export interface Project {
 }
 
 export const projectsData: Project[] = [
+  {
+    id: 'brrrdock',
+    title: 'Brrrdock',
+    tag: 'Desktop',
+    subtitle: "Snow that lands on your Mac's windows and Dock.",
+    bannerImg: '/assets/brrrdock-banner.svg',
+    icon: '❄️',
+    tags: ['macOS', 'Swift', 'Menu bar app'],
+    overview: 'Brrrdock is a free menu bar app for macOS 13 or later that draws winter over whatever you are doing. Snow settles on your windows and Dock, elves clear the drifts, Santa flies your messages and lights hang along the top. Clicks pass straight through.',
+    features: [
+      'Snow settles on windows and the Dock, and tumbles off when a window moves.',
+      'Santa drives along the Dock or flies past towing your message.',
+      'Light strings, penguins on your windows and a snowman that builds himself.',
+      'A snow timer for focus sessions and an Advent calendar.',
+      'A brrrdock:// link that scripts can open, for example to announce a passed build.',
+      'Hides during calls and full-screen video. No account.',
+    ],
+    setupGuide: ['curl -fsSL https://brrrdock.pages.dev/install.sh | sh'],
+    github: 'https://github.com/me-sayanghosh/brrrdock-releases',
+    live: 'https://brrrdock.pages.dev/',
+  },
+  {
+    id: 'multigravity',
+    title: 'MultiGravity',
+    tag: 'Developer Tools',
+    subtitle: 'Run Antigravity agents on several accounts side by side, from one desktop app.',
+    bannerImg: '/assets/multigravity-banner.svg',
+    icon: '🪐',
+    tags: ['Desktop app', 'macOS', 'Windows', 'Linux', 'React', 'TypeScript'],
+    overview: 'MultiGravity is a desktop app for running Antigravity CLI agents in parallel, with failover between your own accounts. It needs the Antigravity CLI (agy).',
+    features: [
+      'Agents running on several accounts side by side.',
+      'Failover between your own accounts.',
+      'Builds for macOS (Apple silicon), Windows and Linux, each release with SHA-256 checksums.',
+      'Update checks from inside the app.',
+    ],
+    github: 'https://github.com/me-sayanghosh/multigravity-releases',
+    live: 'https://multigravity.space',
+  },
   {
     id: 'droptalk',
     title: 'DropTalk',
@@ -192,6 +231,11 @@ export const projectsData: Project[] = [
       'Geolocation-based 7-day weather forecasting.',
       'Fast client-side caching & responsive UI.'
     ],
-    github: 'https://github.com/me-sayanghosh',
+    github: 'https://github.com/me-sayanghosh/veritas-ai',
+    live: 'https://veritas-ai-tau.vercel.app',
   }
 ];
+
+export const FEATURED_PROJECT_IDS = ['brrrdock', 'multigravity', 'droptalk'];
+
+export const featuredProjects = FEATURED_PROJECT_IDS.map((id) => projectsData.find((p) => p.id === id)!);

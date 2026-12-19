@@ -9,6 +9,7 @@ import Breadcrumb from '../../components/ui/Breadcrumb';
 const TAG_GRADIENTS: Record<Project['tag'], string> = {
   web: 'from-violet-600 to-violet-800',
   'Developer Tools': 'from-blue-600 to-indigo-700',
+  Desktop: 'from-sky-600 to-sky-800',
   Analytics: 'from-slate-600 to-slate-800',
 };
 
@@ -77,6 +78,9 @@ export default function ProjectsPage() {
                         <h2 className="font-bricolage text-lg sm:text-xl font-bold tracking-tight text-neutral-900 dark:text-white group-hover:text-amber-500 dark:group-hover:text-amber-400 transition-colors line-clamp-1">
                           {project.title}
                         </h2>
+                        {index === 0 && (
+                          <span className="shrink-0 px-2 py-0.5 rounded-full border border-amber-500/40 text-[10px] font-semibold text-amber-500">Latest build</span>
+                        )}
                       </div>
 
                       <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 font-sans leading-relaxed line-clamp-2 px-0.5">
