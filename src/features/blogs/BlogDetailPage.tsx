@@ -30,6 +30,10 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
   if (!blog) {
     notFound();
   }
+  const byDate = [...blogsData].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+  const position = byDate.findIndex((b) => b.id === blog.id);
+  const older = byDate[position - 1];
+  const newer = byDate[position + 1];
   const shared = (tags: string[]) => tags.filter((t) => blog.tags.includes(t)).length;
   const moreArticles = blogsData
     .filter((b) => b.id !== blog.id)
@@ -250,6 +254,11 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
           </div>
         </div>
       )}
+
+      <nav aria-label="Older and newer posts" className="mt-8 flex justify-between gap-4 text-sm text-gray-300">
+        {older ? <Link href={`/blogs/${older.id}`} className="hover:underline">← {older.title}</Link> : <span />}
+        {newer && <Link href={`/blogs/${newer.id}`} className="text-right hover:underline">{newer.title} →</Link>}
+      </nav>
 
       <SubscribeBox />
 
