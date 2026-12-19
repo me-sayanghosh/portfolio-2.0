@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ImagesBadge } from '../../../components/ui/images-badge';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
+import { PROFILE } from '../../../lib/profile';
 import { RESUME_URL, SOCIAL_LINKS, type SocialLinkItem } from '../../../lib/constants';
 
 function SocialIcon({ id }: { id: SocialLinkItem['id'] }) {
@@ -112,6 +113,7 @@ export default function HeroSection() {
           <p className="font-sans text-lg sm:text-[20px] font-medium text-gray-200 mb-3 tracking-[-0.8px] leading-[24px]">
             Building web apps, backend APIs, and AI tools.
           </p>
+          <p className="text-xs font-mono text-gray-400 mb-3">~ {PROFILE.role} at {PROFILE.company}</p>
 
           <p className="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-3xl mb-6 font-sans">
             I am Sayan, a full-stack developer working out of Kalyani, India. I design REST APIs and databases and build responsive interfaces.
