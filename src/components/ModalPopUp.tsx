@@ -1,7 +1,6 @@
 'use client';
 
-import { useState } from 'react';
-import { X, Heart } from 'lucide-react';
+import { X } from 'lucide-react';
 
 interface ModalProps {
   isOpen: boolean;
@@ -9,18 +8,7 @@ interface ModalProps {
 }
 
 export default function ModalPopUp({ isOpen, onClose }: ModalProps) {
-  const [likes, setLikes] = useState(142);
-  const [liked, setLiked] = useState(false);
-
   if (!isOpen) return null;
-
-  const handleLike = () => {
-    setLiked((prev) => {
-      const next = !prev;
-      setLikes((count) => (next ? count + 1 : count - 1));
-      return next;
-    });
-  };
 
   return (
     <div
@@ -74,24 +62,7 @@ export default function ModalPopUp({ isOpen, onClose }: ModalProps) {
             <h3 className="text-2xl font-black text-white tracking-tight">Top 5 Finalist</h3>
             <p className="text-xs text-gray-300 font-medium">GeeksforGeeks Kolkata Hackfest 2k26</p>
           </div>
-
-          <div className="flex items-center justify-center space-x-2">
-            <button
-              type="button"
-              aria-label={liked ? 'Unlike achievement' : 'Like achievement'}
-              onClick={handleLike}
-              className={`p-3 rounded-full border transition-all ${
-                liked
-                  ? 'bg-rose-500 border-rose-400 text-white scale-110 shadow-lg shadow-rose-500/50'
-                  : 'bg-black/50 border-white/20 text-rose-400 hover:scale-105'
-              }`}
-            >
-              <Heart className={`w-6 h-6 ${liked ? 'fill-current' : ''}`} />
-            </button>
-            <span className="text-xs font-bold text-gray-200">{likes}</span>
-          </div>
         </div>
-
       </div>
     </div>
   );
