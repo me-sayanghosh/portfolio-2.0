@@ -48,9 +48,10 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
           {blog.title}
         </h1>
 
-        <p className="text-xs sm:text-base md:text-lg text-gray-300 leading-relaxed font-sans">
-          {blog.excerpt}
-        </p>
+        <div className="p-4 rounded-xl border border-white/10 bg-[#181818]">
+          <p className="text-xs font-semibold text-amber-500 mb-1">TL;DR</p>
+          <p className="text-xs sm:text-base text-gray-300 leading-relaxed">{blog.excerpt}</p>
+        </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-b border-white/10 py-3">
           <div className="flex items-center gap-2.5 sm:gap-3">
