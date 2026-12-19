@@ -234,3 +234,7 @@ export const projectsData: Project[] = [
     github: 'https://github.com/me-sayanghosh',
   }
 ];
+
+export const FEATURED_PROJECT_IDS = ['brrrdock', 'multigravity', 'droptalk'];
+
+export const featuredProjects = FEATURED_PROJECT_IDS.map((id) => projectsData.find((p) => p.id === id)!);
