@@ -207,6 +207,12 @@ export default function HirePage() {
         </p>
       </Section>
 
+      <p className="text-sm text-gray-400">
+        More: <Link href="/skills" className="underline underline-offset-4">skills</Link>,{' '}
+        <Link href="/publications" className="underline underline-offset-4">publications</Link> and the{' '}
+        <Link href="/media" className="underline underline-offset-4">media kit</Link>.
+      </p>
+
       <div className="-mx-4 sm:-mx-6">
         <ContactAndSignature />
       </div>
