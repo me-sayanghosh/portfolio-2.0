@@ -77,6 +77,8 @@ export const metadata: Metadata = {
     canonical: BASE_URL,
     types: {
       'application/rss+xml': [{ url: `${BASE_URL}/feed.xml`, title: 'Sayan Ghosh — RSS Feed' }],
+      'text/plain': [{ url: `${BASE_URL}/llms.txt`, title: 'llms.txt' }],
+      'application/json': [{ url: `${BASE_URL}/knowledge.json`, title: 'Profile data' }],
     },
   },
   openGraph: {
