@@ -349,7 +349,7 @@ spec:
     date: 'Nov 01, 2026',
     readTime: '15 min read',
     tags: ['Hardware', 'RISC-V', 'Semiconductors', 'Systems Architecture', 'Silicon'],
-    coverImage: '/assets/blogs/riscv-silicon-economics.png',
+    coverImage: '/assets/blogs/risc-v-silicon-economics.png',
     author: DEFAULT_AUTHOR,
     sections: [
       {

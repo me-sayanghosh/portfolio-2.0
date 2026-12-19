@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ProjectDetailPage } from '../../../src/features/projects';
 import { projectsData } from '../../../src/features/projects/data/projectsData';
-import { BASE_URL, buildBreadcrumbSchema, buildProjectSchema, createGraphJsonLd } from '../../../src/lib/jsonLd';
+import { buildBreadcrumbSchema, buildProjectSchema, createGraphJsonLd } from '../../../src/lib/jsonLd';
+import { createPageMetadata } from '../../../src/lib/metadata';
 
 export async function generateStaticParams() {
   return projectsData.map((project) => ({
@@ -26,36 +27,21 @@ export async function generateMetadata({
 
   const description = project.overview.slice(0, 160);
 
-  return {
+  return createPageMetadata({
     title: project.title,
     description,
+    ogDescription: project.subtitle,
+    path: `/projects/${project.id}`,
+    ogType: 'article',
     keywords: [project.title, ...project.tags, 'Sayan Ghosh', 'Project', 'Full-Stack'],
-    alternates: {
-      canonical: `${BASE_URL}/projects/${project.id}`,
+    image: {
+      url: `/projects/${project.id}/opengraph-image`,
+      width: 1200,
+      height: 630,
+      alt: `${project.title} by Sayan Ghosh`,
+      type: 'image/png',
     },
-    openGraph: {
-      title: `${project.title} | Sayan Ghosh Portfolio`,
-      description: project.subtitle,
-      url: `${BASE_URL}/projects/${project.id}`,
-      siteName: 'Sayan Ghosh Portfolio',
-      type: 'article',
-      images: [
-        {
-          url: `/projects/${project.id}/opengraph-image`,
-          width: 1200,
-          height: 630,
-          alt: `${project.title} by Sayan Ghosh`,
-          type: 'image/png',
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${project.title} | Sayan Ghosh`,
-      description: project.subtitle,
-      images: [`/projects/${project.id}/opengraph-image`],
-    },
-  };
+  });
 }
 
 export default async function ProjectDetailRoute({

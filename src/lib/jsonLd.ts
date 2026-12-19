@@ -2,6 +2,7 @@ import { BlogItem } from '../features/blogs/data/blogsData';
 import { Project } from '../features/projects/data/projectsData';
 
 export const BASE_URL = 'https://thesayan.vercel.app';
+export const SITE_NAME = 'Sayan Ghosh';
 
 export const personEntity = {
   '@type': 'Person',
@@ -56,9 +57,9 @@ export const personEntity = {
 export const websiteEntity = {
   '@type': 'WebSite',
   '@id': `${BASE_URL}/#website`,
-  url: BASE_URL,
-  name: 'Sayan Ghosh — Portfolio & Engineering Blog',
-  alternateName: ['Sayan Ghosh Portfolio', 'Sayan Ghosh Developer'],
+  url: `${BASE_URL}/`,
+  name: SITE_NAME,
+  alternateName: ['Sayan Ghosh Portfolio', 'thesayan.vercel.app'],
   publisher: {
     '@id': `${BASE_URL}/#person`,
   },
@@ -74,7 +75,7 @@ export function createGraphJsonLd(...entities: Record<string, unknown>[]) {
   };
 }
 
-export const rootJsonLd = createGraphJsonLd(personEntity, websiteEntity);
+export const rootJsonLd = createGraphJsonLd(personEntity);
 
 export function buildBreadcrumbSchema(items: { name: string; url: string }[]) {
   return {
@@ -203,7 +204,7 @@ export function buildCollectionSchema(
   };
 }
 
-export function buildGallerySchema(items: { title: string; img: string }[] = []) {
+export function buildGallerySchema() {
   const url = `${BASE_URL}/gallery`;
   return {
     '@type': 'ImageGallery',
@@ -215,15 +216,6 @@ export function buildGallerySchema(items: { title: string; img: string }[] = [])
     author: {
       '@id': `${BASE_URL}/#person`,
     },
-    ...(items.length > 0
-      ? {
-          image: items.map((item) => ({
-            '@type': 'ImageObject',
-            name: item.title,
-            contentUrl: item.img.startsWith('http') ? item.img : `${BASE_URL}${item.img}`,
-          })),
-        }
-      : {}),
   };
 }
 

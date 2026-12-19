@@ -1,81 +1,44 @@
 'use client';
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { cn } from "../../lib/utils";
 
 interface ImagesBadgeProps {
-  text?: string;
-  images?: string[];
-  className?: string;
-  href?: string;
-  target?: string;
-  onClick?: () => void;
-  folderSize?: { width: number; height: number };
-  teaserImageSize?: { width: number; height: number };
-  hoverImageSize?: { width: number; height: number };
-  hoverTranslateY?: number;
-  hoverSpread?: number;
-  hoverRotation?: number;
+  images: string[];
+  onClick: () => void;
 }
 
-export function ImagesBadge({
-  text,
-  images = [
-    "/assets/collage-elements/mountain_polaroid.webp",
-    "/assets/collage-elements/sayan_portrait.webp",
-    "/assets/collage-elements/guitar_polaroid.webp",
-  ],
-  className,
-  href,
-  target,
-  onClick,
-  folderSize = { width: 34, height: 26 },
-  teaserImageSize = { width: 22, height: 16 },
-  hoverImageSize = { width: 48, height: 32 },
-  hoverTranslateY = -35,
-  hoverSpread = 20,
-  hoverRotation = 15,
-}: ImagesBadgeProps) {
+const FOLDER_SIZE = { width: 34, height: 26 };
+const TEASER_SIZE = { width: 22, height: 16 };
+const HOVER_SIZE = { width: 48, height: 32 };
+const HOVER_TRANSLATE_Y = -35;
+const HOVER_SPREAD = 20;
+const HOVER_ROTATION = 15;
+
+export function ImagesBadge({ images, onClick }: ImagesBadgeProps) {
   const [isHovered, setIsHovered] = useState(false);
 
-  const displayImages = images ? images.slice(0, 3) : [];
-  const tabWidth = folderSize.width * 0.375;
-  const tabHeight = folderSize.height * 0.25;
-
-  const Component = href ? "a" : "div";
+  const displayImages = images.slice(0, 3);
+  const tabWidth = FOLDER_SIZE.width * 0.375;
+  const tabHeight = FOLDER_SIZE.height * 0.25;
 
   return (
-    <Component
-      href={href}
-      target={target}
-      rel={target === "_blank" ? "noopener noreferrer" : undefined}
+    <div
       onClick={onClick}
-      aria-label={text || "Open gallery"}
-      className={cn(
-        "relative inline-flex cursor-pointer items-center perspective-[1000px] transform-3d select-none group active:scale-95 transition-transform",
-        className
-      )}
+      aria-label="Open gallery"
+      className="relative inline-flex cursor-pointer items-center perspective-[1000px] transform-3d select-none group active:scale-95 transition-transform"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {text && (
-        <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 scale-95 group-hover:scale-100 transition-all duration-200 pointer-events-none z-30">
-          <div className="bg-[#262626] border border-white/20 text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-xl whitespace-nowrap relative">
-            {text}
-            <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[#262626]" />
-          </div>
-        </div>
-      )}
-
       <motion.div
         className={cn(
           "relative flex-shrink-0 transition-all duration-300 transform-gpu",
           isHovered ? "grayscale-0 opacity-100 scale-105" : "grayscale opacity-80"
         )}
         style={{
-          width: folderSize.width,
-          height: folderSize.height,
+          width: FOLDER_SIZE.width,
+          height: FOLDER_SIZE.height,
           transformStyle: "preserve-3d",
         }}
       >
@@ -97,16 +60,16 @@ export function ImagesBadge({
             totalImages === 1
               ? 0
               : totalImages === 2
-                ? (index - 0.5) * hoverRotation
-                : (index - 1) * hoverRotation;
+                ? (index - 0.5) * HOVER_ROTATION
+                : (index - 1) * HOVER_ROTATION;
 
-          const hoverY = hoverTranslateY - (totalImages - 1 - index) * 3;
+          const hoverY = HOVER_TRANSLATE_Y - (totalImages - 1 - index) * 3;
           const hoverX =
             totalImages === 1
               ? 0
               : totalImages === 2
-                ? (index - 0.5) * hoverSpread
-                : (index - 1) * hoverSpread;
+                ? (index - 0.5) * HOVER_SPREAD
+                : (index - 1) * HOVER_SPREAD;
 
           const teaseY = -4 - (totalImages - 1 - index) * 1;
           const teaseRotation =
@@ -124,10 +87,10 @@ export function ImagesBadge({
                 x: `calc(-50% + ${isHovered ? hoverX : 0}px)`,
                 y: isHovered ? hoverY : teaseY,
                 rotate: isHovered ? baseRotation : teaseRotation,
-                width: isHovered ? hoverImageSize.width : teaserImageSize.width,
+                width: isHovered ? HOVER_SIZE.width : TEASER_SIZE.width,
                 height: isHovered
-                  ? hoverImageSize.height
-                  : teaserImageSize.height,
+                  ? HOVER_SIZE.height
+                  : TEASER_SIZE.height,
               }}
               transition={{
                 type: "spring",
@@ -170,6 +133,6 @@ export function ImagesBadge({
           <div className="absolute top-1 right-1 left-1 h-px bg-amber-200/50" />
         </motion.div>
       </motion.div>
-    </Component>
+    </div>
   );
 }

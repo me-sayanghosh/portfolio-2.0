@@ -1,8 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { notFound, useParams } from 'next/navigation';
-import { motion } from 'framer-motion';
+import { notFound } from 'next/navigation';
 import {
   Calendar,
   Clock,
@@ -18,15 +17,13 @@ import { renderFormattedText } from '../../lib/formatText';
 import { useCopyToClipboard } from '../../lib/useCopyToClipboard';
 
 interface BlogDetailPageProps {
-  blogId?: string;
+  blogId: string;
 }
 
 export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
-  const params = useParams();
-  const id = blogId || params?.id;
   const { copiedKey, copy } = useCopyToClipboard<'link' | number>();
 
-  const blog = blogsData.find((b) => b.id === id);
+  const blog = blogsData.find((b) => b.id === blogId);
 
   if (!blog) {
     notFound();
@@ -34,14 +31,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
   const moreArticles = blogsData.filter((b) => b.id !== blog.id).slice(0, 2);
 
   return (
-    <motion.div
-      key={`blog-detail-${blog.id}`}
-      initial={{ opacity: 0, y: 15 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -15 }}
-      transition={{ duration: 0.35, ease: 'easeInOut' }}
-      className="pt-3 sm:pt-24 pb-16 sm:pb-24 max-w-4xl mx-auto px-4 sm:px-6"
-    >
+    <div className="pt-3 sm:pt-24 pb-16 sm:pb-24 max-w-4xl mx-auto px-4 sm:px-6">
       <Breadcrumb
         items={[
           { label: 'Home', href: '/' },
@@ -194,9 +184,9 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
       {moreArticles.length > 0 && (
         <div className="mb-14 sm:mb-16">
           <div className="flex items-center justify-between mb-4 sm:mb-6">
-            <h3 className="font-bricolage text-lg sm:text-2xl font-bold text-white tracking-tight">
+            <h2 className="font-bricolage text-lg sm:text-2xl font-bold text-white tracking-tight">
               More Articles
-            </h3>
+            </h2>
             <Link
               href="/blogs"
               className="text-xs sm:text-sm text-amber-500 hover:text-amber-400 font-semibold flex items-center gap-1 transition-colors cursor-pointer"
@@ -226,9 +216,9 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
                   <div className="flex items-center justify-end text-[10px] sm:text-[11px] text-gray-400 mb-1.5">
                     <span>{article.readTime}</span>
                   </div>
-                  <h4 className="text-xs sm:text-base font-bold text-white group-hover:text-amber-400 transition-colors line-clamp-2 mb-1.5 leading-snug">
+                  <h3 className="text-xs sm:text-base font-bold text-white group-hover:text-amber-400 transition-colors line-clamp-2 mb-1.5 leading-snug">
                     {article.title}
-                  </h4>
+                  </h3>
                   <p className="text-[11px] sm:text-xs text-gray-400 line-clamp-2 font-sans">
                     {article.excerpt}
                   </p>
@@ -244,6 +234,6 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
       )}
 
       <ContactAndSignature />
-    </motion.div>
+    </div>
   );
 }

@@ -40,14 +40,7 @@ export default function GalleryPage() {
   }, []);
 
   return (
-    <motion.div
-      key="gallery-page"
-      initial={{ opacity: 0, y: 15 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -15 }}
-      transition={{ duration: 0.35, ease: 'easeInOut' }}
-      className="pt-6 sm:pt-10 pb-16 max-w-6xl mx-auto px-2.5 sm:px-6"
-    >
+    <div className="pt-6 sm:pt-10 pb-16 max-w-6xl mx-auto px-2.5 sm:px-6">
       <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Gallery' }]} className="mb-3" />
 
       <div className="mb-10">
@@ -60,17 +53,7 @@ export default function GalleryPage() {
       </div>
 
       <div>
-        <Masonry
-          items={GALLERY_ITEMS}
-          onItemClick={(item) => setSelectedItem(item)}
-          ease="power3.out"
-          duration={0.6}
-          stagger={0.05}
-          animateFrom="bottom"
-          scaleOnHover={true}
-          hoverScale={0.96}
-          blurToFocus={true}
-        />
+        <Masonry items={GALLERY_ITEMS} onItemClick={setSelectedItem} />
       </div>
 
       <AnimatePresence>
@@ -110,6 +93,6 @@ export default function GalleryPage() {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </div>
   );
 }

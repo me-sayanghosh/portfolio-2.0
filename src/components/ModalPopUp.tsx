@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { X, Heart } from 'lucide-react';
 
 interface ModalProps {
@@ -28,7 +28,7 @@ export default function ModalPopUp({ isOpen, onClose }: ModalProps) {
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-sm sm:max-w-md max-h-[90vh] bg-[#0D0F17] border border-white/20 rounded-3xl overflow-hidden shadow-2xl flex flex-col justify-between min-h-[500px] sm:min-h-[580px]"
+        className="keep-dark relative w-full max-w-sm sm:max-w-md max-h-[90vh] bg-[#0D0F17] border border-white/20 rounded-3xl overflow-hidden shadow-2xl flex flex-col justify-between min-h-[500px] sm:min-h-[580px]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="p-4 flex items-center justify-between bg-gradient-to-b from-black/80 to-transparent relative z-20">
@@ -77,6 +77,8 @@ export default function ModalPopUp({ isOpen, onClose }: ModalProps) {
 
           <div className="flex items-center justify-center space-x-2">
             <button
+              type="button"
+              aria-label={liked ? 'Unlike achievement' : 'Like achievement'}
               onClick={handleLike}
               className={`p-3 rounded-full border transition-all ${
                 liked

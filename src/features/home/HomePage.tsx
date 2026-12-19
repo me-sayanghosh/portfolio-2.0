@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import HeroSection from './components/HeroSection';
 import HomeAboutSection from './components/HomeAboutSection';
 import HomeEducationSection from './components/HomeEducationSection';
@@ -12,13 +11,7 @@ import { ContactAndSignature } from '../contact';
 
 export default function HomePage() {
   return (
-    <motion.div
-      key="home-page"
-      initial={{ opacity: 0, y: 15 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -15 }}
-      transition={{ duration: 0.35, ease: 'easeInOut' }}
-    >
+    <div>
       <HeroSection />
       <HomeAboutSection />
       <HomeExperienceSection />
@@ -27,6 +20,6 @@ export default function HomePage() {
       <HomeEducationSection />
       <HomeAchievementsSection />
       <ContactAndSignature />
-    </motion.div>
+    </div>
   );
 }

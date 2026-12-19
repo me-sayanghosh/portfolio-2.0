@@ -9,7 +9,7 @@ import RegisterSW from '../src/components/RegisterSW';
 import PWAInstallPrompt from '../src/components/PWAInstallPrompt';
 import { ThemeProvider } from '../src/components/ThemeProvider';
 import AuthProvider from '../src/components/AuthProvider';
-import { BASE_URL, rootJsonLd } from '../src/lib/jsonLd';
+import { BASE_URL, SITE_NAME, rootJsonLd } from '../src/lib/jsonLd';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -44,9 +44,10 @@ const caveat = Caveat({
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
+  applicationName: SITE_NAME,
   title: {
-    default: 'Sayan Ghosh | Full-Stack & AI Engineer',
-    template: '%s | Sayan Ghosh',
+    default: `${SITE_NAME} | Full-Stack & AI Engineer`,
+    template: `%s | ${SITE_NAME}`,
   },
   description:
     'Personal portfolio of Sayan Ghosh — Full-Stack Developer, AI Engineer, and Open-Source Builder based in Kalyani, West Bengal.',
@@ -81,7 +82,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: BASE_URL,
-    siteName: 'Sayan Ghosh Portfolio',
+    siteName: SITE_NAME,
     title: 'Sayan Ghosh | Full-Stack & AI Engineer',
     description:
       'Full-stack developer and AI engineer building web apps, APIs, and distributed systems in Kalyani, India.',
@@ -129,9 +130,11 @@ export const metadata: Metadata = {
   manifest: '/manifest.json',
   icons: {
     icon: [
+      { url: '/favicon.ico', sizes: 'any' },
       { url: '/icons/icon-192x192.png', sizes: '192x192', type: 'image/png' },
       { url: '/icons/icon-512x512.png', sizes: '512x512', type: 'image/png' },
     ],
+    shortcut: '/favicon.ico',
     apple: [
       { url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
     ],

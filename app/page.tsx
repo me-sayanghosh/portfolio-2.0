@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { HomePage } from '../src/features/home';
-import { BASE_URL, createGraphJsonLd } from '../src/lib/jsonLd';
+import { BASE_URL, createGraphJsonLd, websiteEntity } from '../src/lib/jsonLd';
 import { createPageMetadata } from '../src/lib/metadata';
 
 export const metadata: Metadata = createPageMetadata({
@@ -20,13 +20,16 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 export default function HomeRoute() {
-  const homeJsonLd = createGraphJsonLd({
+  const homeJsonLd = createGraphJsonLd(websiteEntity, {
     '@type': 'ProfilePage',
     '@id': `${BASE_URL}/#profile`,
-    url: BASE_URL,
+    url: `${BASE_URL}/`,
     name: 'Sayan Ghosh — Portfolio & Profile',
     description:
       'Official portfolio of Sayan Ghosh — Full-Stack Developer, AI Enthusiast, and Open-Source Builder based in Kalyani, West Bengal.',
+    isPartOf: {
+      '@id': `${BASE_URL}/#website`,
+    },
     mainEntity: {
       '@id': `${BASE_URL}/#person`,
     },
