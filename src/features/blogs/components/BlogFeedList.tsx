@@ -9,34 +9,31 @@ interface BlogFeedListProps {
   className?: string;
 }
 
-export default function BlogFeedList({
-  items,
-  headingLevel = 'h2',
-  delayStepIndex = 2,
-  className = 'mb-14 sm:mb-16',
-}: BlogFeedListProps) {
+export default function BlogFeedList({ items, headingLevel = 'h2', delayStepIndex = 2, className = 'mb-10' }: BlogFeedListProps) {
   const Heading = headingLevel;
 
   return (
-    <div className={`divide-y divide-white/10 border-t border-b border-white/10 ${className}`}>
-      {items.map((blog, index) => (
-        <BlurFade key={blog.id} delay={BLUR_FADE_DELAY * delayStepIndex + index * 0.04}>
-          <Link
-            href={`/blogs/${blog.id}`}
-            className="block py-3.5 sm:py-4 px-2 sm:px-3 hover:bg-white/[0.03] active:bg-white/[0.06] transition-colors cursor-pointer group select-none rounded-md"
-          >
-            <Heading className="text-sm sm:text-base font-bold text-white group-hover:text-accent group-active:text-accent transition-colors tracking-tight leading-snug">
-              {blog.title}
-              {blog.id === blogsData[0].id && (
-                <span className="ml-2 px-2 py-0.5 rounded-full border border-accent/40 text-[10px] font-semibold text-accent align-middle">Latest</span>
-              )}
-            </Heading>
-            <p className="text-xs sm:text-sm text-gray-400 font-sans mt-1 line-clamp-1 sm:line-clamp-2 leading-relaxed">
-              {blog.excerpt}
-            </p>
-          </Link>
-        </BlurFade>
-      ))}
+    <div className={`grid gap-4 sm:grid-cols-2 ${className}`}>
+      {items.map((blog, index) => {
+        const lead = blog.id === blogsData[0].id && index === 0;
+        return (
+          <div key={blog.id} className={lead ? 'sm:col-span-2' : ''}>
+          <BlurFade delay={BLUR_FADE_DELAY * delayStepIndex + index * 0.04}>
+            <Link href={`/blogs/${blog.id}`} className={`tile group flex h-full flex-col gap-3 p-2 ${lead ? 'sm:flex-row sm:items-center sm:gap-5' : ''}`}>
+              <span className={`block aspect-video shrink-0 overflow-hidden rounded-lg bg-hover ${lead ? 'sm:w-1/2' : ''}`}>
+                <img src={blog.coverImage} alt="" loading={index < 3 ? 'eager' : 'lazy'} className="h-full w-full object-cover" />
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col px-1 pb-1">
+                {lead && <span className="kicker mb-2 text-accent">Latest</span>}
+                <Heading className={`font-display leading-tight text-ink ${lead ? 'text-2xl sm:text-3xl' : 'text-xl'}`}>{blog.title}</Heading>
+                <span className={`mt-1.5 text-sm leading-relaxed text-muted ${lead ? 'line-clamp-3' : 'line-clamp-2'}`}>{blog.excerpt}</span>
+                <span className="mt-auto pt-2 font-mono text-xs text-muted">{blog.date} · {blog.readTime}</span>
+              </span>
+            </Link>
+          </BlurFade>
+          </div>
+        );
+      })}
     </div>
   );
 }

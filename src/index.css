@@ -292,7 +292,7 @@ html.lenis, html.lenis body {
   .btn-solid { @apply border-ink bg-ink text-panel hover:bg-ink/85; }
   .tile { @apply relative isolate overflow-hidden rounded-xl border border-line bg-card/70 transition duration-300 hover:border-muted/40 hover:bg-hover/70; }
   .prose-link { @apply font-semibold text-ink underline decoration-muted decoration-dashed decoration-1 underline-offset-4 hover:decoration-accent hover:decoration-solid; }
-  .kicker { @apply font-mono text-[11px] uppercase tracking-[0.2em] text-muted; }
+  .kicker { @apply font-mono text-xs uppercase tracking-[0.16em] text-muted; }
 }
 
 /* Pointer spotlight on cards; --mx and --my are set by Shell */

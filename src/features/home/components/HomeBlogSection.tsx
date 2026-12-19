@@ -18,7 +18,7 @@ export default function HomeBlogSection() {
               <span className="min-w-0 px-1 pb-1 sm:p-0 sm:pr-2">
                 <h3 className="line-clamp-2 font-display text-xl leading-snug text-ink sm:line-clamp-1">{blog.title}</h3>
                 <span className="line-clamp-1 text-sm text-muted">{blog.excerpt}</span>
-                <span className="mt-1.5 block font-mono text-[11px] text-muted">{blog.date} · {blog.readTime}</span>
+                <span className="mt-1.5 block font-mono text-xs text-muted">{blog.date} · {blog.readTime}</span>
               </span>
             </Link>
           </li>

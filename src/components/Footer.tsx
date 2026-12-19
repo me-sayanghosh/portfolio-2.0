@@ -54,8 +54,8 @@ function Player() {
   }, []);
 
   return (
-    <div className="mt-10">
-      <p className="kicker mb-3 flex items-center gap-2">
+    <div className="mt-6">
+      <p className="kicker mb-2 flex items-center gap-2">
         <Music2 aria-hidden="true" className="h-3.5 w-3.5 text-accent" />
         Music to code to
       </p>
@@ -67,7 +67,7 @@ function Player() {
       <iframe
         title="Spotify playlist player"
         src={`https://open.spotify.com/embed/playlist/${PROFILE.spotifyPlaylist}?utm_source=generator&theme=0`}
-        height={152}
+        height={80}
         loading="lazy"
         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
         className="block w-full rounded-xl border-0 bg-card"
@@ -96,12 +96,9 @@ export default function Footer() {
 
   return (
     <footer className="relative z-[45] bg-outer">
-      <div className="mx-auto max-w-3xl px-4 pb-8 pt-14 sm:px-6">
-        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <div>
-            <h2 className="dot font-display text-4xl leading-none text-ink sm:text-5xl">Let&apos;s build something</h2>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">Have a product, an API or an AI tool in mind? Send me a note.</p>
-          </div>
+      <div className="mx-auto max-w-3xl px-4 pb-6 pt-10 sm:px-6">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <h2 className="dot font-display text-3xl leading-none text-ink">Let&apos;s build something</h2>
           <div className="flex shrink-0 gap-2">
             <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn-solid">
               <Mail aria-hidden="true" className="h-4 w-4" /> Email me
@@ -115,8 +112,8 @@ export default function Footer() {
 
         <Player />
 
-        <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-10 sm:grid-cols-5">
-          <div className="col-span-2">
+        <div className="mt-8 grid grid-cols-3 gap-x-4 gap-y-7 border-t border-line pt-8 sm:grid-cols-5 sm:gap-x-6">
+          <div className="col-span-3 sm:col-span-2">
             <Link href="/about" className="flex w-fit items-center gap-3">
               <img src="/assets/profile-avatar.webp" alt="" width={44} height={44} loading="lazy" className="h-11 w-11 rounded-xl border border-line object-cover object-[center_15%]" />
               <span>
@@ -148,7 +145,7 @@ export default function Footer() {
               <ul className="space-y-1">
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="inline-block py-1 text-sm text-muted transition-colors hover:text-ink">
+                    <Link href={link.href} className="inline-block py-0.5 text-sm text-muted transition-colors hover:text-ink">
                       {link.label}
                     </Link>
                   </li>
@@ -158,15 +155,15 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-line pt-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-line pt-4 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 {PROFILE.name}. Built with Next.js and Tailwind CSS.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <LocalTime />
-            <a href={PROFILE.previousPortfolio} target="_blank" rel="noopener noreferrer" className="hover:text-ink">Previous portfolio</a>
+            <a href={PROFILE.previousPortfolio} target="_blank" rel="noopener noreferrer" className="py-1 hover:text-ink">Previous portfolio</a>
             {PROFILE.supportUrl && (
-              <a href={PROFILE.supportUrl} target="_blank" rel="noopener noreferrer" className="hover:text-ink">❤ Support me</a>
+              <a href={PROFILE.supportUrl} target="_blank" rel="noopener noreferrer" className="py-1 hover:text-ink">❤ Support me</a>
             )}
-            <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="group inline-flex items-center gap-1 hover:text-ink">
+            <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="group inline-flex items-center gap-1 py-1 hover:text-ink">
               Top <ArrowUp aria-hidden="true" className="h-3.5 w-3.5 transition group-hover:-translate-y-0.5" />
             </button>
           </div>

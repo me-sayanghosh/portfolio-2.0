@@ -218,7 +218,7 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
                     <tr key={i} className="hover:bg-white/5 transition-colors">
                       <td className="py-3 pr-4">
                         <span
-                          className={`px-2.5 py-1 rounded text-[11px] font-bold ${
+                          className={`px-2.5 py-1 rounded text-xs font-bold ${
                             api.method === 'GET'
                               ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
                               : api.method === 'POST'

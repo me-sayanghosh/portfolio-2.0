@@ -26,6 +26,7 @@ export default function GuestbookSection() {
   const [isSignInModalOpen, setIsSignInModalOpen] = useState(false);
   const [isMessageModalOpen, setIsMessageModalOpen] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [brokenImages, setBrokenImages] = useState(() => new Set<string>());
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const fetchEntries = async () => {
@@ -209,10 +210,12 @@ export default function GuestbookSection() {
                 <BlurFade key={entry._id} delay={BLUR_FADE_DELAY * 3 + index * 0.04}>
                   <div className="py-4 flex justify-between items-start gap-4 group hover:bg-zinc-100/70 dark:hover:bg-white/[0.02] transition-colors rounded-lg px-2">
                     <div className="flex gap-3.5 sm:gap-4 flex-1 min-w-0">
-                      {entry.image ? (
+                      {entry.image && !brokenImages.has(entry._id) ? (
                         <img
                           src={entry.image}
-                          alt={entry.name || 'User'}
+                          alt=""
+                          referrerPolicy="no-referrer"
+                          onError={() => setBrokenImages((set) => new Set(set).add(entry._id))}
                           className="rounded-full w-10 h-10 object-cover shrink-0 ring-1 ring-zinc-300 dark:ring-white/15"
                         />
                       ) : (

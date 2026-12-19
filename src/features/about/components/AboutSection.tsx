@@ -73,6 +73,21 @@ export default function AboutSection() {
           <AboutBentoAndCommitsSection />
         </BlurFade>
 
+        <div className="space-y-6 pt-6">
+          {STORIES.map((story, index) => (
+            <BlurFade key={story.title} delay={BLUR_FADE_DELAY * 6 + index * 0.04}>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-5 border-t border-neutral-200 dark:border-white/10">
+                <h3 className="text-lg font-bold text-neutral-900 dark:text-white md:col-span-1">
+                  {story.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-600 dark:text-gray-300 leading-relaxed md:col-span-2">
+                  {story.body}
+                </p>
+              </div>
+            </BlurFade>
+          ))}
+        </div>
+
         <AboutNow />
 
         <AboutNumbers />
@@ -85,31 +100,6 @@ export default function AboutSection() {
 
         <AboutKeepReading />
 
-        <div className="space-y-10 pt-6">
-          {STORIES.map((story, index) => (
-            <BlurFade key={story.title} delay={BLUR_FADE_DELAY * 6 + index * 0.04}>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-6 border-t border-neutral-200 dark:border-white/10">
-                <h3 className="text-lg font-bold text-neutral-900 dark:text-white md:col-span-1">
-                  {story.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 dark:text-gray-300 leading-relaxed md:col-span-2">
-                  {story.body}
-                </p>
-              </div>
-            </BlurFade>
-          ))}
-        </div>
-
-        <BlurFade delay={BLUR_FADE_DELAY * 7}>
-          <div className="py-12 text-center space-y-3">
-            <h2 className="text-6xl sm:text-8xl font-black font-serif italic text-neutral-900 dark:text-white tracking-tight">
-              Thank you
-            </h2>
-            <p className="text-lg sm:text-2xl font-serif text-neutral-600 dark:text-gray-300">
-              Looking forward to <span className="italic font-bold">Connect</span> with You!
-            </p>
-          </div>
-        </BlurFade>
       </div>
     </div>
   );

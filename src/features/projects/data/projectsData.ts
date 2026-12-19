@@ -12,7 +12,7 @@ export interface ApiEndpointItem {
 export interface Project {
   id: string;
   title: string;
-  tag: 'web' | 'Developer Tools' | 'Analytics' | 'Desktop';
+  tag: 'Web' | 'Developer Tools' | 'Analytics' | 'Desktop';
   subtitle: string;
   bannerImg: string;
   logoImg?: string;
@@ -72,7 +72,7 @@ export const projectsData: Project[] = [
   {
     id: 'droptalk',
     title: 'DropTalk',
-    tag: 'web',
+    tag: 'Web',
     subtitle: 'Real-time encrypted chat workspace with E2EE, AI summaries, threaded replies, and presence mapping.',
     bannerImg: '/assets/droptalk-banner.webp',
     logoImg: '/assets/droptalk-logo.webp',
@@ -112,7 +112,7 @@ export const projectsData: Project[] = [
   {
     id: 'hoopit',
     title: 'Hoopit',
-    tag: 'web',
+    tag: 'Web',
     subtitle: 'A full-stack URL shortener with real-time analytics, folder organization, and geolocation tracking.',
     bannerImg: '/assets/hoopit-banner.webp',
     logoImg: '/assets/hoopit-logo.webp',
@@ -151,7 +151,7 @@ export const projectsData: Project[] = [
   {
     id: 'prepdost',
     title: 'PrepDost',
-    tag: 'web',
+    tag: 'Web',
     subtitle: 'AI-powered interview preparation platform built with MERN + Gemini AI.',
     bannerImg: '/assets/prepdost-banner.webp',
     logoImg: '/assets/prepdost-logo.webp',
