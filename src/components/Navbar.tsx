@@ -134,7 +134,7 @@ export default function Navbar() {
     <>
       <nav aria-label="Main Navigation" className="hidden md:flex fixed top-5 left-1/2 -translate-x-1/2 z-50 w-full max-w-4xl px-4 sm:px-6">
         <div className="w-full h-[52px] border border-zinc-200/90 dark:border-white/10 rounded-2xl p-1.5 flex flex-row items-center justify-between bg-white/85 dark:bg-[#121212]/95 backdrop-blur-2xl shadow-[0_8px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.8)] relative transition-colors duration-200">
-          <div ref={navContainerRef} className="flex items-center gap-1 relative">
+          <div ref={navContainerRef} className="flex items-center gap-0.5 lg:gap-1 relative">
             {mounted && spotlight && (
               <motion.div
                 initial={false}
@@ -173,7 +173,7 @@ export default function Navbar() {
                   title={item.label}
                   aria-label={item.label}
                   className={`relative h-[38px] rounded-xl flex items-center justify-center gap-2 text-[13.5px] font-medium transition-colors duration-200 select-none cursor-pointer z-10 active:scale-95 ${
-                    item.iconOnly ? "w-10 px-0" : "px-3.5"
+                    item.iconOnly ? "w-10 px-0" : "px-2.5 lg:px-3.5 whitespace-nowrap"
                   } ${
                     active
                       ? "text-zinc-950 dark:text-white"
