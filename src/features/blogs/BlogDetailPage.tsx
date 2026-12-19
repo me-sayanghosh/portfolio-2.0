@@ -127,7 +127,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
 
       <nav aria-label="In this article" className="mb-8 text-sm">
         <p className="text-xs font-semibold text-gray-400 mb-2">In this article</p>
-        <ol className="space-y-1 list-decimal pl-5 text-gray-300">
+        <ol className="space-y-1 text-gray-300">
           {blog.sections.flatMap((s) => (s.heading ? [s.heading] : [])).map((heading) => (
             <li key={heading}>
               <a href={`#${headingId(heading)}`} className="hover:underline underline-offset-4">{heading}</a>
