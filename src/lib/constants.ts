@@ -3,7 +3,7 @@ export const RESUME_URL =
   'https://drive.google.com/file/d/1GhAigb1WHr6OWLokCNuCMpiZ2e2W_ZA5/view?usp=sharing';
 
 export interface SocialLinkItem {
-  id: 'x' | 'linkedin' | 'email' | 'github' | 'instagram' | 'producthunt';
+  id: 'x' | 'linkedin' | 'email' | 'github' | 'instagram' | 'producthunt' | 'peerlist';
   label: string;
   shortLabel: string;
   href: string;
@@ -52,5 +52,12 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
     shortLabel: 'Product Hunt',
     href: 'https://www.producthunt.com/@sayan_ghosh30',
     ariaLabel: 'Product Hunt profile',
+  },
+  {
+    id: 'peerlist',
+    label: 'Peerlist',
+    shortLabel: 'Peerlist',
+    href: 'https://peerlist.io/sayanghosh1887',
+    ariaLabel: 'Peerlist profile',
   },
 ];
