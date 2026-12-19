@@ -2,13 +2,11 @@
 
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { projectsData } from '../../projects/data/projectsData';
+import { featuredProjects } from '../../projects/data/projectsData';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
 import { ViewAllLink } from '../../../components/ui/view-all-link';
 
 export default function HomeProjectsSection() {
-  const featuredProjects = projectsData.slice(0, 3);
-
   return (
     <section className="py-6 max-w-4xl mx-auto px-4 sm:px-6">
       <BlurFade delay={BLUR_FADE_DELAY * 10}>
