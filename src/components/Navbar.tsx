@@ -81,7 +81,7 @@ function SpotlightGlow({
 export default function Navbar() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   const navContainerRef = useRef<HTMLDivElement>(null);
@@ -99,7 +99,7 @@ export default function Navbar() {
     }
   }, [pathname]);
 
-  const isDark = mounted ? (resolvedTheme === "dark" || theme === "dark") : true;
+  const isDark = mounted ? resolvedTheme === "dark" : true;
 
   const toggleTheme = () => {
     setTheme(isDark ? "light" : "dark");

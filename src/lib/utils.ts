@@ -5,7 +5,7 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-const TIME_UNITS: Array<[number, Intl.RelativeTimeFormatUnit | string]> = [
+const TIME_UNITS: Array<[number, string]> = [
   [31536000, 'year'],
   [2592000, 'month'],
   [86400, 'day'],

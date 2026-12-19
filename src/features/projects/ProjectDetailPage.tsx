@@ -162,26 +162,17 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
             </h2>
             <ul className="space-y-3 font-sans">
               {project.features.map((feature, i) => {
-                const colonIndex = feature.indexOf(':');
-
-                if (colonIndex !== -1) {
-                  const title = feature.slice(0, colonIndex + 1);
-                  const rest = feature.slice(colonIndex + 1);
-                  return (
-                    <li key={i} className="flex items-start space-x-3 text-sm sm:text-base text-gray-300 leading-relaxed">
-                      <span className="text-amber-400 text-base mt-0.5 select-none">•</span>
-                      <span>
-                        <strong className="text-white font-semibold">{title}</strong>
-                        {rest}
-                      </span>
-                    </li>
-                  );
-                }
+                const titleEnd = feature.indexOf(':') + 1;
 
                 return (
                   <li key={i} className="flex items-start space-x-3 text-sm sm:text-base text-gray-300 leading-relaxed">
                     <span className="text-amber-400 text-base mt-0.5 select-none">•</span>
-                    <span>{feature}</span>
+                    <span>
+                      {titleEnd > 0 && (
+                        <strong className="text-white font-semibold">{feature.slice(0, titleEnd)}</strong>
+                      )}
+                      {feature.slice(titleEnd)}
+                    </span>
                   </li>
                 );
               })}
