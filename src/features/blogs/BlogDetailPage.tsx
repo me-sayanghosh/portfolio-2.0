@@ -30,7 +30,11 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
   if (!blog) {
     notFound();
   }
-  const moreArticles = blogsData.filter((b) => b.id !== blog.id).slice(0, 2);
+  const shared = (tags: string[]) => tags.filter((t) => blog.tags.includes(t)).length;
+  const moreArticles = blogsData
+    .filter((b) => b.id !== blog.id)
+    .sort((a, b) => shared(b.tags) - shared(a.tags))
+    .slice(0, 2);
 
   return (
     <div className="pt-3 sm:pt-24 pb-16 sm:pb-24 max-w-4xl mx-auto px-4 sm:px-6">
