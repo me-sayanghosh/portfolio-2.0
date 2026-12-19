@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/media`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE_URL}/who-is-sayan-ghosh`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE_URL}/yearly-recap`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${BASE_URL}/retrospective`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE_URL}/about`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/projects`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${BASE_URL}/blogs`, changeFrequency: 'weekly', priority: 0.9 },
