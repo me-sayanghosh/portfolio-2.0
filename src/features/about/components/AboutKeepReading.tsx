@@ -4,6 +4,8 @@ import { SectionHeading } from '../../../components/PageShell';
 const LINKS: { href: string; title: string; text: string }[] = [
   { href: '/experience', title: 'Experience', text: 'Roles and internships.' },
   { href: '/projects', title: 'Projects', text: 'What I have built.' },
+  { href: '/skills', title: 'Skills', text: 'Languages and tools.' },
+  { href: '/media', title: 'Media kit', text: 'Biographies and assets.' },
 ];
 
 export default function AboutKeepReading() {
