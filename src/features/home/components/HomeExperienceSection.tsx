@@ -7,7 +7,7 @@ import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
 import { ViewAllLink } from '../../../components/ui/view-all-link';
 
 export default function HomeExperienceSection() {
-  const featuredExperiences = experiencesData.slice(0, 2);
+  const featuredExperiences = experiencesData.slice(0, 3);
 
   return (
     <section className="py-6 max-w-4xl mx-auto px-4 sm:px-6">
