@@ -10,6 +10,7 @@ const EXPLORE = [
   { label: 'About', href: '/about' },
   { label: 'Projects', href: '/projects' },
   { label: 'Experience', href: '/experience' },
+  { label: 'Skills', href: '/skills' },
   { label: 'Blogs', href: '/blogs' },
   { label: 'Hire me', href: '/hire' },
 ];
