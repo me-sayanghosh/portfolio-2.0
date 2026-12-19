@@ -309,8 +309,6 @@ html.lenis, html.lenis body {
 
 /* Concave corners that join a tab to the frame */
 .ear { position: absolute; width: 16px; height: 16px; pointer-events: none; }
-.ear-bl { background: radial-gradient(circle at 100% 0, transparent 15.5px, rgb(var(--outer)) 16px); }
-.ear-br { background: radial-gradient(circle at 0 0, transparent 15.5px, rgb(var(--outer)) 16px); }
 .ear-tl { background: radial-gradient(circle at 100% 100%, transparent 15.5px, rgb(var(--outer)) 16px); }
 .ear-tr { background: radial-gradient(circle at 0 100%, transparent 15.5px, rgb(var(--outer)) 16px); }
 

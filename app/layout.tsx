@@ -3,7 +3,6 @@ import '../src/index.css';
 import { Inter, Instrument_Serif, Geist_Mono, Caveat, Bricolage_Grotesque, Plus_Jakarta_Sans, Urbanist } from 'next/font/google';
 import Navbar from '../src/components/Navbar';
 import Footer from '../src/components/Footer';
-import SideTabs from '../src/components/SideTabs';
 import Shell from '../src/components/Shell';
 import SmoothScroll from '../src/components/SmoothScroll';
 import { ModalProvider } from '../src/context/ModalContext';
@@ -160,7 +159,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <SmoothScroll>
                 <a href="#content" className="skip-link">Skip to content</a>
                 <Navbar />
-                <SideTabs />
                 <Shell>{children}</Shell>
                 <Footer />
                 <PWAInstallPrompt />

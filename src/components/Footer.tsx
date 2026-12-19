@@ -3,11 +3,11 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUp, ArrowUpRight, Mail, Music2 } from 'lucide-react';
+import { ArrowUp, Music2 } from 'lucide-react';
 import { isBarePage } from './Shell';
 import SocialIcon from './SocialIcon';
 import { PROFILE } from '../lib/profile';
-import { CONTACT_EMAIL, SOCIAL_LINKS } from '../lib/constants';
+import { SOCIAL_LINKS } from '../lib/constants';
 import type { Track } from '../lib/spotify';
 
 const COLUMNS = [
@@ -54,7 +54,7 @@ function Player() {
   }, []);
 
   return (
-    <div className="mt-6">
+    <div>
       <p className="kicker mb-2 flex items-center gap-2">
         <Music2 aria-hidden="true" className="h-3.5 w-3.5 text-accent" />
         Music to code to
@@ -97,19 +97,6 @@ export default function Footer() {
   return (
     <footer className="relative z-[45] bg-outer">
       <div className="mx-auto max-w-3xl px-4 pb-6 pt-10 sm:px-6">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <h2 className="dot font-display text-3xl leading-none text-ink">Let&apos;s build something</h2>
-          <div className="flex shrink-0 gap-2">
-            <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn-solid">
-              <Mail aria-hidden="true" className="h-4 w-4" /> Email me
-            </a>
-            <Link href="/hire" className="btn group">
-              Hire me
-              <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </Link>
-          </div>
-        </div>
-
         <Player />
 
         <div className="mt-8 grid grid-cols-3 gap-x-4 gap-y-7 border-t border-line pt-8 sm:grid-cols-5 sm:gap-x-6">
