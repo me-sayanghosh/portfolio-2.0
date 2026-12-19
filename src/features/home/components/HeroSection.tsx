@@ -88,6 +88,15 @@ export default function HeroSection() {
             />
           </div>
 
+          <div className="flex items-center gap-2">
+          <a
+            href={SOCIAL_LINKS.find((link) => link.id === 'x')!.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 px-4 py-1 sm:px-5 sm:py-1.5 rounded-full border border-white/20 bg-[#222222] text-white font-urbanist text-xs sm:text-sm font-medium italic hover:border-white/40 active:scale-95 transition-all"
+          >
+            Connect
+          </a>
           <a
             href={RESUME_URL}
             target="_blank"
@@ -96,6 +105,7 @@ export default function HeroSection() {
           >
             My Resume
           </a>
+          </div>
         </div>
       </BlurFade>
 
