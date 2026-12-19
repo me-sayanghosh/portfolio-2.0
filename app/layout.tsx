@@ -3,6 +3,7 @@ import '../src/index.css';
 import { Plus_Jakarta_Sans, Bricolage_Grotesque, Newsreader, Urbanist, Caveat } from 'next/font/google';
 import Navbar from '../src/components/Navbar';
 import Footer from '../src/components/Footer';
+import SocialRail from '../src/components/SocialRail';
 import SmoothScroll from '../src/components/SmoothScroll';
 import { ModalProvider } from '../src/context/ModalContext';
 import RegisterSW from '../src/components/RegisterSW';
@@ -172,6 +173,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <ModalProvider>
               <SmoothScroll>
                 <Navbar />
+                <SocialRail />
                 <main className="min-h-screen pb-24 md:pb-0">
                   {children}
                 </main>
