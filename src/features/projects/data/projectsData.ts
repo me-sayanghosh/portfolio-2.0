@@ -12,7 +12,7 @@ export interface ApiEndpointItem {
 export interface Project {
   id: string;
   title: string;
-  tag: 'web' | 'Developer Tools' | 'Analytics';
+  tag: 'web' | 'Developer Tools' | 'Analytics' | 'Desktop';
   subtitle: string;
   bannerImg: string;
   logoImg?: string;
@@ -28,6 +28,27 @@ export interface Project {
 }
 
 export const projectsData: Project[] = [
+  {
+    id: 'brrrdock',
+    title: 'Brrrdock',
+    tag: 'Desktop',
+    subtitle: "Snow that lands on your Mac's windows and Dock.",
+    bannerImg: '/assets/brrrdock-banner.svg',
+    icon: '❄️',
+    tags: ['macOS', 'Swift', 'Menu bar app'],
+    overview: 'Brrrdock is a free menu bar app for macOS 13 or later that draws winter over whatever you are doing. Snow settles on your windows and Dock, elves clear the drifts, Santa flies your messages and lights hang along the top. Clicks pass straight through.',
+    features: [
+      'Snow settles on windows and the Dock, and tumbles off when a window moves.',
+      'Santa drives along the Dock or flies past towing your message.',
+      'Light strings, penguins on your windows and a snowman that builds himself.',
+      'A snow timer for focus sessions and an Advent calendar.',
+      'A brrrdock:// link that scripts can open, for example to announce a passed build.',
+      'Hides during calls and full-screen video. No account.',
+    ],
+    setupGuide: ['curl -fsSL https://brrrdock.pages.dev/install.sh | sh'],
+    github: 'https://github.com/me-sayanghosh/brrrdock-releases',
+    live: 'https://brrrdock.pages.dev/',
+  },
   {
     id: 'droptalk',
     title: 'DropTalk',
