@@ -18,6 +18,7 @@ const EXPLORE = [
 const MORE = [
   { label: 'Publications', href: '/publications' },
   { label: 'Speaking', href: '/speaking' },
+  { label: 'Media', href: '/media' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'Guestbook', href: '/guestbook' },
 ];
