@@ -42,7 +42,7 @@ function Identity() {
   const image = track?.art || '/assets/profile-avatar.webp';
   return (
     <a href={track ? track.url : '/about'} target={track ? '_blank' : undefined} rel="noopener noreferrer" className="group flex w-fit items-center gap-4">
-      <img src={image} alt="" width={48} height={48} loading="lazy" className="h-12 w-12 rounded-lg object-cover transition duration-300 group-hover:-rotate-6 group-hover:scale-105" />
+      <img src={image} alt="" width={48} height={48} loading="lazy" className="h-12 w-12 rounded-lg object-cover transition duration-300" />
       <span className="min-w-0">
         <span className="kicker block !tracking-normal">{track ? 'Last played on Spotify' : PROFILE.role}</span>
         <span className="block truncate font-semibold text-ink">{track ? track.title : PROFILE.name}</span>

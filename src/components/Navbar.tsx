@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import { flushSync } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookOpen, Briefcase, CircleUser, Handshake, House, Menu, Monitor, Moon, Sun, Users, X } from 'lucide-react';
+import { BookOpen, Briefcase, CircleUser, House, Menu, Monitor, Moon, Sun, Users, X } from 'lucide-react';
 import { isBarePage } from './Shell';
 
 const NAV_ITEMS = [
@@ -16,7 +16,6 @@ const NAV_ITEMS = [
   { label: 'Experience', path: '/experience', icon: Briefcase },
   { label: 'Guestbook', path: '/guestbook', icon: Users },
   { label: 'Blog', path: '/blogs', icon: BookOpen },
-  { label: 'Hire me', path: '/hire', icon: Handshake },
 ];
 
 function ThemeToggle() {

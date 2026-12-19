@@ -9,7 +9,7 @@ import PageShell from '../../components/PageShell';
 function Banner({ project }: { project: Project }) {
   return (
     <span className="relative block aspect-video overflow-hidden rounded-xl bg-hover">
-      <img src={project.bannerImg} alt={`${project.title} preview`} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+      <img src={project.bannerImg} alt={`${project.title} preview`} className="h-full w-full object-cover" />
       <span className="keep-dark absolute left-2.5 top-2.5 rounded-full bg-black/70 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">{project.tag}</span>
     </span>
   );

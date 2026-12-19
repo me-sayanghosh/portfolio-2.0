@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import '../src/index.css';
-import { Inter, Instrument_Serif, Geist_Mono, Caveat } from 'next/font/google';
+import { Inter, Instrument_Serif, Geist_Mono, Caveat, Bricolage_Grotesque, Plus_Jakarta_Sans, Urbanist } from 'next/font/google';
 import Navbar from '../src/components/Navbar';
 import Footer from '../src/components/Footer';
 import SideTabs from '../src/components/SideTabs';
@@ -15,6 +15,9 @@ import { BASE_URL, SITE_NAME, rootJsonLd } from '../src/lib/jsonLd';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 const instrumentSerif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-display', display: 'swap' });
+const heroDisplay = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-hero-display', display: 'swap' });
+const heroSans = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-hero-sans', display: 'swap' });
+const urbanist = Urbanist({ subsets: ['latin'], variable: '--font-urbanist', display: 'swap' });
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
 const caveat = Caveat({
@@ -149,7 +152,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(rootJsonLd) }}
         />
       </head>
-      <body className={`${inter.variable} ${instrumentSerif.variable} ${geistMono.variable} ${caveat.variable} min-h-screen font-sans antialiased selection:bg-accent/30`}>
+      <body className={`${inter.variable} ${instrumentSerif.variable} ${geistMono.variable} ${caveat.variable} ${heroDisplay.variable} ${heroSans.variable} ${urbanist.variable} min-h-screen font-sans antialiased selection:bg-accent/30`}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <AuthProvider>
             <RegisterSW />

@@ -14,7 +14,7 @@ export default function HomeExperienceSection() {
           <li key={exp.id}>
             <Link href="/experience" className="tile group flex items-center gap-4 p-4">
               <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded bg-black">
-                {exp.logo ? <img src={exp.logo} alt="" className="h-full w-full object-cover transition duration-300 group-hover:scale-110" /> : <Briefcase className="h-6 w-6 text-white" />}
+                {exp.logo ? <img src={exp.logo} alt="" className="h-full w-full object-cover transition duration-300" /> : <Briefcase className="h-6 w-6 text-white" />}
               </span>
               <span className="min-w-0">
                 <h3 className="truncate text-lg font-bold text-ink">{exp.title}</h3>

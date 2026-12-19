@@ -14,7 +14,8 @@ export default {
         sans: ['var(--font-sans)', 'Inter', 'sans-serif'],
         display: ['var(--font-display)', 'Georgia', 'serif'],
         serif: ['var(--font-display)', 'Georgia', 'serif'],
-        urbanist: ['var(--font-sans)', 'sans-serif'],
+        urbanist: ['var(--font-urbanist)', 'sans-serif'],
+        hero: ['var(--font-hero-display)', 'sans-serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace']
       }
     },
