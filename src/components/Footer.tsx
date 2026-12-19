@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import SocialIcon from './SocialIcon';
+import { SOCIAL_LINKS } from '../lib/constants';
 import { PROFILE } from '../lib/profile';
 
 const EXPLORE = [
@@ -66,6 +68,13 @@ export default function Footer() {
 
       <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 font-mono space-y-2 sm:space-y-0">
         <span>Copyright © 2026 Sayan Ghosh</span>
+        <span className="flex items-center gap-4">
+          {SOCIAL_LINKS.map((link) => (
+            <a key={link.id} href={link.href} target={link.id === 'email' ? undefined : '_blank'} rel="noopener noreferrer" aria-label={link.ariaLabel} className="hover:text-gray-300">
+              <SocialIcon id={link.id} className="w-4 h-4" />
+            </a>
+          ))}
+        </span>
       </div>
     </footer>
   );
