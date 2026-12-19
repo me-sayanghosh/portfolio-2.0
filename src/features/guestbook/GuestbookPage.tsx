@@ -2,6 +2,7 @@
 
 import GuestbookSection from './components/GuestbookSection';
 import { ConnectSection } from '../contact';
+import ContactForm from '../contact/components/ContactForm';
 import Breadcrumb from '../../components/ui/Breadcrumb';
 
 export default function GuestbookPage() {
@@ -19,6 +20,7 @@ export default function GuestbookPage() {
       </div>
 
       <GuestbookSection />
+      <ContactForm />
       <ConnectSection />
     </div>
   );
