@@ -15,6 +15,7 @@ import {
   Moon,
   Sun,
   Menu,
+  Handshake,
 } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -24,6 +25,7 @@ const NAV_ITEMS = [
   { id: "experience", label: "Experience", path: "/experience", icon: Briefcase },
   { id: "blogs", label: "Blogs", path: "/blogs", icon: BookOpen },
   { id: "guestbook", label: "Guestbook", path: "/guestbook", icon: Users },
+  { id: "hire", label: "Hire me", path: "/hire", icon: Handshake },
 ];
 
 function SpotlightGlow({

@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 export default function Footer() {
@@ -23,6 +24,9 @@ export default function Footer() {
 
       <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 font-mono space-y-2 sm:space-y-0">
         <span>Copyright © 2026 Sayan Ghosh</span>
+        <Link href="/hire" className="hover:underline underline-offset-4">
+          Hire me
+        </Link>
       </div>
     </footer>
   );

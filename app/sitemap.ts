@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: BASE_URL, changeFrequency: 'daily', priority: 1.0 },
+    { url: `${BASE_URL}/hire`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/about`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/projects`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${BASE_URL}/blogs`, changeFrequency: 'weekly', priority: 0.9 },

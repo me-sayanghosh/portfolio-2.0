@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Linkedin, Mail, Github, Instagram, X } from 'lucide-react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ImagesBadge } from '../../../components/ui/images-badge';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
@@ -35,10 +36,15 @@ export default function HeroSection() {
     <section className="pt-3 sm:pt-24 pb-4 max-w-4xl mx-auto px-4 sm:px-6">
       <BlurFade delay={BLUR_FADE_DELAY * 1}>
         <div className="bg-gradient-to-r from-white via-[#fafafa] to-[#f4f4f5] dark:from-[#000000] dark:via-[#000000] dark:to-[#000000] border border-zinc-200/90 dark:border-white/10 rounded-2xl relative overflow-hidden h-[180px] sm:h-[210px] shadow-sm dark:shadow-2xl flex items-center justify-center transition-colors">
-          <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-20 flex items-center space-x-1.5 sm:space-x-2 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/95 dark:bg-[#222222]/90 backdrop-blur-sm border border-zinc-200 dark:border-white/10 text-[10px] sm:text-xs font-medium text-zinc-800 dark:text-white/80 shadow-sm dark:shadow-md select-none">
+          <Link
+            href="/hire"
+            title="Hire me"
+            className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-20 flex items-center space-x-1.5 sm:space-x-2 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/95 dark:bg-[#222222]/90 backdrop-blur-sm border border-zinc-200 dark:border-white/10 text-[10px] sm:text-xs font-medium text-zinc-800 dark:text-white/80 shadow-sm dark:shadow-md select-none hover:border-zinc-400 dark:hover:border-white/30 transition-colors"
+          >
             <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 dark:bg-emerald-300 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.55)] dark:shadow-[0_0_8px_#10b981]" />
             <span>Open for new projects</span>
-          </div>
+            <span aria-hidden="true">→</span>
+          </Link>
 
           <div className="absolute right-0 top-0 bottom-0 w-[200px] sm:w-[270px] pointer-events-none overflow-hidden rounded-r-2xl flex items-center justify-end opacity-90 sm:opacity-100">
             <img
