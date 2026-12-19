@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
-import type { BlogItem } from '../data/blogsData';
+import { blogsData, type BlogItem } from '../data/blogsData';
 
 interface BlogFeedListProps {
   items: BlogItem[];
@@ -27,6 +27,9 @@ export default function BlogFeedList({
           >
             <Heading className="text-sm sm:text-base font-bold text-white group-hover:text-amber-400 group-active:text-amber-400 transition-colors tracking-tight leading-snug">
               {blog.title}
+              {blog.id === blogsData[0].id && (
+                <span className="ml-2 px-2 py-0.5 rounded-full border border-amber-500/40 text-[10px] font-semibold text-amber-500 align-middle">Latest</span>
+              )}
             </Heading>
             <p className="text-xs sm:text-sm text-gray-400 font-sans mt-1 line-clamp-1 sm:line-clamp-2 leading-relaxed">
               {blog.excerpt}
