@@ -1,56 +1,31 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import Link from 'next/link';
 import { Briefcase } from 'lucide-react';
 import { experiencesData } from '../../experience/data/experiencesData';
-import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
+import Section from '../../../components/ui/section';
 import { ViewAllLink } from '../../../components/ui/view-all-link';
 
 export default function HomeExperienceSection() {
-  const featuredExperiences = experiencesData.slice(0, 3);
-
   return (
-    <section className="py-6 max-w-4xl mx-auto px-4 sm:px-6">
-      <BlurFade delay={BLUR_FADE_DELAY * 8}>
-        <h2 className="font-bricolage text-3xl sm:text-4xl font-bold text-white mb-6 tracking-tight">
-          Experience <span className="text-amber-500">.</span>
-        </h2>
-      </BlurFade>
-
-      <div className="space-y-3.5">
-        {featuredExperiences.map((exp, index) => (
-          <BlurFade key={exp.id} delay={BLUR_FADE_DELAY * 9 + index * 0.05}>
-            <motion.div
-              whileHover={{ y: -2 }}
-              className="p-4 sm:p-5 rounded-2xl bg-[#181818]/90 border border-white/10 hover:border-white/20 hover:bg-[#1f1f1f] transition-all duration-300 flex items-center gap-4 group shadow-sm"
-            >
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-black border border-white/10 flex items-center justify-center shrink-0 overflow-hidden shadow-inner">
-                {exp.logo ? (
-                  <img src={exp.logo} alt={exp.company} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-                ) : (
-                  <Briefcase className="w-6 h-6 sm:w-7 sm:h-7 text-white group-hover:scale-105 transition-transform duration-300" />
-                )}
-              </div>
-
-              <div className="flex-1 min-w-0">
-                <h3 className="text-base sm:text-lg font-bold text-white tracking-tight group-hover:text-amber-400 transition-colors truncate">
-                  {exp.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-gray-400 font-sans mt-0.5 truncate">
-                  {exp.company} • {exp.location}
-                </p>
-                <p className="text-xs sm:text-sm text-gray-500 font-sans mt-0.5">
-                  {exp.dates}
-                </p>
-              </div>
-            </motion.div>
-          </BlurFade>
+    <Section title="Experience">
+      <ul className="space-y-4">
+        {experiencesData.slice(0, 3).map((exp) => (
+          <li key={exp.id}>
+            <Link href="/experience" className="tile group flex items-center gap-4 p-4">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded bg-black">
+                {exp.logo ? <img src={exp.logo} alt="" className="h-full w-full object-cover transition duration-300 group-hover:scale-110" /> : <Briefcase className="h-6 w-6 text-white" />}
+              </span>
+              <span className="min-w-0">
+                <h3 className="truncate text-lg font-bold text-ink">{exp.title}</h3>
+                <span className="block truncate text-sm text-muted">{exp.company} • {exp.location}</span>
+                <span className="block text-sm text-muted">{exp.dates}</span>
+              </span>
+            </Link>
+          </li>
         ))}
-      </div>
-
-      <BlurFade delay={BLUR_FADE_DELAY * 9 + featuredExperiences.length * 0.05}>
-        <ViewAllLink href="/experience" label="View All Experience" />
-      </BlurFade>
-    </section>
+      </ul>
+      <ViewAllLink href="/experience" label="View All Experience" />
+    </Section>
   );
 }

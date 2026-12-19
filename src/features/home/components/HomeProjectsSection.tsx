@@ -1,63 +1,34 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { featuredProjects } from '../../projects/data/projectsData';
-import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
+import Section from '../../../components/ui/section';
 import { ViewAllLink } from '../../../components/ui/view-all-link';
 
 export default function HomeProjectsSection() {
   return (
-    <section className="py-6 max-w-4xl mx-auto px-4 sm:px-6">
-      <BlurFade delay={BLUR_FADE_DELAY * 10}>
-        <h2 className="font-bricolage text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-white mb-6 tracking-tight">
-          Projects <span className="text-amber-500">.</span>
-        </h2>
-      </BlurFade>
-
-      <div className="space-y-3 mb-8">
-        {featuredProjects.map((project, index) => (
-          <BlurFade key={project.id} delay={BLUR_FADE_DELAY * 11 + index * 0.05}>
-            <Link
-              href={`/projects/${project.id}`}
-              className="group p-2.5 sm:p-3 transition-all duration-300 rounded-2xl bg-neutral-100/60 dark:bg-white/[0.03] hover:bg-neutral-200/60 dark:hover:bg-white/[0.06] flex items-center gap-3 sm:gap-4 border border-black/5 dark:border-white/10 hover:border-black/15 dark:hover:border-white/20 w-full shadow-xs hover:shadow-md cursor-pointer hover:scale-[1.01]"
-            >
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-neutral-200 dark:bg-neutral-800 flex items-center justify-center border border-black/10 dark:border-white/10 flex-shrink-0 overflow-hidden transform-gpu group-hover:scale-105 transition-transform duration-300 ease-out shadow-xs">
-                {project.logoImg ? (
-                  <img
-                    src={project.logoImg}
-                    alt=""
-                    aria-hidden="true"
-                    className="w-full h-full object-contain p-1"
-                  />
-                ) : (
-                  <span className="text-xl sm:text-2xl">{project.icon}</span>
-                )}
-              </div>
-
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-sm sm:text-base font-bold text-neutral-900 dark:text-white group-hover:text-amber-500 dark:group-hover:text-amber-400 tracking-tight transition-colors duration-200 truncate">
-                    {project.title}
-                  </h3>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-medium border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 text-neutral-600 dark:text-neutral-400 shrink-0">
-                    {project.tag}
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-neutral-500 dark:text-gray-400 font-sans truncate mt-0.5">
-                  {project.subtitle}
-                </p>
-              </div>
-
-              <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:text-amber-500 group-hover:translate-x-1 transition-all mr-1 sm:mr-2 shrink-0" />
+    <Section title="Projects">
+      <ul className="space-y-4">
+        {featuredProjects.map((project) => (
+          <li key={project.id}>
+            <Link href={`/projects/${project.id}`} className="tile group flex items-center gap-4 p-2.5 pr-4">
+              <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-hover to-accent/25 text-3xl transition duration-300 group-hover:-rotate-3 group-hover:scale-105">
+                {project.logoImg ? <img src={project.logoImg} alt="" className="h-full w-full object-contain p-1.5" /> : project.icon}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-lg font-bold text-ink">{project.title}</h3>
+                  <span className="rounded-full border border-line px-2 text-[10px] font-medium text-muted">{project.tag}</span>
+                </span>
+                <span className="line-clamp-2 text-sm text-muted">{project.subtitle}</span>
+              </span>
+              <ArrowUpRight className="h-4 w-4 shrink-0 -translate-x-2 text-accent opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
             </Link>
-          </BlurFade>
+          </li>
         ))}
-      </div>
-
-      <BlurFade delay={BLUR_FADE_DELAY * 11 + featuredProjects.length * 0.05}>
-        <ViewAllLink href="/projects" label="View All Projects" />
-      </BlurFade>
-    </section>
+      </ul>
+      <ViewAllLink href="/projects" label="View All Projects" />
+    </Section>
   );
 }

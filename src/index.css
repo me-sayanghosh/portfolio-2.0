@@ -3,17 +3,20 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --outer: 232 232 228; --panel: 251 251 249; --card: 244 244 241; --hover: 235 235 231;
+    --line: 223 223 218; --ink: 24 24 27; --muted: 94 94 103; --accent: 94 116 10;
+  }
+  .dark {
+    --outer: 18 18 18; --panel: 28 28 28; --card: 33 33 33; --hover: 40 40 40;
+    --line: 52 52 52; --ink: 250 250 250; --muted: 161 161 170; --accent: 208 232 105;
+  }
   body {
-    font-family: var(--font-sans), 'Plus Jakarta Sans', 'Inter', sans-serif;
-    background-color: #fafafa;
-    color: #09090b;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    font-family: var(--font-sans), 'Inter', sans-serif;
+    background-color: rgb(var(--outer));
+    color: rgb(var(--ink));
   }
-
-  .dark body {
-    background-color: #121212;
-    color: #e2e8f0;
-  }
+  :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
 }
 
 /* Custom Scrollbar */
@@ -47,10 +50,6 @@
 }
 
 /* Light mode color overrides */
-html:not(.dark) body {
-  background-color: #fafafa !important;
-  color: #09090b !important;
-}
 
 /* Cards & Section Containers in Light Mode */
 html:not(.dark) .bg-\[\#0D0F15\]:not(.keep-dark):not(.keep-dark *),
@@ -268,3 +267,84 @@ html.lenis, html.lenis body {
   transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+
+/* Older dark surfaces inside the panel follow the panel palette */
+.dark main .bg-\[\#181818\]:not(.keep-dark):not(.keep-dark *),
+.dark main .bg-\[\#222222\]:not(.keep-dark):not(.keep-dark *) { background-color: rgb(var(--card)); }
+
+.font-display { font-weight: 400; letter-spacing: -0.015em; }
+
+/* Accent square that closes every heading */
+.dot::after {
+  content: '';
+  display: inline-block;
+  width: 0.15em;
+  height: 0.15em;
+  margin-left: 0.12em;
+  background: rgb(var(--accent));
+}
+
+.skip-link { position: fixed; left: 1rem; top: -4rem; z-index: 100; padding: 0.5rem 1rem; border-radius: 0.5rem; background: rgb(var(--ink)); color: rgb(var(--panel)); }
+.skip-link:focus { top: 1rem; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line px-4 py-2 text-sm font-semibold text-ink transition duration-200 hover:bg-hover active:scale-[0.97]; }
+  .btn-solid { @apply border-ink bg-ink text-panel hover:bg-ink/85; }
+  .tile { @apply relative isolate overflow-hidden rounded-xl border border-line bg-card/70 transition duration-300 hover:border-muted/40 hover:bg-hover/70; }
+  .prose-link { @apply font-semibold text-ink underline decoration-muted decoration-dashed decoration-1 underline-offset-4 hover:decoration-accent hover:decoration-solid; }
+  .kicker { @apply font-mono text-[11px] uppercase tracking-[0.2em] text-muted; }
+}
+
+/* Pointer spotlight on cards; --mx and --my are set by Shell */
+.tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent) / 0.1), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tile:hover::before { opacity: 1; }
+
+/* Concave corners that join a tab to the frame */
+.ear { position: absolute; width: 16px; height: 16px; pointer-events: none; }
+.ear-bl { background: radial-gradient(circle at 100% 0, transparent 15.5px, rgb(var(--outer)) 16px); }
+.ear-br { background: radial-gradient(circle at 0 0, transparent 15.5px, rgb(var(--outer)) 16px); }
+.ear-tl { background: radial-gradient(circle at 100% 100%, transparent 15.5px, rgb(var(--outer)) 16px); }
+.ear-tr { background: radial-gradient(circle at 0 100%, transparent 15.5px, rgb(var(--outer)) 16px); }
+
+.frame { position: fixed; inset: 12px; z-index: 40; border-radius: 24px; box-shadow: 0 0 0 32px rgb(var(--outer)); pointer-events: none; }
+
+.aurora {
+  background:
+    radial-gradient(60% 100% at 15% 100%, rgb(var(--accent) / 0.13), transparent 70%),
+    radial-gradient(55% 90% at 85% 100%, rgb(96 130 246 / 0.14), transparent 70%);
+}
+
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
+.page-in { animation: page-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+
+/* Sections rise as they scroll in; where unsupported they are simply visible */
+@supports (animation-timeline: view()) {
+  .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 140px; }
+}
+@keyframes reveal { from { opacity: 0.15; transform: translateY(24px); } }
+
+.stagger { animation: page-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+
+@keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(14deg); } 20% { transform: rotate(-8deg); } 40% { transform: rotate(-4deg); } 50% { transform: rotate(10deg); } }
+.wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.4s ease-in-out 0.6s 2; }
+.wave:hover { animation: wave 1.6s ease-in-out infinite; }
+
+@keyframes dash { to { stroke-dashoffset: -28; } }
+.doodle path.trail { stroke-dasharray: 6 8; animation: dash 1.6s linear infinite; }
+
+/* Circular reveal when the theme changes */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: theme-in 0.55s ease-out; }
+@keyframes theme-in { from { clip-path: circle(0 at var(--tx, 50%) var(--ty, 0)); } to { clip-path: circle(150% at var(--tx, 50%) var(--ty, 0)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}

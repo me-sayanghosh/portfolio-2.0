@@ -1,6 +1,5 @@
 'use client';
 
-import { ContactAndSignature } from '../../contact';
 import AboutMeBanner from './AboutMeBanner';
 import AboutCollageSection from './AboutCollageSection';
 import DirectionAwareAboutHero from '../../../components/ui/direction-aware-selection';
@@ -39,7 +38,7 @@ const STORIES = [
 
 export default function AboutSection() {
   return (
-    <div className="pt-3 sm:pt-24 pb-16 max-w-4xl mx-auto px-4 sm:px-6">
+    <div className="pt-3 md:pt-10 pb-16 max-w-3xl mx-auto px-4 sm:px-6">
       <h1 className="sr-only">About Sayan Ghosh — Full-Stack Developer & AI Engineer</h1>
 
       <BlurFade delay={BLUR_FADE_DELAY * 1}>
@@ -110,10 +109,6 @@ export default function AboutSection() {
               Looking forward to <span className="italic font-bold">Connect</span> with You!
             </p>
           </div>
-        </BlurFade>
-
-        <BlurFade delay={BLUR_FADE_DELAY * 8}>
-          <ContactAndSignature />
         </BlurFade>
       </div>
     </div>

@@ -37,8 +37,8 @@ function Section({ title, delay, children }: { title: string; delay: number; chi
   return (
     <BlurFade delay={BLUR_FADE_DELAY * delay}>
       <section className="py-6">
-        <h2 className="font-bricolage text-2xl sm:text-3xl font-bold text-white mb-5 tracking-tight">
-          {title} <span className="text-amber-500">.</span>
+        <h2 className="font-display text-2xl sm:text-3xl text-white mb-5 tracking-tight">
+          {title} <span className="text-accent">.</span>
         </h2>
         {children}
       </section>
@@ -48,7 +48,7 @@ function Section({ title, delay, children }: { title: string; delay: number; chi
 
 export default function HirePage() {
   return (
-    <div className="pt-3 sm:pt-24 pb-6 max-w-4xl mx-auto px-4 sm:px-6">
+    <div className="pt-3 md:pt-10 pb-6 max-w-3xl mx-auto px-4 sm:px-6">
       <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Hire me' }]} />
 
       <BlurFade delay={BLUR_FADE_DELAY}>
@@ -63,8 +63,8 @@ export default function HirePage() {
               className="w-full h-full object-cover scale-[2.1] origin-[42%_38%]"
             />
           </div>
-          <h1 className="font-bricolage text-3xl sm:text-5xl font-bold text-white tracking-tight">
-            Hire Sayan Ghosh<span className="text-amber-500">.</span>
+          <h1 className="font-display text-3xl sm:text-5xl text-white tracking-tight">
+            Hire Sayan Ghosh<span className="text-accent">.</span>
           </h1>
           <p className="mt-2 text-sm sm:text-base text-gray-400">
             Full-stack developer · Backend and AI tools · Kalyani, India

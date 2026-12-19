@@ -1,196 +1,113 @@
 'use client';
 
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X } from 'lucide-react';
-import SocialIcon from '../../../components/SocialIcon';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { ImagesBadge } from '../../../components/ui/images-badge';
-import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Download, X } from 'lucide-react';
+import SocialIcon from '../../../components/SocialIcon';
 import NowPlaying from '../../../components/NowPlaying';
 import { PROFILE } from '../../../lib/profile';
 import { RESUME_URL, SOCIAL_LINKS } from '../../../lib/constants';
 
+const BUILDS = [
+  { id: 'droptalk', name: 'DropTalk', color: 'from-fuchsia-600 to-rose-600 dark:from-fuchsia-400 dark:to-rose-400' },
+  { id: 'brrrdock', name: 'Brrrdock', color: 'from-teal-700 to-emerald-700 dark:from-teal-300 dark:to-emerald-300' },
+  { id: 'multigravity', name: 'MultiGravity', color: 'from-blue-700 to-indigo-700 dark:from-sky-400 dark:to-indigo-400' },
+];
+
+function BuildLink({ id, name, color }: (typeof BUILDS)[number]) {
+  return (
+    <Link href={`/projects/${id}`} className={`bg-gradient-to-r bg-clip-text font-semibold text-transparent underline-offset-4 hover:underline hover:decoration-muted ${color}`}>
+      {name}
+    </Link>
+  );
+}
+
 export default function HeroSection() {
-  const router = useRouter();
-  const [isAvatarModalOpen, setIsAvatarModalOpen] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
+  const x = SOCIAL_LINKS.find((link) => link.id === 'x')!;
+
+  useEffect(() => {
+    if (!zoomed) return;
+    const close = (e: KeyboardEvent) => e.key === 'Escape' && setZoomed(false);
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, [zoomed]);
 
   return (
-    <section className="pt-3 sm:pt-24 pb-4 max-w-4xl mx-auto px-4 sm:px-6">
-      <BlurFade delay={BLUR_FADE_DELAY * 1}>
-        <div className="bg-gradient-to-r from-white via-[#fafafa] to-[#f4f4f5] dark:from-[#000000] dark:via-[#000000] dark:to-[#000000] border border-zinc-200/90 dark:border-white/10 rounded-2xl relative overflow-hidden h-[180px] sm:h-[210px] shadow-sm dark:shadow-2xl flex items-center justify-center transition-colors">
-          <Link
-            href="/hire"
-            title="Hire me"
-            className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-20 flex items-center space-x-1.5 sm:space-x-2 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/95 dark:bg-[#222222]/90 backdrop-blur-sm border border-zinc-200 dark:border-white/10 text-[10px] sm:text-xs font-medium text-zinc-800 dark:text-white/80 shadow-sm dark:shadow-md select-none hover:border-zinc-400 dark:hover:border-white/30 transition-colors"
-          >
-            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 dark:bg-emerald-300 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.55)] dark:shadow-[0_0_8px_#10b981]" />
-            <span>Open for new projects</span>
-            <span aria-hidden="true">→</span>
-          </Link>
-
-          <div className="absolute right-0 top-0 bottom-0 w-[200px] sm:w-[270px] pointer-events-none overflow-hidden rounded-r-2xl flex items-center justify-end opacity-90 sm:opacity-100">
-            <img
-              src="/assets/Cat.webp"
-              alt="Grumpy Cat"
-              width={270}
-              height={210}
-              decoding="async"
-              className="h-full w-full object-cover object-right drop-shadow-[0_4px_12px_rgba(0,0,0,0.16)] dark:drop-shadow-none"
-            />
-          </div>
-
-          <p
-            role="doc-subtitle"
-            className="font-bricolage font-bold text-3xl sm:text-[40px] text-zinc-950 dark:text-white text-center z-10 px-4 leading-tight sm:leading-[48px] tracking-[-1.6px]"
-          >
-            Finally found me!!
-          </p>
+    <section className="mx-auto max-w-3xl px-4 pb-4 pt-4 sm:px-6 md:pt-14">
+      <div className="stagger" style={{ animationDelay: '0ms' }}>
+        <div className="keep-dark group relative flex h-40 items-center justify-center overflow-hidden rounded-2xl border border-line bg-black sm:h-[210px]">
+          <img src="/assets/Cat.webp" alt="" width={270} height={210} className="absolute right-0 top-0 h-full w-[200px] origin-right object-cover object-right transition duration-700 group-hover:scale-110 sm:w-[270px]" />
+          <p className="relative -translate-x-6 font-display text-3xl text-white sm:translate-x-0 sm:text-5xl">Finally found me!!</p>
         </div>
-      </BlurFade>
+      </div>
 
-      <BlurFade delay={BLUR_FADE_DELAY * 2}>
-        <div className="flex items-start justify-between px-2 sm:px-4 mb-2 relative">
-          <div
-            onClick={() => setIsAvatarModalOpen(true)}
-            className="w-20 h-20 sm:w-24 sm:h-24 rounded-[18px] overflow-hidden border-2 border-white ring-1 ring-zinc-200/80 dark:ring-0 shadow-lg dark:shadow-2xl flex-shrink-0 relative -mt-10 sm:-mt-12 z-30 bg-zinc-100 dark:bg-black cursor-pointer group transform-gpu transition-all duration-300 ease-out hover:-rotate-3 hover:scale-105"
-            title="Click to view photo"
-          >
-            <img
-              src="/assets/profile-avatar.webp"
-              alt="Sayan Ghosh - Full-Stack Developer and AI Engineer"
-              width={96}
-              height={96}
-              decoding="async"
-              className="w-full h-full object-cover object-[center_15%]"
-            />
-          </div>
-
-          <div className="flex items-center gap-2">
-          <a
-            href={SOCIAL_LINKS.find((link) => link.id === 'x')!.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 px-4 py-1 sm:px-5 sm:py-1.5 rounded-full border border-white/20 bg-[#222222] text-white font-urbanist text-xs sm:text-sm font-medium italic hover:border-white/40 active:scale-95 transition-all"
-          >
-            Connect
-          </a>
-          <a
-            href={RESUME_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="resume-btn mt-3 px-4 py-1 sm:px-5 sm:py-1.5 rounded-full border border-zinc-300 dark:border-white/40 bg-white dark:bg-black/80 text-zinc-900 dark:text-white font-urbanist text-xs sm:text-sm font-medium tracking-tight italic active:scale-95 cursor-pointer shadow-sm dark:shadow-md inline-block"
-          >
-            My Resume
-          </a>
-          </div>
-        </div>
-      </BlurFade>
-
-      <div className="px-1 sm:px-2 mt-2">
-        <div>
-          <div className="flex items-center space-x-2.5 mb-1.5">
-            <h1 className="font-bricolage font-bold text-3xl sm:text-[40px] text-white leading-tight sm:leading-[48px] tracking-[-1.6px]">
-              Sayan Ghosh
+      <div className="stagger" style={{ animationDelay: '70ms' }}>
+        <div className="mt-8 flex items-center gap-4">
+          <button type="button" onClick={() => setZoomed(true)} aria-label="View photo" className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-line transition duration-300 hover:-rotate-6 hover:scale-105">
+            <img src="/assets/profile-avatar.webp" alt="Sayan Ghosh" width={64} height={64} className="h-full w-full object-cover object-[center_15%]" />
+          </button>
+          <div className="min-w-0">
+            <h1 className="font-display text-[2.75rem] leading-none text-ink sm:text-5xl">
+              <span className="text-muted">Hey, I&apos;m </span>Sayan <span className="wave text-[0.7em]" aria-hidden="true">👋</span>
             </h1>
-            <svg aria-hidden="true" className="w-6 h-6 sm:w-7 sm:h-7 text-[#1D9BF0] fill-current flex-shrink-0" viewBox="0 0 24 24">
-              <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.79-4-4-4-.495 0-.965.084-1.4.238C14.55 2.475 13.18 1.6 11.6 1.6c-1.58 0-2.95.875-3.6 2.148-.435-.154-.905-.238-1.4-.238-2.21 0-4 1.79-4 4 0 .495.084.965.238 1.4C1.575 9.55.7 10.92.7 12.5c0 1.58.875 2.95 2.148 3.6-.154.435-.238.905-.238 1.4 0 2.21 1.79 4 4 4 .495 0 .965-.084 1.4-.238 1.35 1.273 2.72 2.148 4.3 2.148 1.58 0 2.95-.875 3.6-2.148.435.154.905.238 1.4.238 2.21 0 4-1.79 4-4 0-.495-.084-.965-.238-1.4 1.273-1.35 2.148-2.72 2.148-4.3zM9.6 17.2l-4.4-4.4 1.4-1.4 3 3 7.6-7.6 1.4 1.4-9 9z" />
-            </svg>
+            <p className="mt-1.5 font-mono text-xs text-muted sm:text-sm">
+              <strong className="text-ink/90">Full-stack developer</strong> building APIs and AI tools
+            </p>
           </div>
+        </div>
+      </div>
 
-          <p className="font-sans text-lg sm:text-[20px] font-medium text-gray-200 mb-3 tracking-[-0.8px] leading-[24px]">
-            Building web apps, backend APIs, and AI tools.
+      <div className="stagger" style={{ animationDelay: '140ms' }}>
+        <div className="mt-5 space-y-1 leading-relaxed text-muted">
+          <p>
+            I&apos;m an <strong className="font-semibold text-ink">{PROFILE.role}</strong> at {PROFILE.company} I design{' '}
+            <strong className="font-semibold text-ink">REST APIs and databases</strong> and build responsive interfaces, from the first sketch to the deploy.
           </p>
-          <p className="text-xs font-mono text-gray-400 mb-3">~ {PROFILE.role} at {PROFILE.company}</p>
-
-          <p className="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-3xl mb-6 font-sans">
-            I am Sayan, a full-stack developer working out of Kalyani, India. I design REST APIs and databases and build responsive interfaces.{' '}
-            <Link href="/who-is-sayan-ghosh" className="underline underline-offset-4">Who is Sayan?</Link>
+          <p>
+            Along the way I&apos;ve built <BuildLink {...BUILDS[0]} />, <BuildLink {...BUILDS[1]} /> and <BuildLink {...BUILDS[2]} />. Want the long version?{' '}
+            <Link href="/who-is-sayan-ghosh" className="prose-link">Who is Sayan?</Link>
           </p>
         </div>
 
-        <NowPlaying />
-
-        <BlurFade delay={BLUR_FADE_DELAY * 4}>
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-            <div className="flex items-center space-x-4">
-              {SOCIAL_LINKS.map((item) => (
-                <div key={item.id} className="relative group flex flex-col items-center">
-                  <a
-                    href={item.href}
-                    target={item.id === 'email' ? undefined : '_blank'}
-                    rel={item.id === 'email' ? undefined : 'noopener noreferrer'}
-                    aria-label={item.ariaLabel}
-                    className="text-zinc-600 hover:text-zinc-950 dark:text-gray-300 dark:hover:text-white transition-colors"
-                  >
-                    <SocialIcon id={item.id} />
-                  </a>
-                  <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 scale-95 group-hover:scale-100 transition-all duration-200 pointer-events-none z-30">
-                    <div className="bg-[#262626] border border-white/20 text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-xl whitespace-nowrap relative">
-                      {item.label}
-                      <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[#262626]" />
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="ml-auto mr-3 sm:mr-5">
-              <ImagesBadge
-                images={[
-                  "/assets/collage-elements/mountain_polaroid.webp",
-                  "/assets/collage-elements/sayan_portrait.webp",
-                  "/assets/collage-elements/guitar_polaroid.webp",
-                ]}
-                onClick={() => router.push('/gallery')}
-              />
-            </div>
+        <div className="mt-6 flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <Link href="/hire" className="group inline-flex items-center gap-2 rounded-full bg-hover px-3 py-1 text-xs font-semibold text-ink transition hover:ring-1 hover:ring-accent/50">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500 opacity-60" />
+              <span className="relative h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
+            {PROFILE.status}
+            <span aria-hidden="true" className="transition group-hover:translate-x-0.5">→</span>
+          </Link>
+          <div className="flex gap-2">
+            <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="btn group">
+              <Download className="h-4 w-4 transition group-hover:translate-y-0.5" /> Resume
+            </a>
+            <a href={x.href} target="_blank" rel="noopener noreferrer" className="btn btn-solid group">
+              <span className="transition group-hover:-rotate-12"><SocialIcon id="x" className="h-4 w-4" /></span> Connect
+            </a>
           </div>
-        </BlurFade>
+        </div>
+        <div className="mt-5"><NowPlaying /></div>
       </div>
 
       <AnimatePresence>
-        {isAvatarModalOpen && (
+        {zoomed && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Photo of Sayan Ghosh"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setIsAvatarModalOpen(false)}
-            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer"
+            onClick={() => setZoomed(false)}
+            className="keep-dark fixed inset-0 z-[60] flex cursor-zoom-out items-center justify-center bg-black/85 p-4 backdrop-blur-md"
           >
-            <motion.div
-              initial={{ scale: 0.85, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.85, opacity: 0 }}
-              transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-              onClick={(e) => e.stopPropagation()}
-              className="keep-dark relative max-w-md w-full bg-[#222222] border border-white/20 rounded-3xl overflow-hidden shadow-2xl cursor-default"
-            >
-              <button
-                type="button"
-                aria-label="Close avatar preview"
-                onClick={() => setIsAvatarModalOpen(false)}
-                className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/70 border border-white/20 text-white flex items-center justify-center hover:bg-white/20 transition-all cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-
-              <div className="w-full max-h-[65vh] overflow-hidden flex items-center justify-center bg-black p-2">
-                <img
-                  src="/assets/profile-avatar.webp"
-                  alt="Sayan Ghosh Full"
-                  className="max-h-[60vh] sm:max-h-[65vh] w-auto object-contain rounded-2xl"
-                />
-              </div>
-
-              <div className="p-4 bg-[#1a1a1a] border-t border-white/10 flex items-center justify-between text-white">
-                <div>
-                  <h3 className="font-bold text-base font-bricolage">Sayan Ghosh</h3>
-                  <p className="text-xs text-gray-400 font-sans">Software Engineer & Full-Stack Developer</p>
-                </div>
-              </div>
-            </motion.div>
+            <motion.img initial={{ scale: 0.85 }} animate={{ scale: 1 }} exit={{ scale: 0.85 }} src="/assets/profile-avatar.webp" alt="Sayan Ghosh" className="max-h-[75vh] rounded-3xl" />
+            <button type="button" autoFocus aria-label="Close photo" className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white">
+              <X className="h-5 w-5" />
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

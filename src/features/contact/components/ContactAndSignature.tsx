@@ -5,7 +5,7 @@ import { CONTACT_EMAIL } from '../../../lib/constants';
 
 export default function ContactAndSignature() {
   return (
-    <section id="contact" className="py-6 sm:py-10 max-w-4xl mx-auto px-4 sm:px-6">
+    <section id="contact" className="py-6 sm:py-10 max-w-3xl mx-auto px-4 sm:px-6">
       <BlurFade delay={BLUR_FADE_DELAY * 19}>
         <div className="flex flex-row items-center justify-between gap-4 sm:gap-8 pt-6 sm:pt-8 border-t border-white/10">
           <div className="space-y-4 sm:space-y-5 min-w-0 flex-1">

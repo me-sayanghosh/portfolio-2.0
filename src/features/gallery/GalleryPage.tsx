@@ -44,8 +44,8 @@ export default function GalleryPage() {
       <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Gallery' }]} className="mb-3" />
 
       <div className="mb-10">
-        <h1 className="font-bricolage text-4xl sm:text-5xl font-bold text-white tracking-tight mb-3">
-          Gallery<span className="text-amber-500">.</span>
+        <h1 className="font-display text-4xl sm:text-5xl text-white tracking-tight mb-3">
+          Gallery<span className="text-accent">.</span>
         </h1>
         <p className="text-sm sm:text-base text-gray-400 max-w-2xl leading-relaxed font-sans">
           Photos from hackathons, meetups and late-night builds.

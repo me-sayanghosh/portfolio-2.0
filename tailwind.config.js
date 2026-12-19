@@ -7,12 +7,15 @@ export default {
   ],
   theme: {
     extend: {
+      colors: Object.fromEntries(
+        ['outer', 'panel', 'card', 'hover', 'line', 'ink', 'muted', 'accent'].map((name) => [name, `rgb(var(--${name}) / <alpha-value>)`])
+      ),
       fontFamily: {
-        sans: ['var(--font-sans)', '"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-        serif: ['var(--font-serif)', '"Newsreader"', '"Playfair Display"', 'Georgia', 'serif'],
-        bricolage: ['var(--font-bricolage)', '"Bricolage Grotesque"', 'sans-serif'],
-        urbanist: ['var(--font-urbanist)', '"Urbanist"', 'sans-serif'],
-        mono: ['monospace']
+        sans: ['var(--font-sans)', 'Inter', 'sans-serif'],
+        display: ['var(--font-display)', 'Georgia', 'serif'],
+        serif: ['var(--font-display)', 'Georgia', 'serif'],
+        urbanist: ['var(--font-sans)', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace']
       }
     },
   },

@@ -10,7 +10,6 @@ import HomeOssSection from './components/HomeOssSection';
 import { ConnectSection } from '../contact';
 import HomeTerminalSection from './components/HomeTerminalSection';
 import HomeAchievementsSection from './components/HomeAchievementsSection';
-import { ContactAndSignature } from '../contact';
 
 export default function HomePage() {
   return (
@@ -20,14 +19,13 @@ export default function HomePage() {
       <HomeProjectsSection />
       <HomeOssSection />
       <HomeExperienceSection />
-      <HomeBlogSection />
       <HomeEducationSection />
       <HomeAchievementsSection />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+      <HomeBlogSection />
+      <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <ConnectSection />
       </div>
       <HomeTerminalSection />
-      <ContactAndSignature />
     </div>
   );
 }

@@ -13,7 +13,6 @@ import {
 import SubscribeBox from './components/SubscribeBox';
 import { headingId } from './slug';
 import { blogsData } from './data/blogsData';
-import { ContactAndSignature } from '../contact';
 import Breadcrumb from '../../components/ui/Breadcrumb';
 import { renderFormattedText } from '../../lib/formatText';
 import { useCopyToClipboard } from '../../lib/useCopyToClipboard';
@@ -41,7 +40,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
     .slice(0, 2);
 
   return (
-    <div className="pt-3 sm:pt-24 pb-16 sm:pb-24 max-w-4xl mx-auto px-4 sm:px-6">
+    <div className="pt-3 md:pt-10 pb-16 sm:pb-24 max-w-3xl mx-auto px-4 sm:px-6">
       <Breadcrumb
         items={[
           { label: 'Home', href: '/' },
@@ -53,7 +52,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
       />
 
       <header className="mb-6 sm:mb-8 space-y-3 sm:space-y-4">
-        <h1 className="font-bricolage text-2xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight">
+        <h1 className="font-display text-2xl sm:text-4xl md:text-5xl text-white tracking-tight leading-tight">
           {blog.title}
         </h1>
 
@@ -206,7 +205,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
       {moreArticles.length > 0 && (
         <div className="mb-14 sm:mb-16">
           <div className="flex items-center justify-between mb-4 sm:mb-6">
-            <h2 className="font-bricolage text-lg sm:text-2xl font-bold text-white tracking-tight">
+            <h2 className="font-display text-lg sm:text-2xl text-white tracking-tight">
               More Articles
             </h2>
             <Link
@@ -261,8 +260,6 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
       </nav>
 
       <SubscribeBox />
-
-      <ContactAndSignature />
     </div>
   );
 }

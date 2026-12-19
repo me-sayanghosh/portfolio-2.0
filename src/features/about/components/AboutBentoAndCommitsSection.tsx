@@ -443,7 +443,7 @@ export default function AboutBentoAndCommitsSection() {
       <section className="space-y-4">
         <div className="flex items-center justify-between gap-3">
           <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-neutral-900 dark:text-white flex items-baseline gap-1">
-            Commits Over Claims<span className="text-amber-500">.</span>
+            Commits Over Claims<span className="text-accent">.</span>
           </h2>
 
           <div className="hidden sm:flex items-center gap-0.5 bg-neutral-100 dark:bg-white/[0.04] p-0.5 rounded-lg border border-black/5 dark:border-white/10">

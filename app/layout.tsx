@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import '../src/index.css';
-import { Plus_Jakarta_Sans, Bricolage_Grotesque, Newsreader, Urbanist, Caveat } from 'next/font/google';
+import { Inter, Instrument_Serif, Geist_Mono, Caveat } from 'next/font/google';
 import Navbar from '../src/components/Navbar';
 import Footer from '../src/components/Footer';
-import SocialRail from '../src/components/SocialRail';
+import SideTabs from '../src/components/SideTabs';
+import Shell from '../src/components/Shell';
 import SmoothScroll from '../src/components/SmoothScroll';
 import { ModalProvider } from '../src/context/ModalContext';
 import RegisterSW from '../src/components/RegisterSW';
@@ -12,29 +13,9 @@ import { ThemeProvider } from '../src/components/ThemeProvider';
 import AuthProvider from '../src/components/AuthProvider';
 import { BASE_URL, SITE_NAME, rootJsonLd } from '../src/lib/jsonLd';
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-});
-
-const bricolageGrotesque = Bricolage_Grotesque({
-  subsets: ['latin'],
-  variable: '--font-bricolage',
-  display: 'swap',
-});
-
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  variable: '--font-serif',
-  display: 'swap',
-});
-
-const urbanist = Urbanist({
-  subsets: ['latin'],
-  variable: '--font-urbanist',
-  display: 'swap',
-});
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const instrumentSerif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-display', display: 'swap' });
+const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
 const caveat = Caveat({
   subsets: ['latin'],
@@ -151,7 +132,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fafafa' },
+    { media: '(prefers-color-scheme: light)', color: '#ececea' },
     { media: '(prefers-color-scheme: dark)', color: '#121212' },
   ],
   width: 'device-width',
@@ -168,17 +149,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(rootJsonLd) }}
         />
       </head>
-      <body className={`${plusJakartaSans.variable} ${bricolageGrotesque.variable} ${newsreader.variable} ${urbanist.variable} ${caveat.variable} transition-colors duration-300 min-h-screen font-sans antialiased selection:bg-amber-500/30 selection:text-amber-800 dark:selection:text-amber-200`}>
+      <body className={`${inter.variable} ${instrumentSerif.variable} ${geistMono.variable} ${caveat.variable} min-h-screen font-sans antialiased selection:bg-accent/30`}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <AuthProvider>
             <RegisterSW />
             <ModalProvider>
               <SmoothScroll>
+                <a href="#content" className="skip-link">Skip to content</a>
                 <Navbar />
-                <SocialRail />
-                <main className="min-h-screen pb-24 md:pb-0">
-                  {children}
-                </main>
+                <SideTabs />
+                <Shell>{children}</Shell>
                 <Footer />
                 <PWAInstallPrompt />
               </SmoothScroll>

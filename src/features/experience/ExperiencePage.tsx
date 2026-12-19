@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, ChevronUp, Briefcase, Layers } from 'lucide-react';
 import { experiencesData } from './data/experiencesData';
-import { ContactAndSignature } from '../contact';
 import BlurFade, { BLUR_FADE_DELAY } from '../../components/ui/blur-fade';
 import Breadcrumb from '../../components/ui/Breadcrumb';
 import { renderFormattedText } from '../../lib/formatText';
@@ -28,13 +27,13 @@ export default function ExperiencePage() {
   };
 
   return (
-    <div className="pt-3 sm:pt-24 pb-16 max-w-4xl mx-auto px-4 sm:px-6">
+    <div className="pt-3 md:pt-10 pb-16 max-w-3xl mx-auto px-4 sm:px-6">
       <div>
         <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Experience' }]} />
 
         <div className="mb-6 sm:mb-8">
-          <h1 className="font-bricolage text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight mb-2 sm:mb-2.5">
-            Experience<span className="text-amber-500">.</span>
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-white tracking-tight mb-2 sm:mb-2.5">
+            Experience<span className="text-accent">.</span>
           </h1>
           <p className="text-xs sm:text-sm md:text-base text-gray-400 max-w-2xl leading-relaxed font-sans">
             Jobs, internships, freelance work and community roles.
@@ -138,10 +137,6 @@ export default function ExperiencePage() {
           );
         })}
       </div>
-
-      <BlurFade delay={BLUR_FADE_DELAY * 3}>
-        <ContactAndSignature />
-      </BlurFade>
     </div>
   );
 }
