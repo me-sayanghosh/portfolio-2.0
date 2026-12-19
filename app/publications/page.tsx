@@ -20,7 +20,7 @@ export default function PublicationsRoute() {
       <ul className="divide-y divide-white/10 mb-10">
         {blogsData.map((blog) => (
           <li key={blog.id} className="py-3">
-            <Link href={`/blogs/${blog.id}`} className="text-sm font-semibold text-white hover:underline underline-offset-4">{blog.title}</Link>
+            <Link href={`/blogs/${blog.id}`} className="inline-block py-1 text-sm font-semibold text-white hover:underline underline-offset-4">{blog.title}</Link>
             <p className="text-xs text-gray-400 mt-1">{blog.date} · {blog.readTime}</p>
           </li>
         ))}

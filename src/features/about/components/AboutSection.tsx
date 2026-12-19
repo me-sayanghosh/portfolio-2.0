@@ -10,6 +10,7 @@ import AboutToolbox from './AboutToolbox';
 import AboutPath from './AboutPath';
 import AboutOffScreen from './AboutOffScreen';
 import AboutKeepReading from './AboutKeepReading';
+import { Plus } from 'lucide-react';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
 import Breadcrumb from '../../../components/ui/Breadcrumb';
 
@@ -60,10 +61,10 @@ export default function AboutSection() {
 
             <div className="space-y-3 text-sm sm:text-base font-normal text-neutral-600 dark:text-gray-300 leading-relaxed tracking-normal">
               <p>
-                Beyond coding, <span className="text-orange-500 dark:text-orange-400 font-semibold">I love communities and open source</span>. I was part of DevDotCom, a tech community of 2K+ members, and contribute to open-source projects whenever I can.
+                Beyond coding, <span className="text-ink font-semibold">I love communities and open source</span>. I was part of DevDotCom, a tech community of 2K+ members, and contribute to open-source projects whenever I can.
               </p>
               <p>
-                I&apos;m also a hackathon enthusiast and Finalist of <span className="text-orange-500 dark:text-orange-400 font-semibold">HackFest 2K26</span>. Always down to talk tech, debate an API structure, System Design, or team up on the next build.
+                I&apos;m also a hackathon enthusiast and Finalist of <span className="text-ink font-semibold">HackFest 2K26</span>. Always down to talk tech, debate an API structure, System Design, or team up on the next build.
               </p>
             </div>
           </div>
@@ -73,18 +74,15 @@ export default function AboutSection() {
           <AboutBentoAndCommitsSection />
         </BlurFade>
 
-        <div className="space-y-6 pt-6">
+        <div className="border-b border-line pt-4">
           {STORIES.map((story, index) => (
-            <BlurFade key={story.title} delay={BLUR_FADE_DELAY * 6 + index * 0.04}>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-5 border-t border-neutral-200 dark:border-white/10">
-                <h3 className="text-lg font-bold text-neutral-900 dark:text-white md:col-span-1">
-                  {story.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 dark:text-gray-300 leading-relaxed md:col-span-2">
-                  {story.body}
-                </p>
-              </div>
-            </BlurFade>
+            <details key={story.title} open={index === 0} className="group border-t border-line">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-3.5 [&::-webkit-details-marker]:hidden">
+                <h3 className="text-sm font-semibold text-ink sm:text-base">{story.title}</h3>
+                <Plus aria-hidden="true" className="h-4 w-4 shrink-0 text-muted transition-transform group-open:rotate-45" />
+              </summary>
+              <p className="max-w-2xl pb-4 text-sm leading-relaxed text-muted">{story.body}</p>
+            </details>
           ))}
         </div>
 

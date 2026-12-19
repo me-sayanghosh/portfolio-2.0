@@ -10,7 +10,7 @@ export default function AboutToolbox() {
         {SKILL_GROUPS.map((group) => (
           <div key={group.id} className="flex flex-col gap-2 sm:flex-row sm:gap-4">
             <dt className="w-28 shrink-0 pt-1">
-              <Link href={`/skills#${group.id}`} className="kicker hover:text-ink">{group.name}</Link>
+              <Link href={`/skills#${group.id}`} className="kicker inline-block py-1 hover:text-ink">{group.name}</Link>
             </dt>
             <dd className="flex flex-wrap gap-1.5">
               {group.items.map((item) => (

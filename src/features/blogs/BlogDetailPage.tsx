@@ -72,13 +72,13 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
               <p className="text-xs sm:text-sm font-bold text-white leading-tight">
                 {blog.author.name}
               </p>
-              <p className="text-[11px] sm:text-xs text-gray-400 font-sans mt-0.5">
+              <p className="text-xs text-gray-400 font-sans mt-0.5">
                 {blog.author.role}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 sm:gap-4 text-[11px] sm:text-xs text-gray-400 font-sans">
+          <div className="flex items-center gap-2.5 sm:gap-4 text-xs text-gray-400 font-sans">
             <span className="flex items-center gap-1">
               <Calendar className="w-3.5 h-3.5 text-gray-500" />
               {blog.date}
@@ -168,7 +168,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
 
             {section.codeSnippet && (
               <div className="my-4 sm:my-5 rounded-xl overflow-hidden border border-white/10 bg-[#121212] shadow-2xl">
-                <div className="flex items-center justify-between px-3.5 py-2 sm:px-4 sm:py-2.5 bg-[#1a1a1a] border-b border-white/10 text-[11px] sm:text-xs text-gray-400 font-mono">
+                <div className="flex items-center justify-between px-3.5 py-2 sm:px-4 sm:py-2.5 bg-[#1a1a1a] border-b border-white/10 text-xs text-gray-400 font-mono">
                   <span className="truncate max-w-[200px] sm:max-w-none">
                     {section.codeSnippet.caption || section.codeSnippet.language}
                   </span>
@@ -191,7 +191,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
                   </button>
                 </div>
 
-                <pre className="p-3 sm:p-4 overflow-x-auto text-[11px] sm:text-sm font-mono text-gray-200 leading-relaxed scrollbar-thin">
+                <pre className="p-3 sm:p-4 overflow-x-auto text-xs sm:text-sm font-mono text-gray-200 leading-relaxed scrollbar-thin">
                   <code>{section.codeSnippet.code}</code>
                 </pre>
               </div>
@@ -234,17 +234,17 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
                       />
                     </div>
                   )}
-                  <div className="flex items-center justify-end text-[10px] sm:text-[11px] text-gray-400 mb-1.5">
+                  <div className="flex items-center justify-end text-xs text-gray-400 mb-1.5">
                     <span>{article.readTime}</span>
                   </div>
                   <h3 className="text-xs sm:text-base font-bold text-white group-hover:text-accent transition-colors line-clamp-2 mb-1.5 leading-snug">
                     {article.title}
                   </h3>
-                  <p className="text-[11px] sm:text-xs text-gray-400 line-clamp-2 font-sans">
+                  <p className="text-xs text-gray-400 line-clamp-2 font-sans">
                     {article.excerpt}
                   </p>
                 </div>
-                <div className="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] text-gray-500">
+                <div className="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-xs text-gray-400">
                   <span>{article.date}</span>
                   <ArrowRight className="w-3.5 h-3.5 text-accent group-hover:translate-x-1 transition-transform" />
                 </div>

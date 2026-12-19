@@ -340,3 +340,6 @@ html.lenis, html.lenis body {
 /* The profile header keeps its original typefaces */
 .hero-type, .hero-type .font-sans { font-family: var(--font-hero-sans), sans-serif; }
 .hero-type .font-urbanist { font-family: var(--font-urbanist), sans-serif; }
+
+/* Headings break into even lines instead of leaving one word behind */
+h1, h2, h3 { text-wrap: balance; }

@@ -456,10 +456,10 @@ export default function AboutBentoAndCommitsSection() {
                 key={y.id}
                 type="button"
                 onClick={() => setSelectedYear(y.id)}
-                className={`px-2.5 py-0.5 rounded-md text-[11px] font-medium transition-all duration-200 cursor-pointer ${
+                className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all duration-200 cursor-pointer ${
                   selectedYear === y.id
                     ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-xs font-semibold'
-                    : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'
+                    : 'text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white'
                 }`}
               >
                 {y.label}
