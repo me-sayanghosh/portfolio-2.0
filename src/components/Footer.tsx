@@ -19,6 +19,7 @@ const MORE = [
   { label: 'Publications', href: '/publications' },
   { label: 'Speaking', href: '/speaking' },
   { label: 'Media', href: '/media' },
+  { label: 'Who is Sayan?', href: '/who-is-sayan-ghosh' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'Guestbook', href: '/guestbook' },
 ];
