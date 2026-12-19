@@ -9,6 +9,7 @@ import Breadcrumb from '../../components/ui/Breadcrumb';
 const TAG_GRADIENTS: Record<Project['tag'], string> = {
   web: 'from-violet-600 to-violet-800',
   'Developer Tools': 'from-blue-600 to-indigo-700',
+  Desktop: 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20',
   Analytics: 'from-slate-600 to-slate-800',
 };
 
