@@ -11,8 +11,8 @@ export default function GuestbookPage() {
       <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Guestbook' }]} />
 
       <div className="mb-6 sm:mb-8">
-        <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-zinc-900 dark:text-white tracking-tight mb-2 sm:mb-2.5">
-          Guestbook<span className="text-accent">.</span>
+        <h1 className="dot font-display text-3xl sm:text-4xl md:text-5xl text-zinc-900 dark:text-white tracking-tight mb-2 sm:mb-2.5">
+          Guestbook
         </h1>
         <p className="text-xs sm:text-sm md:text-base text-zinc-600 dark:text-gray-400 max-w-2xl leading-relaxed font-sans">
           You have scrolled enough. Leave a note so I know you were here.

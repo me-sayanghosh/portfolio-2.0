@@ -37,8 +37,8 @@ function Section({ title, delay, children }: { title: string; delay: number; chi
   return (
     <BlurFade delay={BLUR_FADE_DELAY * delay}>
       <section className="py-6">
-        <h2 className="font-display text-2xl sm:text-3xl text-white mb-5 tracking-tight">
-          {title} <span className="text-accent">.</span>
+        <h2 className="dot font-display text-2xl sm:text-3xl text-white mb-5 tracking-tight">
+          {title}
         </h2>
         {children}
       </section>
@@ -63,8 +63,8 @@ export default function HirePage() {
               className="w-full h-full object-cover scale-[2.1] origin-[42%_38%]"
             />
           </div>
-          <h1 className="font-display text-3xl sm:text-5xl text-white tracking-tight">
-            Hire Sayan Ghosh<span className="text-accent">.</span>
+          <h1 className="dot font-display text-3xl sm:text-5xl text-white tracking-tight">
+            Hire Sayan Ghosh
           </h1>
           <p className="mt-2 text-sm sm:text-base text-gray-400">
             Full-stack developer · Backend and AI tools · Kalyani, India

@@ -32,8 +32,8 @@ export default function ExperiencePage() {
         <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Experience' }]} />
 
         <div className="mb-6 sm:mb-8">
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-white tracking-tight mb-2 sm:mb-2.5">
-            Experience<span className="text-accent">.</span>
+          <h1 className="dot font-display text-3xl sm:text-4xl md:text-5xl text-white tracking-tight mb-2 sm:mb-2.5">
+            Experience
           </h1>
           <p className="text-xs sm:text-sm md:text-base text-gray-400 max-w-2xl leading-relaxed font-sans">
             Jobs, internships, freelance work and community roles.

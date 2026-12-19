@@ -158,9 +158,8 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
 
         {project.features && project.features.length > 0 && (
           <div className="space-y-4">
-            <h2 className="font-display text-2xl sm:text-3xl text-white tracking-tight flex items-center space-x-1">
+            <h2 className="dot font-display text-2xl sm:text-3xl text-white tracking-tight flex items-center space-x-1">
               <span>Features</span>
-              <span className="text-accent">.</span>
             </h2>
             <ul className="space-y-3 font-sans">
               {project.features.map((feature, i) => {
@@ -184,9 +183,8 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
 
         {project.architecture && project.architecture.length > 0 && (
           <div className="space-y-4">
-            <h2 className="font-display text-2xl sm:text-3xl text-white tracking-tight flex items-center space-x-1">
+            <h2 className="dot font-display text-2xl sm:text-3xl text-white tracking-tight flex items-center space-x-1">
               <span>System Architecture</span>
-              <span className="text-accent">.</span>
             </h2>
             <ul className="space-y-3 font-sans">
               {project.architecture.map((arch, i) => (
@@ -203,9 +201,8 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
 
         {project.apiEndpoints && project.apiEndpoints.length > 0 && (
           <div className="space-y-4">
-            <h2 className="font-display text-2xl sm:text-3xl text-white tracking-tight flex items-center space-x-1">
+            <h2 className="dot font-display text-2xl sm:text-3xl text-white tracking-tight flex items-center space-x-1">
               <span>API Reference</span>
-              <span className="text-accent">.</span>
             </h2>
             <div className="overflow-x-auto border-t border-b border-white/10 py-2">
               <table className="w-full text-left text-xs sm:text-sm font-sans border-collapse min-w-[550px]">
@@ -246,9 +243,8 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
 
         {project.tags && (
           <div className="space-y-4">
-            <h2 className="font-display text-2xl sm:text-3xl text-white tracking-tight flex items-center space-x-1">
+            <h2 className="dot font-display text-2xl sm:text-3xl text-white tracking-tight flex items-center space-x-1">
               <span>Technologies & Tools</span>
-              <span className="text-accent">.</span>
             </h2>
             <div className="flex flex-wrap gap-2 sm:gap-2.5">
               {project.tags.map((tech, i) => (
