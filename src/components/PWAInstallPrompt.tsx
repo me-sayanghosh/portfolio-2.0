@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Download, X, Smartphone, Sparkles } from 'lucide-react';
+import { Download, X, Smartphone } from 'lucide-react';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -75,12 +75,11 @@ export default function PWAInstallPrompt() {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 30, scale: 0.95 }}
         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-        className="fixed bottom-6 right-6 z-50 max-w-md w-[calc(100vw-3rem)] sm:w-auto p-4 rounded-2xl bg-[#1a1a1a]/95 backdrop-blur-xl border border-amber-500/30 text-white"
+        className="fixed bottom-6 right-6 z-50 max-w-md w-[calc(100vw-3rem)] sm:w-auto p-4 rounded-2xl bg-[#1a1a1a]/95 backdrop-blur-xl border border-white/10 shadow-2xl text-white"
       >
         <div className="flex items-start gap-3">
-          <div className="relative p-2.5 rounded-xl bg-gradient-to-br from-amber-500/20 to-amber-700/20 border border-amber-500/30 text-amber-400 shrink-0">
+          <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-amber-400 shrink-0">
             <Smartphone className="w-6 h-6" />
-            <Sparkles className="w-3 h-3 absolute -top-1 -right-1 text-amber-300 animate-pulse" />
           </div>
 
           <div className="flex-1 pr-2">
@@ -103,7 +102,7 @@ export default function PWAInstallPrompt() {
                 onClick={handleDismiss}
                 className="px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:bg-neutral-700 text-neutral-300 text-xs transition-colors"
               >
-                Maybe Later
+                Not now
               </button>
             </div>
           </div>

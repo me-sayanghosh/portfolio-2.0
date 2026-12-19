@@ -10,7 +10,7 @@ import {
   type TargetAndTransition,
   type Variants,
 } from 'framer-motion';
-import { Layers, Server, Sparkles } from 'lucide-react';
+import { Layers, Server, Bot } from 'lucide-react';
 import { cn } from '../../lib/utils';
 
 type Direction = 'top' | 'bottom' | 'left' | 'right';
@@ -473,7 +473,7 @@ const ABOUT_HERO_ITEMS: Record<'developer' | 'fullstack' | 'backend' | 'ai', Dir
           filled ? 'ring-1 ring-white/70' : ''
         )}
       >
-        <Sparkles className="size-[0.65em]" strokeWidth={2.2} />
+        <Bot className="size-[0.65em]" strokeWidth={2.2} />
       </span>
     ),
   },

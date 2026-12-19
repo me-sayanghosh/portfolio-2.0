@@ -85,9 +85,7 @@ function MasonryItem<T extends MasonryItemData>({
     >
       <div className="item-img relative overflow-hidden bg-neutral-900/90">
         {!isLoaded && (
-          <div className="absolute inset-0 bg-neutral-800/80 animate-pulse flex items-center justify-center">
-            <div className="w-8 h-8 rounded-full border-2 border-amber-500/30 border-t-amber-500 animate-spin" />
-          </div>
+          <div className="absolute inset-0 bg-neutral-800/80 animate-pulse" />
         )}
 
         <img
