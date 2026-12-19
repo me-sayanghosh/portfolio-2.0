@@ -323,15 +323,13 @@ html.lenis, html.lenis body {
 }
 
 @keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
-.page-in { animation: page-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-
 /* Sections rise as they scroll in; where unsupported they are simply visible */
 @supports (animation-timeline: view()) {
   .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 140px; }
 }
 @keyframes reveal { from { opacity: 0.15; transform: translateY(24px); } }
 
-.stagger { animation: page-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.stagger { animation: page-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 
 @keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(14deg); } 20% { transform: rotate(-8deg); } 40% { transform: rotate(-4deg); } 50% { transform: rotate(10deg); } }
 .wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.4s ease-in-out 0.6s 2; }

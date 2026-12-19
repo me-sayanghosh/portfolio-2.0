@@ -52,7 +52,7 @@ export default function ExperiencePage() {
             type="button"
             aria-pressed={filter === f.id}
             onClick={() => setFilter(f.id)}
-            className={`px-3 py-1 rounded-full border text-xs cursor-pointer ${filter === f.id ? 'border-amber-500 text-white' : 'border-white/15 text-gray-400'}`}
+            className={`px-3 py-1 rounded-full border text-xs cursor-pointer ${filter === f.id ? 'border-accent text-white' : 'border-white/15 text-gray-400'}`}
           >
             {f.label} · {experiencesData.filter((exp) => f.id === 'all' || exp.category === f.id).length}
           </button>
@@ -83,7 +83,7 @@ export default function ExperiencePage() {
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <h2 className="text-sm sm:text-base font-bold text-white tracking-tight truncate group-hover:text-amber-400 transition-colors">
+                      <h2 className="text-sm sm:text-base font-bold text-white tracking-tight truncate group-hover:text-accent transition-colors">
                         {exp.title} <span className="text-gray-400 font-normal">· {exp.company}</span>
                       </h2>
                       <p className="text-xs sm:text-sm text-gray-400 font-sans mt-0.5 truncate">
@@ -96,7 +96,7 @@ export default function ExperiencePage() {
                     <span className="hidden sm:inline">{exp.dates}</span>
                     <span className="sm:hidden text-xs">{exp.dates.split('-')[0]}</span>
                     {isExpanded ? (
-                      <ChevronUp className="w-4 h-4 text-amber-500 transition-transform duration-200" />
+                      <ChevronUp className="w-4 h-4 text-accent transition-transform duration-200" />
                     ) : (
                       <ChevronDown className="w-4 h-4 text-gray-400 transition-transform duration-200" />
                     )}

@@ -32,7 +32,7 @@ export default function Breadcrumb({
                   className={cn(
                     'font-medium',
                     accentCurrent
-                      ? 'text-amber-400 truncate max-w-[140px] sm:max-w-md'
+                      ? 'text-accent truncate max-w-[140px] sm:max-w-md'
                       : 'text-zinc-950 dark:text-white'
                   )}
                 >

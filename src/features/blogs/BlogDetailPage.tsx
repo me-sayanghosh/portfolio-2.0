@@ -57,7 +57,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
         </h1>
 
         <div className="p-4 rounded-xl border border-white/10 bg-[#181818]">
-          <p className="text-xs font-semibold text-amber-500 mb-1">TL;DR</p>
+          <p className="text-xs font-semibold text-accent mb-1">TL;DR</p>
           <p className="text-xs sm:text-base text-gray-300 leading-relaxed">{blog.excerpt}</p>
         </div>
 
@@ -106,7 +106,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
             <button
               type="button"
               onClick={() => typeof window !== 'undefined' && copy(window.location.href, 'link')}
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#1b1b1b] border border-white/10 hover:border-amber-500/30 active:scale-95 text-gray-300 hover:text-white text-xs sm:text-sm font-medium transition-all cursor-pointer shadow-sm"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#1b1b1b] border border-white/10 hover:border-accent/30 active:scale-95 text-gray-300 hover:text-white text-xs sm:text-sm font-medium transition-all cursor-pointer shadow-sm"
             >
               {copiedKey === 'link' ? (
                 <>
@@ -151,7 +151,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
             )}
 
             {section.bullets && section.bullets.length > 0 && (
-              <ul className="space-y-1.5 sm:space-y-2 pl-4 sm:pl-5 list-disc text-gray-300 marker:text-amber-500 text-xs sm:text-base">
+              <ul className="space-y-1.5 sm:space-y-2 pl-4 sm:pl-5 list-disc text-gray-300 marker:text-accent text-xs sm:text-base">
                 {section.bullets.map((bullet, bIdx) => (
                   <li key={bIdx} className="leading-relaxed">
                     {renderFormattedText(bullet)}
@@ -161,7 +161,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
             )}
 
             {section.callout && (
-              <div className="p-3.5 sm:p-5 rounded-xl bg-amber-500/5 border-l-4 border-amber-500 my-3 sm:my-4 text-amber-200/90 text-xs sm:text-sm italic shadow-inner leading-relaxed">
+              <div className="p-3.5 sm:p-5 rounded-xl bg-accent/5 border-l-4 border-accent my-3 sm:my-4 text-accent/90 text-xs sm:text-sm italic shadow-inner leading-relaxed">
                 {renderFormattedText(section.callout)}
               </div>
             )}
@@ -210,7 +210,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
             </h2>
             <Link
               href="/blogs"
-              className="text-xs sm:text-sm text-amber-500 hover:text-amber-400 font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+              className="text-xs sm:text-sm text-accent hover:text-accent font-semibold flex items-center gap-1 transition-colors cursor-pointer"
             >
               <span>View All</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -222,7 +222,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
               <Link
                 key={article.id}
                 href={`/blogs/${article.id}`}
-                className="group cursor-pointer p-3.5 sm:p-5 rounded-xl bg-[#161616] hover:bg-[#202020] border border-white/10 hover:border-amber-500/30 active:scale-[0.99] active:bg-[#222222] transition-all duration-300 shadow-md flex flex-col justify-between"
+                className="group cursor-pointer p-3.5 sm:p-5 rounded-xl bg-[#161616] hover:bg-[#202020] border border-white/10 hover:border-accent/30 active:scale-[0.99] active:bg-[#222222] transition-all duration-300 shadow-md flex flex-col justify-between"
               >
                 <div>
                   {article.coverImage && (
@@ -237,7 +237,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
                   <div className="flex items-center justify-end text-[10px] sm:text-[11px] text-gray-400 mb-1.5">
                     <span>{article.readTime}</span>
                   </div>
-                  <h3 className="text-xs sm:text-base font-bold text-white group-hover:text-amber-400 transition-colors line-clamp-2 mb-1.5 leading-snug">
+                  <h3 className="text-xs sm:text-base font-bold text-white group-hover:text-accent transition-colors line-clamp-2 mb-1.5 leading-snug">
                     {article.title}
                   </h3>
                   <p className="text-[11px] sm:text-xs text-gray-400 line-clamp-2 font-sans">
@@ -246,7 +246,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
                 </div>
                 <div className="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] text-gray-500">
                   <span>{article.date}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-amber-500 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-3.5 h-3.5 text-accent group-hover:translate-x-1 transition-transform" />
                 </div>
               </Link>
             ))}

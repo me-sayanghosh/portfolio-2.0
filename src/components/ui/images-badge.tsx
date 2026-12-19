@@ -130,7 +130,7 @@ export function ImagesBadge({ images, onClick }: ImagesBadgeProps) {
             zIndex: 20,
           }}
         >
-          <div className="absolute top-1 right-1 left-1 h-px bg-amber-200/50" />
+          <div className="absolute top-1 right-1 left-1 h-px bg-accent/50" />
         </motion.div>
       </motion.div>
     </div>

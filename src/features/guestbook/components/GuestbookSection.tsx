@@ -137,7 +137,7 @@ export default function GuestbookSection() {
         <div className="pt-1">
           {status === 'loading' ? (
             <div className="h-10 flex items-center gap-3 text-sm text-zinc-500">
-              <Loader2 className="w-4 h-4 animate-spin text-amber-500" />
+              <Loader2 className="w-4 h-4 animate-spin text-accent" />
               <span>Checking authentication...</span>
             </div>
           ) : status !== 'authenticated' || !session ? (
@@ -145,7 +145,7 @@ export default function GuestbookSection() {
               <button
                 type="button"
                 onClick={() => setIsSignInModalOpen(true)}
-                className="px-4 py-1.5 rounded-lg border border-amber-300 hover:border-amber-400 dark:border-amber-600/70 bg-amber-50 hover:bg-amber-100/80 dark:bg-[#22160d] dark:hover:bg-[#2c1d12] text-amber-700 dark:text-amber-500 font-medium text-xs sm:text-sm shadow-sm transition-colors cursor-pointer"
+                className="px-4 py-1.5 rounded-lg border border-accent hover:border-accent dark:border-accent/70 bg-amber-50 hover:bg-amber-100/80 dark:bg-[#22160d] dark:hover:bg-[#2c1d12] text-amber-700 dark:text-accent font-medium text-xs sm:text-sm shadow-sm transition-colors cursor-pointer"
               >
                 <span>Sign in</span>
               </button>
@@ -290,7 +290,7 @@ export default function GuestbookSection() {
               maxLength={500}
               required
               disabled={isSubmitting}
-              className="w-full rounded-xl bg-zinc-50 dark:bg-[#1e1e22] border border-zinc-200 dark:border-zinc-700/80 p-3.5 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50 dark:focus:border-zinc-500 transition-all resize-none"
+              className="w-full rounded-xl bg-zinc-50 dark:bg-[#1e1e22] border border-zinc-200 dark:border-zinc-700/80 p-3.5 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 dark:focus:border-zinc-500 transition-all resize-none"
             />
           </div>
 

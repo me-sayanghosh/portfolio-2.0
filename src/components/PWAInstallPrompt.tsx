@@ -78,7 +78,7 @@ export default function PWAInstallPrompt() {
         className="fixed bottom-6 right-6 z-50 max-w-md w-[calc(100vw-3rem)] sm:w-auto p-4 rounded-2xl bg-[#1a1a1a]/95 backdrop-blur-xl border border-white/10 shadow-2xl text-white"
       >
         <div className="flex items-start gap-3">
-          <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-amber-400 shrink-0">
+          <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-accent shrink-0">
             <Smartphone className="w-6 h-6" />
           </div>
 
@@ -93,7 +93,7 @@ export default function PWAInstallPrompt() {
             <div className="mt-3 flex items-center gap-2">
               <button
                 onClick={handleInstallClick}
-                className="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-neutral-950 font-semibold text-xs transition-colors flex items-center gap-1.5"
+                className="px-3.5 py-1.5 rounded-lg bg-accent hover:bg-accent text-neutral-950 font-semibold text-xs transition-colors flex items-center gap-1.5"
               >
                 <Download className="w-3.5 h-3.5" />
                 Install Now

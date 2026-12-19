@@ -133,7 +133,7 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
                 <button
                   type="button"
                   onClick={handleCopyCode}
-                  className="border border-white/10 rounded-lg p-1.5 px-2.5 flex items-center space-x-1 bg-white/5 text-gray-400 hover:text-amber-400 transition-colors cursor-pointer"
+                  className="border border-white/10 rounded-lg p-1.5 px-2.5 flex items-center space-x-1 bg-white/5 text-gray-400 hover:text-accent transition-colors cursor-pointer"
                   title="Copy setup commands"
                   aria-label="Copy setup commands"
                 >
@@ -168,7 +168,7 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
 
                 return (
                   <li key={i} className="flex items-start space-x-3 text-sm sm:text-base text-gray-300 leading-relaxed">
-                    <span className="text-amber-400 text-base mt-0.5 select-none">•</span>
+                    <span className="text-accent text-base mt-0.5 select-none">•</span>
                     <span>
                       {titleEnd > 0 && (
                         <strong className="text-white font-semibold">{feature.slice(0, titleEnd)}</strong>
@@ -191,7 +191,7 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
             <ul className="space-y-3 font-sans">
               {project.architecture.map((arch, i) => (
                 <li key={i} className="flex items-start space-x-3 text-sm sm:text-base text-gray-300 leading-relaxed">
-                  <span className="text-amber-400 text-base mt-0.5 select-none">•</span>
+                  <span className="text-accent text-base mt-0.5 select-none">•</span>
                   <span>
                     <strong className="text-white font-semibold">{arch.name}:</strong> {arch.tech}
                   </span>
@@ -227,7 +227,7 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
                               : api.method === 'POST'
                               ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30'
                               : api.method === 'PUT'
-                              ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
+                              ? 'bg-accent/20 text-accent border border-accent/30'
                               : 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
                           }`}
                         >
