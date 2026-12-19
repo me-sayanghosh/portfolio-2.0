@@ -50,15 +50,6 @@ export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
-  const [floating, setFloating] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setFloating(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
@@ -74,16 +65,11 @@ export default function Navbar() {
 
   return (
     <>
-      <header className={`fixed left-1/2 z-50 hidden w-[min(48rem,calc(100vw-7rem))] -translate-x-1/2 transition-[top] duration-300 md:block ${floating ? 'top-2' : 'top-0'}`}>
-        <span aria-hidden="true" className={`ear ear-tr -left-4 top-3 transition-opacity ${floating ? 'opacity-0' : ''}`} />
-        <span aria-hidden="true" className={`ear ear-tl -right-4 top-3 transition-opacity ${floating ? 'opacity-0' : ''}`} />
-        <nav
-          aria-label="Main navigation"
-          onMouseLeave={() => setHovered(null)}
-          className={`flex items-center justify-between border p-2 transition-all duration-300 ${
-            floating ? 'rounded-2xl border-line bg-outer/80 shadow-lg backdrop-blur-lg' : 'rounded-b-2xl border-transparent bg-outer'
-          }`}
-        >
+      {/* Stays joined to the frame at every scroll position, so nothing shows through or around it */}
+      <header className="fixed left-1/2 top-0 z-50 hidden w-[min(48rem,calc(100vw-7rem))] -translate-x-1/2 md:block">
+        <span aria-hidden="true" className="ear ear-tr -left-4 top-3" />
+        <span aria-hidden="true" className="ear ear-tl -right-4 top-3" />
+        <nav aria-label="Main navigation" onMouseLeave={() => setHovered(null)} className="flex items-center justify-between rounded-b-2xl bg-outer p-2">
           <ul className="flex items-center gap-0.5">
             {NAV_ITEMS.map(({ label, path, icon: Icon }) => {
               const active = isActive(path);
@@ -113,8 +99,8 @@ export default function Navbar() {
         </nav>
       </header>
 
-      <header className="sticky top-0 z-50 px-2.5 pt-2.5 md:hidden">
-        <div className="flex items-center justify-between rounded-2xl border border-line bg-outer/85 p-1.5 backdrop-blur-lg">
+      <header className="sticky top-0 z-50 bg-panel px-2.5 py-2 md:hidden">
+        <div className="flex items-center justify-between rounded-2xl border border-line bg-outer p-1.5">
           <Link href="/" aria-label="Home" className={`flex h-10 w-10 items-center justify-center rounded-xl ${pathname === '/' ? 'bg-hover text-ink' : 'text-muted'}`}>
             <House className="h-4 w-4" />
           </Link>
@@ -132,7 +118,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.18 }}
-              className="absolute inset-x-2.5 mt-2 rounded-2xl border border-line bg-outer/95 p-2 shadow-xl backdrop-blur-lg"
+              className="absolute inset-x-2.5 mt-2 rounded-2xl border border-line bg-outer p-2 shadow-xl"
             >
               {NAV_ITEMS.map(({ label, path, icon: Icon }) => (
                 <li key={path}>

@@ -9,7 +9,7 @@ interface PageShellProps {
 
 export default function PageShell({ crumb, title, description, children }: PageShellProps) {
   return (
-    <div className="pt-3 md:pt-10 pb-16 max-w-3xl mx-auto px-4 sm:px-6">
+    <div className="pt-3 md:pt-10 pb-10 max-w-3xl mx-auto px-4 sm:px-6">
       <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: crumb }]} />
       <header className="mb-8">
         <h1 className="dot mb-2 font-display text-4xl leading-none text-ink sm:text-5xl">{title}</h1>

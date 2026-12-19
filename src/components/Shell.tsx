@@ -25,9 +25,8 @@ export default function Shell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <main id="content" className="relative min-h-screen bg-panel pb-10 md:m-3 md:mb-0 md:rounded-3xl md:pb-12 md:pt-14">
-        <div aria-hidden="true" className="aurora pointer-events-none absolute inset-x-0 bottom-0 h-72 md:rounded-b-3xl" />
-        <div className="relative">{children}</div>
+      <main id="content" className="relative min-h-screen bg-panel md:m-3 md:mb-0 md:rounded-3xl md:pt-14">
+        {children}
       </main>
       <div aria-hidden="true" className="frame hidden md:block" />
     </>

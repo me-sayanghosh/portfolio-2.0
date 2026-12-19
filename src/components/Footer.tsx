@@ -96,7 +96,7 @@ export default function Footer() {
 
   return (
     <footer className="relative z-[45] bg-outer">
-      <div className="mx-auto max-w-3xl px-4 pb-6 pt-10 sm:px-6">
+      <div className="mx-auto max-w-3xl px-4 pb-6 pt-8 sm:px-6">
         <Player />
 
         <div className="mt-8 grid grid-cols-3 gap-x-4 gap-y-7 border-t border-line pt-8 sm:grid-cols-5 sm:gap-x-6">

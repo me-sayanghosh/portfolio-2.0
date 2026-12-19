@@ -39,7 +39,7 @@ const STORIES = [
 
 export default function AboutSection() {
   return (
-    <div className="pt-3 md:pt-10 pb-16 max-w-3xl mx-auto px-4 sm:px-6">
+    <div className="pt-3 md:pt-10 pb-10 max-w-3xl mx-auto px-4 sm:px-6">
       <h1 className="sr-only">About Sayan Ghosh — Full-Stack Developer & AI Engineer</h1>
 
       <BlurFade delay={BLUR_FADE_DELAY * 1}>
