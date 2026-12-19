@@ -194,7 +194,7 @@ export default function GuestbookSection() {
             <div className="p-8 text-center rounded-2xl border border-dashed border-zinc-300 dark:border-white/10 text-zinc-500 dark:text-zinc-400">
               <MessageSquare className="w-8 h-8 mx-auto mb-2 text-zinc-400" />
               <p className="text-sm font-medium">No messages yet.</p>
-              <p className="text-xs text-zinc-400 mt-1">Be the first to leave your mark!</p>
+              <p className="text-xs text-zinc-400 mt-1">Be the first to sign.</p>
             </div>
           </BlurFade>
         ) : (

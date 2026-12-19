@@ -5,7 +5,6 @@ export interface ExperienceItem {
   dates: string;
   location: string;
   description?: string;
-  outroDescription?: string;
   bullets?: string[];
   logo?: string;
 }
@@ -23,9 +22,8 @@ export const experiencesData: ExperienceItem[] = [
       'Build and integrate **ML models** with backend services and REST APIs.',
       'Develop **AI-enabled applications** and automated data-processing workflows.',
       'Debug production issues across backend pipelines to keep services reliable.',
-      'Work with product and engineering teams to ship stable releases.'
+      'Work with product and engineering teams to ship releases.'
     ],
-    outroDescription: 'Day to day, this role focuses on production Python services, model integration, and backend automation.',
   },
   {
     id: 'phicsit',
@@ -36,13 +34,11 @@ export const experiencesData: ExperienceItem[] = [
     logo: '/assets/phicsit-logo.webp',
     description: 'At **PHICSIT InfoTech**, I worked on [Open Source Connect](https://www.osconnect.org/), focusing on backend automation, product stability, and internal tooling.',
     bullets: [
-      'Worked on [Open Source Connect](https://www.osconnect.org/) production systems.',
       'Fixed critical **automation bugs**, improving reliability and reducing failures.',
       'Managed and enhanced the **Platform Admin Panel** for internal operations.',
       'Built **automation workflows** to speed up developer & support workflows.',
-      'Collaborated with product and support teams to ship fast, stable fixes.'
+      'Collaborated with product and support teams to ship fixes.'
     ],
-    outroDescription: 'Focused on keeping production workflows steady and building internal admin tools the team used daily.',
   },
   {
     id: 'sewakunj',
@@ -53,13 +49,11 @@ export const experiencesData: ExperienceItem[] = [
     logo: '/assets/sewakunj-logo.webp',
     description: 'At **Sewakunj Technologies**, I worked as a FullStack Developer Intern on client web applications, handling backend refactoring, bug fixes, and performance tuning.',
     bullets: [
-      'Worked on production systems for client web applications at **Sewakunj Technologies**.',
       'Engineered backend optimizations and **database query refinements**, improving API response times.',
-      'Fixed critical **UI/UX & backend bugs**, ensuring smooth functionality across core platform features.',
+      'Fixed critical **UI/UX & backend bugs** across core platform features.',
       'Managed and enhanced **server-side APIs** for production launch readiness.',
-      'Collaborated with cross-functional engineering teams in an Agile workflow to ship fast, stable releases.'
+      'Collaborated with cross-functional engineering teams in an Agile workflow to ship releases.'
     ],
-    outroDescription: 'Gained hands-on experience debugging client applications, tuning queries, and preparing APIs for launch.',
   },
   {
     id: 'freelance',
@@ -73,9 +67,8 @@ export const experiencesData: ExperienceItem[] = [
       'Architected RESTful **backend API services**, authentication flows, and third-party integrations.',
       'Built responsive **React & Next.js web applications** with optimized state management and UI components.',
       'Optimized **database schemas and queries** across MongoDB and PostgreSQL for speed and reliability.',
-      'Collaborated directly with founders and teams to translate product requirements into **production-ready software**.'
+      'Collaborated directly with founders and teams to translate product requirements into **shipped software**.'
     ],
-    outroDescription: 'Handled projects end to end, from schema and API design through deployment and maintenance.',
   },
   {
     id: 'devdotcommunity',
@@ -90,6 +83,5 @@ export const experiencesData: ExperienceItem[] = [
       'Implemented a structured **participant feedback system**, boosting overall event satisfaction scores by 25%.',
       'Mentored emerging developers, conducted **code reviews**, and managed community outreach.'
     ],
-    outroDescription: 'Focused on coordinating hackathons, mentoring newer developers, and running peer code reviews.',
   }
 ];

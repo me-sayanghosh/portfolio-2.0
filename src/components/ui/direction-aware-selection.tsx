@@ -493,14 +493,13 @@ export default function DirectionAwareAboutHero() {
           <SelectionHint hidden={hintHidden} reduceMotion={reduceMotion} />
         </DirectionAwareItem>
       </span>{' '}
-      from India who learns by doing — I dive into problems first and check the
-      docs later. Years of corporate experience? Not yet. A track record of
-      shipping <DirectionAwareItem item={ABOUT_HERO_ITEMS.fullstack} {...sharedProps} /> that
-      solve real problems? Absolutely. From{' '}
-      <DirectionAwareItem item={ABOUT_HERO_ITEMS.backend} {...sharedProps} /> to{' '}
-      <DirectionAwareItem item={ABOUT_HERO_ITEMS.ai} {...sharedProps} />, I enjoy building
-      things that work and scale, especially on the backend, where the hard
-      problems live.
+      from India who learns by doing: I dive into problems first and check the
+      docs later. I don&apos;t have years of corporate experience yet, but I have
+      shipped <DirectionAwareItem item={ABOUT_HERO_ITEMS.fullstack} {...sharedProps} /> that
+      people use. I work on{' '}
+      <DirectionAwareItem item={ABOUT_HERO_ITEMS.backend} {...sharedProps} /> and{' '}
+      <DirectionAwareItem item={ABOUT_HERO_ITEMS.ai} {...sharedProps} />, and I like the
+      backend best.
     </p>
   );
 }

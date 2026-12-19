@@ -7,14 +7,14 @@ import { createPageMetadata } from '../../src/lib/metadata';
 export const metadata: Metadata = createPageMetadata({
   title: 'Engineering Blogs',
   description:
-    'Technical articles, architectural breakdowns, AI security analysis, and engineering perspectives written by Sayan Ghosh.',
+    'Articles by Sayan Ghosh on AI coding, security, hardware and backend architecture.',
   path: '/blogs',
 });
 
 export default function BlogsRoute() {
   const collection = buildCollectionSchema(
     'Engineering Blogs by Sayan Ghosh',
-    'Technical deep-dives, architectural breakdowns, AI code safety analysis, and engineering perspectives.',
+    'Articles on AI coding, security, hardware and backend architecture.',
     '/blogs',
     blogsData.map((b) => ({
       name: b.title,

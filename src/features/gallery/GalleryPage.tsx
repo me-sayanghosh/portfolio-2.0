@@ -48,7 +48,7 @@ export default function GalleryPage() {
           Gallery<span className="text-amber-500">.</span>
         </h1>
         <p className="text-sm sm:text-base text-gray-400 max-w-2xl leading-relaxed font-sans">
-          A visual glimpse into builds, hackathons, late-night coding sessions, and community moments.
+          Photos from hackathons, meetups and late-night builds.
         </p>
       </div>
 

@@ -17,7 +17,7 @@ export default function BlogsPage() {
             Blogs<span className="text-amber-500">.</span>
           </h1>
           <p className="text-xs sm:text-sm md:text-base text-gray-400 max-w-2xl leading-relaxed font-sans">
-            Technical articles, architecture notes, and engineering lessons on Python, AI workflows, and web systems.
+            Posts about Python, AI workflows and web systems.
           </p>
         </div>
       </div>

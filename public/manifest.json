@@ -33,14 +33,14 @@
     {
       "name": "Projects",
       "short_name": "Projects",
-      "description": "View Sayan's featured engineering projects",
+      "description": "View Sayan's projects",
       "url": "/projects",
       "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "192x192" }]
     },
     {
       "name": "Engineering Blogs",
       "short_name": "Blogs",
-      "description": "Read technical articles and architecture breakdowns",
+      "description": "Read articles by Sayan",
       "url": "/blogs",
       "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "192x192" }]
     },
@@ -54,7 +54,7 @@
     {
       "name": "Gallery",
       "short_name": "Gallery",
-      "description": "Browse visual gallery",
+      "description": "Browse photos",
       "url": "/gallery",
       "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "192x192" }]
     }
