@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Linkedin, Mail, Github, Instagram, X } from 'lucide-react';
+import { Linkedin, Mail, Github, Instagram, Rocket, X } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ImagesBadge } from '../../../components/ui/images-badge';
@@ -25,6 +25,8 @@ function SocialIcon({ id }: { id: SocialLinkItem['id'] }) {
       return <Github className="w-6 h-6" />;
     case 'instagram':
       return <Instagram className="w-6 h-6" />;
+    case 'producthunt':
+      return <Rocket className="w-6 h-6" />;
   }
 }
 
