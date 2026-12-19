@@ -10,6 +10,7 @@ import AboutNumbers from './AboutNumbers';
 import AboutToolbox from './AboutToolbox';
 import AboutPath from './AboutPath';
 import AboutOffScreen from './AboutOffScreen';
+import AboutKeepReading from './AboutKeepReading';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
 import Breadcrumb from '../../../components/ui/Breadcrumb';
 
@@ -82,6 +83,8 @@ export default function AboutSection() {
         <AboutPath />
 
         <AboutOffScreen />
+
+        <AboutKeepReading />
 
         <div className="space-y-10 pt-6">
           {STORIES.map((story, index) => (
