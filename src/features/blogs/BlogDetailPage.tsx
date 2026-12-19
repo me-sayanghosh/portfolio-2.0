@@ -10,6 +10,7 @@ import {
   Copy,
   ArrowRight,
 } from 'lucide-react';
+import { headingId } from './slug';
 import { blogsData } from './data/blogsData';
 import { ContactAndSignature } from '../contact';
 import Breadcrumb from '../../components/ui/Breadcrumb';
@@ -118,7 +119,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
         {blog.sections.map((section, idx) => (
           <div key={idx} className="space-y-2.5 sm:space-y-3.5">
             {section.heading && (
-              <h2 className="text-lg sm:text-2xl font-bold text-white tracking-tight pt-2 sm:pt-3">
+              <h2 id={headingId(section.heading)} className="scroll-mt-24 text-lg sm:text-2xl font-bold text-white tracking-tight pt-2 sm:pt-3">
                 {section.heading}
               </h2>
             )}
