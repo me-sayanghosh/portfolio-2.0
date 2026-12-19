@@ -9,8 +9,19 @@ import BlurFade, { BLUR_FADE_DELAY } from '../../components/ui/blur-fade';
 import Breadcrumb from '../../components/ui/Breadcrumb';
 import { renderFormattedText } from '../../lib/formatText';
 
+const FILTERS = [
+  { id: 'all', label: 'All' },
+  { id: 'work', label: 'Work' },
+  { id: 'internship', label: 'Internships' },
+  { id: 'community', label: 'Community' },
+] as const;
+type Filter = (typeof FILTERS)[number]['id'];
+
 export default function ExperiencePage() {
   const [expandedId, setExpandedId] = useState<string | null>(experiencesData[0].id);
+
+  const [filter, setFilter] = useState<Filter>('all');
+  const shown = experiencesData.filter((exp) => filter === 'all' || exp.category === filter);
 
   const toggleExpand = (id: string) => {
     setExpandedId((prev) => (prev === id ? null : id));
@@ -31,8 +42,22 @@ export default function ExperiencePage() {
         </div>
       </div>
 
+      <div role="group" aria-label="Filter roles" className="flex flex-wrap gap-2 mb-4">
+        {FILTERS.map((f) => (
+          <button
+            key={f.id}
+            type="button"
+            aria-pressed={filter === f.id}
+            onClick={() => setFilter(f.id)}
+            className={`px-3 py-1 rounded-full border text-xs cursor-pointer ${filter === f.id ? 'border-amber-500 text-white' : 'border-white/15 text-gray-400'}`}
+          >
+            {f.label} · {experiencesData.filter((exp) => f.id === 'all' || exp.category === f.id).length}
+          </button>
+        ))}
+      </div>
+
       <div className="divide-y divide-white/10 mb-10">
-        {experiencesData.map((exp, index) => {
+        {shown.map((exp, index) => {
           const isExpanded = expandedId === exp.id;
           const FallbackIcon = exp.id === 'freelance' ? Layers : Briefcase;
 
