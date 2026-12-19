@@ -117,3 +117,18 @@ Sources: this repo, GitHub (me-sayanghosh), Product Hunt (@sayan_ghosh30), Peerl
 ## Needs from Sayan
 Shown only once provided: payment link (Support me), Spotify keys (now playing), typing speed.
 Not added: talks given, testimonials, press coverage and availability details, because no source states them.
+
+## Status (20 December 2026)
+
+Steps 1-96 are done. Type check and production build pass on the final commit; 100 local addresses were crawled with no broken links.
+
+Notes on history: commits for steps 6-15 did not type-check on their own, and steps 3, 4 and 16 first landed as later commits. Everything from "fix: type the skill summaries" onward checks cleanly.
+
+Waiting on Sayan:
+- Payment link for "Support me" (`supportUrl` in `src/lib/profile.ts`)
+- Spotify keys for "now playing" (`.env.example`)
+- Typing speed, talks given, press coverage, testimonials
+- Confirm: Brrrdock is written in Swift
+- Confirm: JISTECH 2025 was a win (the previous portfolio says second place)
+- The home page still says "Final-year CS student" and About still asks for an intern role
+- Left out until confirmed: NexFellow fellowship, UI/UX award, Monipur School Science Club role
