@@ -204,7 +204,7 @@ export function buildCollectionSchema(
   };
 }
 
-export function buildGallerySchema(items: { title: string; img: string }[] = []) {
+export function buildGallerySchema() {
   const url = `${BASE_URL}/gallery`;
   return {
     '@type': 'ImageGallery',
@@ -216,15 +216,6 @@ export function buildGallerySchema(items: { title: string; img: string }[] = [])
     author: {
       '@id': `${BASE_URL}/#person`,
     },
-    ...(items.length > 0
-      ? {
-          image: items.map((item) => ({
-            '@type': 'ImageObject',
-            name: item.title,
-            contentUrl: item.img.startsWith('http') ? item.img : `${BASE_URL}${item.img}`,
-          })),
-        }
-      : {}),
   };
 }
 

@@ -53,17 +53,7 @@ export default function GalleryPage() {
       </div>
 
       <div>
-        <Masonry
-          items={GALLERY_ITEMS}
-          onItemClick={(item) => setSelectedItem(item)}
-          ease="power3.out"
-          duration={0.6}
-          stagger={0.05}
-          animateFrom="bottom"
-          scaleOnHover={true}
-          hoverScale={0.96}
-          blurToFocus={true}
-        />
+        <Masonry items={GALLERY_ITEMS} onItemClick={setSelectedItem} />
       </div>
 
       <AnimatePresence>

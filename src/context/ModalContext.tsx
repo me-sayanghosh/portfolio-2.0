@@ -4,29 +4,18 @@ import React, { createContext, useContext, useState } from 'react';
 import ModalPopUp from '../components/ModalPopUp';
 
 interface ModalContextValue {
-  isHackathonModalOpen: boolean;
   openHackathonModal: () => void;
-  closeHackathonModal: () => void;
 }
 
 const ModalContext = createContext<ModalContextValue | null>(null);
 
 export function ModalProvider({ children }: { children: React.ReactNode }) {
-  const [isHackathonModalOpen, setIsHackathonModalOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <ModalContext.Provider
-      value={{
-        isHackathonModalOpen,
-        openHackathonModal: () => setIsHackathonModalOpen(true),
-        closeHackathonModal: () => setIsHackathonModalOpen(false),
-      }}
-    >
+    <ModalContext.Provider value={{ openHackathonModal: () => setIsOpen(true) }}>
       {children}
-      <ModalPopUp
-        isOpen={isHackathonModalOpen}
-        onClose={() => setIsHackathonModalOpen(false)}
-      />
+      <ModalPopUp isOpen={isOpen} onClose={() => setIsOpen(false)} />
     </ModalContext.Provider>
   );
 }

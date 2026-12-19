@@ -1,23 +1,21 @@
 'use client';
 
 import Link from 'next/link';
-import { notFound, useParams } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { ArrowLeft, Github, ExternalLink, Copy, Check } from 'lucide-react';
 import { projectsData } from './data/projectsData';
 import Breadcrumb from '../../components/ui/Breadcrumb';
 import { useCopyToClipboard } from '../../lib/useCopyToClipboard';
 
 interface ProjectDetailPageProps {
-  projectId?: string;
+  projectId: string;
 }
 
 export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
-  const params = useParams();
-  const id = projectId || params?.id;
   const { copiedKey, copy } = useCopyToClipboard<'setup'>();
   const copied = copiedKey === 'setup';
 
-  const project = projectsData.find((p) => p.id === id);
+  const project = projectsData.find((p) => p.id === projectId);
 
   if (!project) {
     notFound();

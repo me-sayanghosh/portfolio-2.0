@@ -51,12 +51,7 @@ export default function AboutSection() {
 
         <BlurFade delay={BLUR_FADE_DELAY * 4}>
           <div className="space-y-6 pt-2">
-            <DirectionAwareAboutHero
-              color="#3074FE"
-              showSize={true}
-              bounce={0.15}
-              hint="hover here"
-            />
+            <DirectionAwareAboutHero />
 
             <div className="space-y-3 text-sm sm:text-base font-normal text-neutral-600 dark:text-gray-300 leading-relaxed tracking-normal">
               <p>

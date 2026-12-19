@@ -13,9 +13,9 @@ import {
 import { Layers, Server, Sparkles } from 'lucide-react';
 import { cn } from '../../lib/utils';
 
-export type Direction = 'top' | 'bottom' | 'left' | 'right';
+type Direction = 'top' | 'bottom' | 'left' | 'right';
 
-export interface DirectionAwareItemData {
+interface DirectionAwareItemData {
   label?: string;
   href?: string;
   words: string[];
@@ -41,6 +41,8 @@ const FILL_VARIANTS: Variants = {
   shown: { clipPath: 'inset(0% 0% 0% 0%)' },
 };
 
+const ACCENT = '#3074FE';
+const BOUNCE = 0.15;
 const PADDING_X = 8;
 const PADDING_Y = 3.5;
 
@@ -105,14 +107,12 @@ const ARROW_PATH =
 const HEAD_PATH =
   'M9 29 C 10 33, 10 37, 11 41 C 15 39, 18 38, 22 38';
 
-export function SelectionHint({
-  label = 'hover here',
-  hidden = false,
-  reduceMotion = false,
+function SelectionHint({
+  hidden,
+  reduceMotion,
 }: {
-  label?: string;
-  hidden?: boolean;
-  reduceMotion?: boolean;
+  hidden: boolean;
+  reduceMotion: boolean;
 }) {
   const transition = (delay: number, duration: number) =>
     reduceMotion
@@ -163,32 +163,24 @@ export function SelectionHint({
         className="-mt-[0.55em] ml-[0.1em] origin-bottom-left text-[0.72em] leading-none font-semibold tracking-normal whitespace-nowrap text-neutral-600 dark:text-neutral-300"
         style={{ fontFamily: "var(--font-caveat), 'Bradley Hand', 'Segoe Print', cursive" }}
       >
-        {label}
+        hover here
       </motion.span>
     </motion.span>
   );
 }
 
-export interface DirectionAwareItemProps {
+interface DirectionAwareItemProps {
   item: DirectionAwareItemData;
-  color?: string;
-  showSize?: boolean;
-  bounce?: number;
-  reduceMotion?: boolean;
-  onSelect?: (selected: boolean) => void;
+  reduceMotion: boolean;
+  onSelect: (selected: boolean) => void;
   children?: React.ReactNode;
-  className?: string;
 }
 
-export function DirectionAwareItem({
+function DirectionAwareItem({
   item,
-  color = '#3074FE',
-  showSize = true,
-  bounce = 0.15,
-  reduceMotion = false,
+  reduceMotion,
   onSelect,
   children,
-  className,
 }: DirectionAwareItemProps) {
   const containerRef = useRef<HTMLAnchorElement & HTMLSpanElement>(null);
   const elementsRef = useRef<(HTMLElement | null)[]>([]);
@@ -221,12 +213,12 @@ export function DirectionAwareItem({
         height: targetRect.height / scale,
       },
     });
-    onSelect?.(true);
+    onSelect(true);
   };
 
   const clearSelection = () => {
     setSelected(null);
-    onSelect?.(false);
+    onSelect(false);
   };
 
   const setRef = (index: number) => (el: HTMLElement | null) => {
@@ -243,7 +235,7 @@ export function DirectionAwareItem({
   const iconBox = selected?.layer === 0 ? frameBox : null;
 
   const instantTransition = { duration: 0 };
-  const springBase = { type: 'spring' as const, bounce, duration: 0.35 };
+  const springBase = { type: 'spring' as const, bounce: BOUNCE, duration: 0.35 };
 
   const frameTransition = reduceMotion
     ? instantTransition
@@ -272,10 +264,8 @@ export function DirectionAwareItem({
       }
     },
     onBlur: clearSelection,
-    className: cn(
+    className:
       'relative inline-flex items-baseline gap-[0.25em] whitespace-nowrap text-neutral-900 dark:text-white font-medium outline-none select-none cursor-pointer',
-      className
-    ),
   };
 
   const innerContent = (
@@ -318,7 +308,7 @@ export function DirectionAwareItem({
             key="icon-fill"
             aria-hidden
             className="pointer-events-none absolute isolate text-white"
-            style={{ ...iconBox, backgroundColor: color }}
+            style={{ ...iconBox, backgroundColor: ACCENT }}
             custom={direction.enter}
             variants={FILL_VARIANTS}
             initial="hidden"
@@ -351,7 +341,7 @@ export function DirectionAwareItem({
             key="selection-frame"
             aria-hidden
             className="pointer-events-none absolute border-2"
-            style={{ borderColor: color }}
+            style={{ borderColor: ACCENT }}
             initial={{ opacity: 0, scale: 0.92, ...frameBox }}
             animate={{ opacity: 1, scale: 1, ...frameBox }}
             exit={{ opacity: 0, scale: 0.92 }}
@@ -361,7 +351,7 @@ export function DirectionAwareItem({
               <motion.span
                 key={pos}
                 className={cn('absolute size-2 border-2 bg-white dark:bg-black', pos)}
-                style={{ borderColor: color }}
+                style={{ borderColor: ACCENT }}
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={
@@ -380,11 +370,11 @@ export function DirectionAwareItem({
         )}
       </AnimatePresence>
 
-      {showSize && selected && frameBox && (
+      {selected && frameBox && (
         <motion.span
           aria-hidden
           className="pointer-events-none absolute z-10 -translate-x-1/2 rounded-[4px] px-1.5 py-0.5 font-sans text-[11px] leading-3 font-medium tracking-normal whitespace-nowrap text-white tabular-nums"
-          style={{ backgroundColor: color }}
+          style={{ backgroundColor: ACCENT }}
           initial={{
             opacity: 0,
             y: -4,
@@ -425,14 +415,6 @@ export function DirectionAwareItem({
   }
 
   return <span {...sharedWrapperProps}>{innerContent}</span>;
-}
-
-export interface DirectionAwareParagraphProps {
-  color?: string;
-  showSize?: boolean;
-  bounce?: number;
-  hint?: string;
-  className?: string;
 }
 
 const ABOUT_HERO_ITEMS: Record<'developer' | 'fullstack' | 'backend' | 'ai', DirectionAwareItemData> = {
@@ -497,41 +479,18 @@ const ABOUT_HERO_ITEMS: Record<'developer' | 'fullstack' | 'backend' | 'ai', Dir
   },
 };
 
-export function DirectionAwareAboutHero({
-  color = '#3074FE',
-  showSize = true,
-  bounce = 0.15,
-  hint = 'hover here',
-  className,
-}: DirectionAwareParagraphProps) {
+export default function DirectionAwareAboutHero() {
   const reduceMotion = useReducedMotion() ?? false;
   const [hintHidden, setHintHidden] = useState(false);
 
-  const sharedProps = {
-    color,
-    showSize,
-    bounce,
-    reduceMotion,
-    onSelect: setHintHidden,
-  };
+  const sharedProps = { reduceMotion, onSelect: setHintHidden };
 
   return (
-    <p
-      className={cn(
-        'max-w-3xl text-xl sm:text-2xl md:text-3xl font-medium tracking-tight text-neutral-600 dark:text-neutral-400 leading-snug sm:leading-snug md:leading-snug',
-        className
-      )}
-    >
+    <p className="max-w-3xl text-xl sm:text-2xl md:text-3xl font-medium tracking-tight text-neutral-600 dark:text-neutral-400 leading-snug sm:leading-snug md:leading-snug">
       I&apos;m a{' '}
       <span className="whitespace-nowrap">
         <DirectionAwareItem item={ABOUT_HERO_ITEMS.developer} {...sharedProps}>
-          {hint ? (
-            <SelectionHint
-              label={hint}
-              hidden={hintHidden}
-              reduceMotion={reduceMotion}
-            />
-          ) : null}
+          <SelectionHint hidden={hintHidden} reduceMotion={reduceMotion} />
         </DirectionAwareItem>
       </span>{' '}
       from India who learns by doing — I dive into problems first and check the
@@ -545,5 +504,3 @@ export function DirectionAwareAboutHero({
     </p>
   );
 }
-
-export default DirectionAwareAboutHero;

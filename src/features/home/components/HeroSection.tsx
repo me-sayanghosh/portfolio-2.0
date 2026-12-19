@@ -139,8 +139,6 @@ export default function HeroSection() {
                   "/assets/collage-elements/sayan_portrait.webp",
                   "/assets/collage-elements/guitar_polaroid.webp",
                 ]}
-                hoverSpread={20}
-                hoverRotation={15}
                 onClick={() => router.push('/gallery')}
               />
             </div>

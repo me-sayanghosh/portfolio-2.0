@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { notFound, useParams } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import {
   Calendar,
   Clock,
@@ -17,15 +17,13 @@ import { renderFormattedText } from '../../lib/formatText';
 import { useCopyToClipboard } from '../../lib/useCopyToClipboard';
 
 interface BlogDetailPageProps {
-  blogId?: string;
+  blogId: string;
 }
 
 export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
-  const params = useParams();
-  const id = blogId || params?.id;
   const { copiedKey, copy } = useCopyToClipboard<'link' | number>();
 
-  const blog = blogsData.find((b) => b.id === id);
+  const blog = blogsData.find((b) => b.id === blogId);
 
   if (!blog) {
     notFound();
