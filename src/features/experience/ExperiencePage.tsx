@@ -42,6 +42,10 @@ export default function ExperiencePage() {
         </div>
       </div>
 
+      <p className="text-xs text-gray-400 mb-4">
+        {experiencesData.length} roles · now at {experiencesData[0].company}
+      </p>
+
       <div role="group" aria-label="Filter roles" className="flex flex-wrap gap-2 mb-4">
         {FILTERS.map((f) => (
           <button
