@@ -7,11 +7,13 @@ export interface ExperienceItem {
   description?: string;
   bullets?: string[];
   logo?: string;
+  category: 'work' | 'internship' | 'community';
 }
 
 export const experiencesData: ExperienceItem[] = [
   {
     id: 'realai',
+    category: 'work',
     title: 'Associate Software Engineer',
     company: 'RealAI Solutions Pvt. Ltd.',
     dates: 'Oct 2026 - Present',
@@ -27,6 +29,7 @@ export const experiencesData: ExperienceItem[] = [
   },
   {
     id: 'phicsit',
+    category: 'internship',
     title: 'SDE Intern',
     company: 'PHICSIT InfoTech Pvt. Ltd.',
     dates: 'Aug 2026 - Nov 2026',
@@ -42,6 +45,7 @@ export const experiencesData: ExperienceItem[] = [
   },
   {
     id: 'sewakunj',
+    category: 'internship',
     title: 'FullStack Developer Intern',
     company: 'Sewakunj Technologies',
     dates: 'Feb 2025 - Jun 2026',
@@ -57,6 +61,7 @@ export const experiencesData: ExperienceItem[] = [
   },
   {
     id: 'freelance',
+    category: 'work',
     title: 'Freelance FullStack Developer',
     company: 'Self-Employed / Client Projects',
     dates: 'Oct 2025 - Present',
@@ -72,6 +77,7 @@ export const experiencesData: ExperienceItem[] = [
   },
   {
     id: 'devdotcommunity',
+    category: 'community',
     title: 'Core Member',
     company: 'DevDotCommunity',
     dates: 'Jan 2025 - Present',
