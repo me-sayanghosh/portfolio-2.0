@@ -231,7 +231,8 @@ export const projectsData: Project[] = [
       'Geolocation-based 7-day weather forecasting.',
       'Fast client-side caching & responsive UI.'
     ],
-    github: 'https://github.com/me-sayanghosh',
+    github: 'https://github.com/me-sayanghosh/veritas-ai',
+    live: 'https://veritas-ai-tau.vercel.app',
   }
 ];
 
