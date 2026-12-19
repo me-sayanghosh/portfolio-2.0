@@ -6,9 +6,9 @@ import { createPageMetadata } from '../../src/lib/metadata';
 export const metadata: Metadata = createPageMetadata({
   title: 'About Me',
   description:
-    'About Sayan Ghosh — Full-Stack Developer and AI Engineer based in Kalyani, India. Read about my engineering background, technical journey, tech stack, and values.',
+    'About Sayan Ghosh — Full-Stack Developer and AI Engineer based in Kalyani, India. My background, tech stack and community work.',
   ogDescription:
-    'Learn more about Sayan Ghosh, his technical background, engineering journey, and core software stack.',
+    'The background and tech stack of Sayan Ghosh.',
   path: '/about',
   ogType: 'profile',
 });
@@ -20,7 +20,7 @@ export default function AboutRoute() {
     url: `${BASE_URL}/about`,
     name: 'About Sayan Ghosh | Full-Stack & AI Engineer',
     description:
-      'Background, engineering journey, skills, values, and community contributions of Sayan Ghosh.',
+      'Background, skills and community work of Sayan Ghosh.',
     mainEntity: {
       '@id': `${BASE_URL}/#person`,
     },

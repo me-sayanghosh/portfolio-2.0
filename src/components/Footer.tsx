@@ -22,7 +22,6 @@ export default function Footer() {
       </div>
 
       <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 font-mono space-y-2 sm:space-y-0">
-        <span>Made with ♡ and lots of coffee ☕️</span>
         <span>Copyright © 2026 Sayan Ghosh</span>
       </div>
     </footer>

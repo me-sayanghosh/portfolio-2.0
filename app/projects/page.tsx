@@ -7,16 +7,16 @@ import { createPageMetadata } from '../../src/lib/metadata';
 export const metadata: Metadata = createPageMetadata({
   title: 'Projects',
   description:
-    'Explore web apps, AI tools, and scalable software systems built by Sayan Ghosh including DropTalk, HoopIt, PrepDost, and CodeReviewer AI.',
+    'Web apps and AI tools built by Sayan Ghosh, including DropTalk, HoopIt, PrepDost, and CodeReviewer AI.',
   ogDescription:
-    'Explore web applications, real-time architectures, and AI tools built by Sayan Ghosh.',
+    'Web apps, real-time systems and AI tools built by Sayan Ghosh.',
   path: '/projects',
 });
 
 export default function ProjectsRoute() {
   const collection = buildCollectionSchema(
     'Projects by Sayan Ghosh',
-    'Curated list of software engineering projects, web applications, and AI systems built by Sayan Ghosh.',
+    'Projects built by Sayan Ghosh.',
     '/projects',
     projectsData.map((p) => ({
       name: p.title,

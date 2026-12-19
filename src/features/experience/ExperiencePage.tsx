@@ -26,7 +26,7 @@ export default function ExperiencePage() {
             Experience<span className="text-amber-500">.</span>
           </h1>
           <p className="text-xs sm:text-sm md:text-base text-gray-400 max-w-2xl leading-relaxed font-sans">
-            A detailed timeline of my engineering roles, developer internships, freelance products, and community initiatives.
+            Jobs, internships, freelance work and community roles.
           </p>
         </div>
       </div>
@@ -99,12 +99,6 @@ export default function ExperiencePage() {
                               </li>
                             ))}
                           </ul>
-                        )}
-
-                        {exp.outroDescription && (
-                          <p className="text-xs sm:text-sm text-gray-300 leading-relaxed font-sans pt-1">
-                            {renderFormattedText(exp.outroDescription, 'experience')}
-                          </p>
                         )}
                       </div>
                     </motion.div>

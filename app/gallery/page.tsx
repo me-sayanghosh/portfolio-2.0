@@ -6,7 +6,7 @@ import { createPageMetadata } from '../../src/lib/metadata';
 export const metadata: Metadata = createPageMetadata({
   title: 'Gallery & Community Moments',
   description:
-    'Life outside the code editor: tech meetups, community conferences, hackathon wins, and moments with developer communities.',
+    'Photos of Sayan Ghosh at tech meetups, developer conferences and hackathons.',
   ogDescription:
     'Tech meetups, developer conferences, hackathon stages, and community keynotes attended by Sayan Ghosh.',
   path: '/gallery',

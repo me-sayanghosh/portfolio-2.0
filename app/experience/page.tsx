@@ -9,14 +9,14 @@ export const metadata: Metadata = createPageMetadata({
   description:
     'Work experience, engineering internships, and technical roles held by Sayan Ghosh at RealAI Solutions, PHICSIT InfoTech, and Sewakunj Technologies.',
   ogDescription:
-    'Explore the professional software engineering experience, roles, and technical achievements of Sayan Ghosh.',
+    'Software engineering roles held by Sayan Ghosh.',
   path: '/experience',
 });
 
 export default function ExperienceRoute() {
   const collection = buildCollectionSchema(
     'Work Experience of Sayan Ghosh',
-    'Professional software engineering history, roles, internships, and technical contributions.',
+    'Jobs, internships, freelance work and community roles.',
     '/experience',
     experiencesData.map((e) => ({
       name: `${e.title} at ${e.company}`,

@@ -37,7 +37,7 @@ export const projectsData: Project[] = [
     logoImg: '/assets/droptalk-logo.webp',
     icon: '💬',
     tags: ['React', 'Vite', 'Node.js', 'Express', 'Socket.IO', 'MongoDB', 'Redis', 'Gemini AI', 'JWT', 'WebCrypto API'],
-    overview: 'DropTalk is a feature-based modular real-time chat application engineered with React (Vite), Node.js (Express), Socket.IO, MongoDB, and Redis. It delivers end-to-end RSA/AES encryption, instant WebSocket broadcasts, AI-powered summaries & suggestions via Gemini, threaded replies, real-time presence mapping, role-based moderation, and offline message queueing.',
+    overview: 'DropTalk is a real-time chat app built with React (Vite), Node.js (Express), Socket.IO, MongoDB and Redis. It has end-to-end RSA/AES encryption, Gemini summaries and reply suggestions, threaded replies, presence, role-based moderation and offline message queueing.',
     features: [
       'E2EE RSA-OAEP Encryption: Client-side key generation with server-side public key distribution so no plaintext crosses the wire.',
       'Real-Time Socket Sync: Instant WebSocket broadcasts via Socket.IO with Redis adapter for multi-instance scaling.',
@@ -77,14 +77,14 @@ export const projectsData: Project[] = [
     logoImg: '/assets/hoopit-logo.webp',
     icon: '🔗',
     tags: ['Node.js', 'Express', 'React 19', 'Vite', 'MongoDB', 'Mongoose', 'JWT', 'geoip-lite', 'Leaflet', 'Tailwind CSS'],
-    overview: 'Hoopit combines a Node.js + Express backend with a React + Vite frontend to turn long, unwieldy URLs into clean, shareable links, backed by an analytics dashboard tracking clicks, devices, browsers, referrers, and geolocation in real time.',
+    overview: 'Hoopit is a URL shortener built with Node.js, Express, React and Vite. Its dashboard tracks clicks, devices, browsers, referrers and location in real time.',
     features: [
       'Shorten & Custom Aliases: Turn long URLs into clean links with optional custom alias support.',
       'Folder Organization: Group links into structured folders for easy management.',
-      'Deep Analytics: Track clicks by device, browser, country, city, referrer, and timestamp.',
+      'Analytics: Track clicks by device, browser, country, city, referrer, and timestamp.',
       'Interactive Map Visualization: Pinpoint visitor click origins on an interactive map powered by Leaflet.',
       'Secure Authentication: Cookie-based session handling with JWT-protected dashboard routes.',
-      'High-Precision Location Tracking: IP-based geolocation via edge headers or geoip-lite.'
+      'Location Tracking: IP-based geolocation via edge headers or geoip-lite.'
     ],
     architecture: [
       { name: 'Backend Pipeline', tech: 'Node.js + Express, MongoDB + Mongoose, JWT + cookie-parser' },
@@ -154,13 +154,13 @@ export const projectsData: Project[] = [
     logoImg: '/assets/codereviewer-logo.webp',
     icon: '🤖',
     tags: ['React 19', 'Vite', 'Node.js', 'Express', '@google/genai', 'Gemini 2.5 Flash', 'GSAP', 'Axios', 'React Router'],
-    overview: 'CodeReviewer is a full-stack AI code review application engineered with React 19 and Express that analyzes submitted code in real time, delivering structured feedback across Bugs, Security, Performance, Style, Refactored Code, and risk scoring (0-100) with PASS/WARN/FAIL verdicts.',
+    overview: 'CodeReviewer is an AI code review app built with React 19 and Express. It reports on bugs, security, performance and style, returns refactored code, and gives a 0-100 risk score with a PASS, WARN or FAIL verdict.',
     features: [
       'Structured Feedback Sections: Detailed analysis breakdown across Bugs, Security, Performance, Code Style, and Refactored Code.',
       'Verdict & Scoring Engine: Automated PASS, WARN, and FAIL verdicts paired with granular scores out of 100.',
       'Smart Language Directive Parsing: Auto-detects programming languages via payload tags or first-line comment directives (/python, /c++, lang=java).',
       'Interactive Review Workspace: Real-time code paste workspace with parsed section views and readable syntax output.',
-      'Resilient API Pipeline: Graceful backend validation, quota handling (429), and service fallback mechanisms.'
+      'API Error Handling: Backend validation, quota handling (429) and service fallback.'
     ],
     architecture: [
       { name: 'Backend Pipeline', tech: 'Node.js, Express, @google/genai SDK, Gemini 2.5 Flash, dotenv, cors' },
@@ -186,7 +186,7 @@ export const projectsData: Project[] = [
     bannerImg: '/assets/b91090124f830732de45724a6f591436543ed934.webp',
     icon: '🌧️',
     tags: ['React', 'Chart.js', 'Framer Motion', 'TailwindCSS'],
-    overview: 'Veritas AI is a weather forecasting engine displaying complex meteorological datasets with dynamic interactive charts, 7-day predictions, and atmospheric pressure metrics.',
+    overview: 'Veritas AI is a weather dashboard with interactive charts, a 7-day forecast and atmospheric pressure readings.',
     features: [
       'Interactive meteorological data visualization using Chart.js & Framer Motion.',
       'Geolocation-based 7-day weather forecasting.',
