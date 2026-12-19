@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { PROFILE } from '../lib/profile';
 
 const EXPLORE = [
   { label: 'About', href: '/about' },
@@ -54,6 +55,14 @@ export default function Footer() {
         <LinkColumn title="Explore" links={EXPLORE} />
         <LinkColumn title="More" links={MORE} />
       </div>
+
+      <p className="text-xs text-gray-400 mb-4">
+        Built with Next.js, Tailwind CSS and Vercel. Earlier version:{' '}
+        <a href={PROFILE.previousPortfolio} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+          previous portfolio
+        </a>
+        .
+      </p>
 
       <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 font-mono space-y-2 sm:space-y-0">
         <span>Copyright © 2026 Sayan Ghosh</span>
