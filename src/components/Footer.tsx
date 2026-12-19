@@ -11,7 +11,10 @@ const EXPLORE = [
   { label: 'Hire me', href: '/hire' },
 ];
 
-const MORE: { label: string; href: string }[] = [];
+const MORE = [
+  { label: 'Gallery', href: '/gallery' },
+  { label: 'Guestbook', href: '/guestbook' },
+];
 
 function LinkColumn({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
@@ -49,6 +52,7 @@ export default function Footer() {
 
       <div className="grid grid-cols-2 gap-6 mb-10">
         <LinkColumn title="Explore" links={EXPLORE} />
+        <LinkColumn title="More" links={MORE} />
       </div>
 
       <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 font-mono space-y-2 sm:space-y-0">
