@@ -56,12 +56,12 @@ export default function HeroSection() {
             title="Click to view photo"
           >
             <img
-              src="/assets/profile-avatar.webp"
+              src="/assets/hero-portrait.webp"
               alt="Sayan Ghosh - Full-Stack Developer and AI Engineer"
               width={96}
               height={96}
               decoding="async"
-              className="w-full h-full object-cover object-[center_15%]"
+              className="w-full h-full object-cover"
             />
           </div>
 
@@ -162,7 +162,7 @@ export default function HeroSection() {
 
               <div className="w-full max-h-[65vh] overflow-hidden flex items-center justify-center bg-black p-2">
                 <img
-                  src="/assets/profile-avatar.webp"
+                  src="/assets/hero-portrait.webp"
                   alt="Sayan Ghosh Full"
                   className="max-h-[60vh] sm:max-h-[65vh] w-auto object-contain rounded-2xl"
                 />
