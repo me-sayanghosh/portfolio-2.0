@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import Aurora from './Aurora';
 
 /** Pages that draw their own full-screen layout, without the frame. */
 export const isBarePage = (pathname: string) => pathname.startsWith('/gallery') || pathname.startsWith('/projects/');
@@ -21,12 +22,19 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     return () => document.removeEventListener('pointermove', track);
   }, []);
 
-  if (bare) return <main id="content" className="min-h-screen">{children}</main>;
+  if (bare)
+    return (
+      <main id="content" className="relative min-h-screen">
+        <Aurora />
+        <div className="relative">{children}</div>
+      </main>
+    );
 
   return (
     <>
-      <main id="content" className="relative min-h-screen bg-panel md:m-3 md:mb-0 md:rounded-3xl md:pt-14">
-        {children}
+      <main id="content" className="relative min-h-screen bg-panel md:m-3 md:mb-0 md:rounded-3xl md:pb-16 md:pt-14">
+        <Aurora />
+        <div className="relative">{children}</div>
       </main>
       <div aria-hidden="true" className="frame hidden md:block" />
     </>
