@@ -325,6 +325,61 @@ html.lenis, html.lenis body {
 ::view-transition-new(root) { animation: theme-in 0.55s ease-out; }
 @keyframes theme-in { from { clip-path: circle(0 at var(--tx, 50%) var(--ty, 0)); } to { clip-path: circle(150% at var(--tx, 50%) var(--ty, 0)); } }
 
+/* ---- Micro-interactions ---- */
+
+/* Scroll reveals (set by Interactions) */
+.rv { opacity: 0; transform: translateY(16px); }
+.rv-in { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: var(--rv-delay, 0ms); }
+
+/* The accent square spins into place with its heading, and again when pointed at */
+.dot::after { transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.dot.rv:not(.rv-in)::after { transform: rotate(-180deg) scale(0); }
+.dot:hover::after { transform: rotate(90deg); }
+
+/* A rim of light follows the pointer round each card */
+.tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent) / 0.7), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.tile:hover::after { opacity: 1; }
+
+.btn, [data-magnet] { transition-property: color, background-color, border-color, transform, translate; transition-duration: 0.2s; }
+
+/* Chips hop and their icons tip over */
+[data-chips] > * { transition: translate 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s; }
+[data-chips] > *:hover { translate: 0 -3px; border-color: rgb(var(--accent) / 0.6); }
+[data-chips] > * img, [data-chips] > * svg { transition: rotate 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+[data-chips] > *:hover img, [data-chips] > *:hover svg { rotate: -12deg; }
+
+.spark { position: fixed; z-index: 130; pointer-events: none; }
+.spark i { position: absolute; left: -1px; top: -1px; width: 2px; height: 9px; border-radius: 2px; background: rgb(var(--accent)); animation: spark 0.45s ease-out forwards; }
+@keyframes spark { from { transform: translateY(-5px) scaleY(1); } to { transform: translateY(-20px) scaleY(0.2); opacity: 0; } }
+
+/* Underline that draws itself */
+.link-draw { background: linear-gradient(rgb(var(--accent)), rgb(var(--accent))) left bottom / 0 1px no-repeat; transition: background-size 0.3s ease, color 0.2s; }
+.link-draw:hover, .link-draw:focus-visible { background-size: 100% 1px; }
+
+.scroll-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { display: block; position: fixed; inset: 0 0 auto; height: 2px; z-index: 60; background: rgb(var(--accent)); transform-origin: left; animation: progress linear; animation-timeline: scroll(root); pointer-events: none; }
+}
+@keyframes progress { from { transform: scaleX(0); } }
+
+/* Opacity only: a transform here would trap the popups inside the page */
+.page-fade { animation: page-fade 0.35s ease backwards; }
+@keyframes page-fade { from { opacity: 0; } }
+.command-in { animation: page-in 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
 }

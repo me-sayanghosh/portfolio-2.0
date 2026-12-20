@@ -11,7 +11,7 @@ import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
 interface Entry {
   _id: string;
   name: string;
-  email: string;
+  mine?: boolean;
   image?: string;
   message: string;
   createdAt: string;
@@ -201,10 +201,7 @@ export default function GuestbookSection() {
         ) : (
           <div className="divide-y divide-zinc-200 dark:divide-zinc-800/80">
             {entries.map((entry, index) => {
-              const isOwner =
-                session?.user?.email &&
-                entry.email &&
-                session.user.email.toLowerCase() === entry.email.toLowerCase();
+              const isOwner = Boolean(session && entry.mine);
 
               return (
                 <BlurFade key={entry._id} delay={BLUR_FADE_DELAY * 3 + index * 0.04}>

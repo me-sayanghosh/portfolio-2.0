@@ -6,8 +6,9 @@ import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import { flushSync } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookOpen, Briefcase, CircleUser, House, Menu, Monitor, Moon, Sun, Users, X } from 'lucide-react';
+import { BookOpen, Briefcase, CircleUser, House, Menu, Monitor, Moon, Search, Sun, Users, X } from 'lucide-react';
 import { isBarePage } from './Shell';
+import { openCommandMenu } from './CommandMenu';
 
 const NAV_ITEMS = [
   { label: 'Home', path: '/', icon: House },
@@ -17,6 +18,14 @@ const NAV_ITEMS = [
   { label: 'Guestbook', path: '/guestbook', icon: Users },
   { label: 'Blog', path: '/blogs', icon: BookOpen },
 ];
+
+function SearchButton() {
+  return (
+    <button type="button" data-spark onClick={openCommandMenu} aria-label="Search (Command K)" title="Search  ⌘K" className="flex h-10 w-10 items-center justify-center rounded-xl text-ink transition hover:bg-hover active:scale-90">
+      <Search className="h-4 w-4" />
+    </button>
+  );
+}
 
 function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -84,7 +93,7 @@ export default function Navbar() {
                     onFocus={() => setHovered(path)}
                     className={`relative flex h-10 items-center gap-1.5 rounded-xl text-sm transition-colors ${home ? 'w-10 justify-center' : 'px-2 lg:px-3'} ${active || hovered === path ? 'text-ink' : 'text-muted'}`}
                   >
-                    {active && !home && <span className="absolute inset-0 rounded-xl bg-hover" />}
+                    {active && !home && <motion.span layoutId="nav-active" transition={{ type: 'spring', stiffness: 380, damping: 32 }} className="absolute inset-0 rounded-xl bg-hover" />}
                     {hovered === path && !active && (
                       <motion.span layoutId="nav-hover" transition={{ type: 'spring', stiffness: 420, damping: 32 }} className="absolute inset-0 rounded-xl bg-hover/70" />
                     )}
@@ -95,7 +104,10 @@ export default function Navbar() {
               );
             })}
           </ul>
-          <ThemeToggle />
+          <div className="flex items-center">
+            <SearchButton />
+            <ThemeToggle />
+          </div>
         </nav>
       </header>
 
@@ -105,6 +117,7 @@ export default function Navbar() {
             <House className="h-4 w-4" />
           </Link>
           <div className="flex items-center gap-1">
+            <SearchButton />
             <ThemeToggle />
             <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} className="flex h-10 w-10 items-center justify-center rounded-xl text-ink active:scale-90">
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

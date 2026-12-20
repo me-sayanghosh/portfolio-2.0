@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import '../src/index.css';
 import { Inter, Instrument_Serif, Geist_Mono, Caveat, Bricolage_Grotesque, Plus_Jakarta_Sans, Urbanist } from 'next/font/google';
 import Navbar from '../src/components/Navbar';
+import Interactions from '../src/components/Interactions';
+import CommandMenu from '../src/components/CommandMenu';
 import Footer from '../src/components/Footer';
 import Shell from '../src/components/Shell';
 import SmoothScroll from '../src/components/SmoothScroll';
@@ -162,6 +164,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Shell>{children}</Shell>
                 <Footer />
                 <PWAInstallPrompt />
+                <Interactions />
+                <CommandMenu />
               </SmoothScroll>
             </ModalProvider>
           </AuthProvider>

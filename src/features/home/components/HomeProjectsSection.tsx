@@ -13,7 +13,7 @@ export default function HomeProjectsSection() {
         {featuredProjects.map((project) => (
           <li key={project.id}>
             <Link href={`/projects/${project.id}`} className="tile group flex items-center gap-4 p-2.5 pr-4">
-              <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl text-3xl transition duration-300">
+              <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl text-3xl transition duration-300 group-hover:-rotate-6 group-hover:scale-110">
                 {project.logoImg ? <img src={project.logoImg} alt="" className="h-full w-full object-contain" /> : project.icon}
               </span>
               <span className="min-w-0 flex-1">

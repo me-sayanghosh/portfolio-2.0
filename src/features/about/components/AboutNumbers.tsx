@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import CountUp from '../../../components/CountUp';
 import { SectionHeading } from '../../../components/PageShell';
 import { contributionStats } from '../../../lib/contributions';
 import { GITHUB_USER } from '../../../lib/github';
@@ -20,10 +21,10 @@ export default function AboutNumbers() {
   if (!stats) return null;
 
   const items = [
-    { label: 'Contributions, 12 months', value: stats.total.toLocaleString('en-US') },
-    { label: 'Longest streak', value: `${stats.longest} days` },
-    { label: 'Current streak', value: `${stats.current} days` },
-    { label: stats.best ? `Best day, ${stats.best.date}` : 'Best day', value: stats.best?.count ?? 0 },
+    { label: 'Contributions, 12 months', value: stats.total, unit: '' },
+    { label: 'Longest streak', value: stats.longest, unit: ' days' },
+    { label: 'Current streak', value: stats.current, unit: ' days' },
+    { label: stats.best ? `Best day, ${stats.best.date}` : 'Best day', value: stats.best?.count ?? 0, unit: '' },
   ];
 
   return (
@@ -31,9 +32,9 @@ export default function AboutNumbers() {
       <SectionHeading>Numbers</SectionHeading>
       <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {items.map((item) => (
-          <div key={item.label} className="p-4 rounded-2xl bg-[#181818] border border-white/10">
-            <dd className="text-2xl font-bold text-white">{item.value}</dd>
-            <dt className="text-xs text-gray-400 mt-1">{item.label}</dt>
+          <div key={item.label} className="tile p-4">
+            <dd className="text-2xl font-bold text-ink"><CountUp value={item.value} />{item.unit}</dd>
+            <dt className="mt-1 text-xs text-muted">{item.label}</dt>
           </div>
         ))}
       </dl>

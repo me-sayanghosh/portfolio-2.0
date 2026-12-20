@@ -108,7 +108,7 @@ export default function Footer() {
                 <span className="block text-xs text-muted">{PROFILE.role}</span>
               </span>
             </Link>
-            <ul className="mt-4 flex flex-wrap gap-1">
+            <ul data-chips className="mt-4 flex flex-wrap gap-1">
               {SOCIAL_LINKS.map((link) => (
                 <li key={link.id}>
                   <a
@@ -132,7 +132,7 @@ export default function Footer() {
               <ul className="space-y-1">
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="inline-block py-0.5 text-sm text-muted transition-colors hover:text-ink">
+                    <Link href={link.href} className="link-draw inline-block py-0.5 text-sm text-muted hover:text-ink">
                       {link.label}
                     </Link>
                   </li>

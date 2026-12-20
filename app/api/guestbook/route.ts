@@ -15,18 +15,25 @@ interface FallbackEntry {
 
 let memoryEntries: FallbackEntry[] = [];
 
+/** Signers' email addresses stay on the server; visitors only learn which entries are their own. */
+function toPublic<T extends { email?: string }>(entry: T, viewer?: string | null) {
+  const { email, ...rest } = entry;
+  return { ...rest, mine: Boolean(viewer && email && email.toLowerCase() === viewer.toLowerCase()) };
+}
+
 export async function GET() {
   try {
+    const viewer = (await getServerSession(authOptions))?.user?.email;
     if (process.env.MONGODB_URI) {
       await connectToDatabase();
       const entries = await GuestbookEntry.find({})
         .sort({ createdAt: -1 })
         .limit(100)
         .lean();
-      return NextResponse.json({ entries });
+      return NextResponse.json({ entries: entries.map((e) => toPublic(e, viewer)) });
     }
 
-    return NextResponse.json({ entries: memoryEntries, isDemo: true });
+    return NextResponse.json({ entries: memoryEntries.map((e) => toPublic(e, viewer)), isDemo: true });
   } catch {
     return NextResponse.json(
       { error: 'Failed to load guestbook entries' },
@@ -74,7 +81,7 @@ export async function POST(req: NextRequest) {
     if (process.env.MONGODB_URI) {
       await connectToDatabase();
       const newEntry = await GuestbookEntry.create(entryData);
-      return NextResponse.json({ success: true, entry: newEntry }, { status: 201 });
+      return NextResponse.json({ success: true, entry: toPublic(newEntry.toObject(), userEmail) }, { status: 201 });
     }
 
     const fallbackEntry: FallbackEntry = {
@@ -84,7 +91,7 @@ export async function POST(req: NextRequest) {
     };
     memoryEntries.unshift(fallbackEntry);
 
-    return NextResponse.json({ success: true, entry: fallbackEntry }, { status: 201 });
+    return NextResponse.json({ success: true, entry: toPublic(fallbackEntry, userEmail) }, { status: 201 });
   } catch {
     return NextResponse.json(
       { error: 'Failed to submit message.' },

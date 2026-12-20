@@ -132,9 +132,9 @@ export default function HomeAboutSection() {
         </li>
       </ul>
 
-      <ul className="flex flex-wrap gap-2">
+      <ul data-chips className="flex flex-wrap gap-2">
         {TECH_STACK.map((tech) => (
-          <li key={tech.name} className="group flex items-center gap-2 rounded-md border border-line px-2.5 py-1 text-[13px] font-semibold text-ink transition duration-200 hover:-translate-y-0.5 hover:border-muted/60 hover:bg-hover">
+          <li key={tech.name} className="group flex items-center gap-2 rounded-md border border-line px-2.5 py-1 text-[13px] font-semibold text-ink hover:bg-hover">
             <img src={tech.iconUrl} alt="" width={16} height={16} loading="lazy" className={`h-4 w-4 transition ${['Next.js', 'Flask', 'WebSocket', 'Vercel', 'GitHub Actions'].includes(tech.name) ? 'dark:invert' : ''}`} />
             {tech.name}
           </li>

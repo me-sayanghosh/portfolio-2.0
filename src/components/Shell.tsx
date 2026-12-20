@@ -8,7 +8,8 @@ import Aurora from './Aurora';
 export const isBarePage = (pathname: string) => pathname.startsWith('/gallery') || pathname.startsWith('/projects/');
 
 export default function Shell({ children }: { children: React.ReactNode }) {
-  const bare = isBarePage(usePathname());
+  const pathname = usePathname();
+  const bare = isBarePage(pathname);
 
   useEffect(() => {
     const track = (e: PointerEvent) => {
@@ -34,7 +35,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     <>
       <main id="content" className="relative min-h-screen bg-panel md:m-3 md:mb-0 md:rounded-3xl md:pb-16 md:pt-14">
         <Aurora />
-        <div className="relative">{children}</div>
+        <div key={pathname} className="page-fade relative">{children}</div>
       </main>
       <div aria-hidden="true" className="frame hidden md:block" />
     </>
