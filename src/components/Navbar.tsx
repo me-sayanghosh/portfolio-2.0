@@ -6,10 +6,9 @@ import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import { flushSync } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookOpen, Briefcase, CircleUser, House, Menu, Monitor, Moon, Search, Sun, Users, X } from 'lucide-react';
+import { BookOpen, Briefcase, CircleUser, House, Menu, Monitor, Moon, Sun, Users, X } from 'lucide-react';
 import { useScrolled } from '../lib/useScrolled';
 import { isBarePage } from './Shell';
-import { openCommandMenu } from './CommandMenu';
 
 const NAV_ITEMS = [
   { label: 'Home', path: '/', icon: House },
@@ -19,14 +18,6 @@ const NAV_ITEMS = [
   { label: 'Guestbook', path: '/guestbook', icon: Users },
   { label: 'Blog', path: '/blogs', icon: BookOpen },
 ];
-
-function SearchButton() {
-  return (
-    <button type="button" data-spark onClick={openCommandMenu} aria-label="Search (Command K)" title="Search  ⌘K" className="flex h-10 w-10 items-center justify-center rounded-xl text-ink transition hover:bg-hover active:scale-90">
-      <Search className="h-4 w-4" />
-    </button>
-  );
-}
 
 function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -110,19 +101,17 @@ export default function Navbar() {
             })}
           </ul>
           <div className="flex items-center">
-            <SearchButton />
             <ThemeToggle />
           </div>
         </nav>
       </header>
 
       <header className={`sticky top-0 z-50 h-14 transition-colors md:hidden ${scrolled ? 'bg-transparent' : 'bg-panel'}`}>
-        <div className={`mx-auto flex items-center justify-between border bg-outer px-1.5 transition-[width,translate,transform,padding,border-radius] ${MORPH} ${scrolled ? 'translate-y-2 w-48 rounded-2xl border-hair py-1 shadow-xl shadow-black/30' : 'translate-y-0 w-[calc(100%-3rem)] rounded-b-[22px] border-transparent py-1.5'}`}>
+        <div className={`mx-auto flex items-center justify-between border bg-outer px-1.5 transition-[width,translate,transform,padding,border-radius] ${MORPH} ${scrolled ? 'translate-y-2 w-36 rounded-2xl border-hair py-1 shadow-xl shadow-black/30' : 'translate-y-0 w-[calc(100%-3rem)] rounded-b-[22px] border-transparent py-1.5'}`}>
           <Link href="/" aria-label="Home" className={`flex h-10 w-10 items-center justify-center rounded-xl ${pathname === '/' ? 'bg-hover text-ink' : 'text-muted'}`}>
             <House className="h-4 w-4" />
           </Link>
           <div className="flex items-center gap-1">
-            <SearchButton />
             <ThemeToggle />
             <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} className="flex h-10 w-10 items-center justify-center rounded-xl text-ink active:scale-90">
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

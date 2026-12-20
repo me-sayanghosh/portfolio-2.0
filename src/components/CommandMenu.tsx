@@ -23,9 +23,6 @@ const PAGES = [
   ['Retrospective', '/retrospective'], ['Who is Sayan?', '/who-is-sayan-ghosh'],
 ];
 
-/** Anything can open the menu by dispatching this. */
-export const openCommandMenu = () => window.dispatchEvent(new Event('command-menu'));
-
 /** Jump to any page, project or post from the keyboard (⌘K / Ctrl K). */
 export default function CommandMenu() {
   const router = useRouter();
@@ -39,7 +36,6 @@ export default function CommandMenu() {
   useModal(open, close);
 
   useEffect(() => {
-    const show = () => setOpen(true);
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -47,10 +43,8 @@ export default function CommandMenu() {
       }
     };
     window.addEventListener('keydown', onKey);
-    window.addEventListener('command-menu', show);
     return () => {
       window.removeEventListener('keydown', onKey);
-      window.removeEventListener('command-menu', show);
     };
   }, []);
 
