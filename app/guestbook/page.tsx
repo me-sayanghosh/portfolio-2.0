@@ -7,13 +7,6 @@ export const metadata: Metadata = createPageMetadata({
   title: 'Guestbook',
   description: 'Leave a note so I know you were here. "Write something. Future me will smile."',
   path: '/guestbook',
-  image: {
-    url: `${BASE_URL}/assets/guestbook-og.jpg`,
-    width: 853,
-    height: 242,
-    alt: 'Guestbook — Write something. Future me will smile.',
-    type: 'image/jpeg',
-  },
 });
 
 export default function GuestbookRoute() {

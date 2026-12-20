@@ -10,12 +10,6 @@ export const metadata: Metadata = createPageMetadata({
   ogDescription:
     'Tech meetups, developer conferences, hackathon stages, and community keynotes attended by Sayan Ghosh.',
   path: '/gallery',
-  image: {
-    url: '/gallery/gallery-1.webp',
-    width: 1200,
-    height: 630,
-    alt: 'Sayan Ghosh Gallery',
-  },
 });
 
 export default function GalleryRoute() {

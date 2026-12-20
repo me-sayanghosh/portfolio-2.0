@@ -76,11 +76,11 @@ export const metadata: Metadata = {
       'Full-stack developer and AI engineer building web apps, APIs, and distributed systems in Kalyani, India.',
     images: [
       {
-        url: '/opengraph-image',
+        url: '/og/home.jpg',
         width: 1200,
         height: 630,
         alt: 'Sayan Ghosh - Full-Stack Developer & AI Engineer',
-        type: 'image/png',
+        type: 'image/jpeg',
       },
     ],
   },
@@ -90,7 +90,7 @@ export const metadata: Metadata = {
     description:
       'Full-stack developer and AI engineer building web apps, APIs, and distributed systems in Kalyani, India.',
     creator: '@SayanDev01',
-    images: ['/opengraph-image'],
+    images: ['/og/home.jpg'],
   },
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION,
