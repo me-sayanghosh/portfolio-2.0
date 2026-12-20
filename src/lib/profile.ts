@@ -8,8 +8,8 @@ export const PROFILE = {
   status: 'Open for new projects',
   previousPortfolio: 'https://thesayanghosh.vercel.app/',
   // The playlist playing in the footer: the ID at the end of a Spotify playlist link.
-  // This is Spotify's "Deep Focus"; replace it with your own.
-  spotifyPlaylist: '37i9dQZF1DWZeKCadgRdKQ',
+  // This is Spotify's "This Is Arijit Singh".
+  spotifyPlaylist: '37i9dQZF1DWYztMONFqfvX',
   // Set to a payment page address to show "Support me" in the footer.
   supportUrl: '' as string,
 };
