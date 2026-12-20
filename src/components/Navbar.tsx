@@ -7,6 +7,7 @@ import { useTheme } from 'next-themes';
 import { flushSync } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BookOpen, Briefcase, CircleUser, House, Menu, Monitor, Moon, Search, Sun, Users, X } from 'lucide-react';
+import { useScrolled } from '../lib/useScrolled';
 import { isBarePage } from './Shell';
 import { openCommandMenu } from './CommandMenu';
 
@@ -64,13 +65,7 @@ export default function Navbar() {
   useEffect(() => setOpen(false), [pathname]);
 
   // A notch hanging from the top edge at the top of the page, a narrower floating pill once scrolled
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const read = () => setScrolled(window.scrollY > 24);
-    read();
-    window.addEventListener('scroll', read, { passive: true });
-    return () => window.removeEventListener('scroll', read);
-  }, [pathname]);
+  const scrolled = useScrolled(pathname);
 
   useEffect(() => {
     if (!open) return;
