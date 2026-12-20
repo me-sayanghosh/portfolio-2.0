@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"tmp-hair","runtimeExecutable":"npm","runtimeArgs":["run","start","--","-p","3124"],"port":3124}]}

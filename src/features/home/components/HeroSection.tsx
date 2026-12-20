@@ -1,22 +1,15 @@
 'use client';
 
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X } from 'lucide-react';
 import SocialIcon from '../../../components/SocialIcon';
 import { useRouter } from 'next/navigation';
 import { ImagesBadge } from '../../../components/ui/images-badge';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
 import { RESUME_URL, SOCIAL_LINKS } from '../../../lib/constants';
-import { useModal } from '../../../lib/useModal';
 
 const HERO_LINKS = SOCIAL_LINKS.filter((link) => !['producthunt', 'peerlist'].includes(link.id));
 
 export default function HeroSection() {
   const router = useRouter();
-  const [isAvatarModalOpen, setIsAvatarModalOpen] = useState(false);
-  useModal(isAvatarModalOpen, () => setIsAvatarModalOpen(false));
-
   return (
     <section className="hero-type pt-3 sm:pt-6 pb-4 max-w-3xl mx-auto px-4 sm:px-6">
       <BlurFade delay={BLUR_FADE_DELAY * 1}>
@@ -51,9 +44,7 @@ export default function HeroSection() {
       <BlurFade delay={BLUR_FADE_DELAY * 2}>
         <div className="flex items-start justify-between px-2 sm:px-4 mb-2 relative">
           <div
-            onClick={() => setIsAvatarModalOpen(true)}
-            className="w-20 h-20 sm:w-24 sm:h-24 rounded-[18px] overflow-hidden border-2 border-white shadow-lg dark:shadow-2xl flex-shrink-0 relative -mt-10 sm:-mt-12 z-30 bg-zinc-100 dark:bg-black cursor-pointer group transform-gpu transition-all duration-300 ease-out hover:-rotate-3 hover:scale-105"
-            title="Click to view photo"
+            className="w-20 h-20 sm:w-24 sm:h-24 rounded-[18px] overflow-hidden border-2 border-white shadow-lg dark:shadow-2xl flex-shrink-0 relative -mt-10 sm:-mt-12 z-30 bg-zinc-100 dark:bg-black"
           >
             <img
               src="/assets/hero-portrait.webp"
@@ -134,50 +125,6 @@ export default function HeroSection() {
         </BlurFade>
       </div>
 
-      <AnimatePresence>
-        {isAvatarModalOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setIsAvatarModalOpen(false)}
-            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer"
-          >
-            <motion.div
-              initial={{ scale: 0.85, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.85, opacity: 0 }}
-              transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-              onClick={(e) => e.stopPropagation()}
-              className="border border-hair keep-dark relative max-w-md w-full bg-[#222222] rounded-3xl overflow-hidden shadow-2xl cursor-default"
-            >
-              <button
-                type="button"
-                aria-label="Close avatar preview"
-                onClick={() => setIsAvatarModalOpen(false)}
-                className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-white/20 transition-all cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-
-              <div className="w-full max-h-[65vh] overflow-hidden flex items-center justify-center bg-black p-2">
-                <img
-                  src="/assets/hero-portrait.webp"
-                  alt="Sayan Ghosh Full"
-                  className="max-h-[60vh] sm:max-h-[65vh] w-auto object-contain rounded-2xl"
-                />
-              </div>
-
-              <div className="border-t border-hair p-4 bg-[#1a1a1a] flex items-center justify-between text-white">
-                <div>
-                  <h3 className="font-bold text-base font-hero">Sayan Ghosh</h3>
-                  <p className="text-xs text-gray-400 font-sans">Software Engineer & Full-Stack Developer</p>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }

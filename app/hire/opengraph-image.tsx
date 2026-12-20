@@ -11,7 +11,7 @@ export const size = {
 export const contentType = 'image/png';
 
 export default async function Image() {
-  const photo = await readFile(join(process.cwd(), 'public/assets/sayan-avatar.jpg'));
+  const photo = await readFile(join(process.cwd(), 'public/assets/hero-portrait.jpg'));
 
   return new ImageResponse(
     (
