@@ -6,11 +6,14 @@
   :root {
     --outer: 232 232 228; --panel: 251 251 249; --card: 244 244 241; --hover: 235 235 231;
     --line: 223 223 218; --ink: 24 24 27; --muted: 94 94 103; --accent: 94 116 10;
+    --hair: 24 24 27 / 0.09;
   }
   .dark {
     --outer: 18 18 18; --panel: 28 28 28; --card: 33 33 33; --hover: 40 40 40;
     --line: 52 52 52; --ink: 250 250 250; --muted: 161 161 170; --accent: 208 232 105;
+    --hair: 250 250 250 / 0.08;
   }
+  .keep-dark { --hair: 250 250 250 / 0.12; }
   body {
     font-family: var(--font-sans), 'Inter', sans-serif;
     background-color: rgb(var(--outer));
@@ -64,7 +67,6 @@ html:not(.dark) .bg-\[\#17110d\]:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#1D1D1D\]:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#030303\]:not(.keep-dark):not(.keep-dark *) {
   background-color: #ffffff !important;
-  border-color: #e4e4e7 !important;
   box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05) !important;
 }
 
@@ -75,7 +77,6 @@ html:not(.dark) .hover\:bg-\[\#2a2a2a\]:hover,
 html:not(.dark) .hover\:bg-\[\#202020\]:hover,
 html:not(.dark) .hover\:bg-neutral-800:hover {
   background-color: #f8fafc !important;
-  border-color: #cbd5e1 !important;
 }
 
 /* Tech Pills & Secondary Boxes in Light Mode */
@@ -88,7 +89,6 @@ html:not(.dark) .bg-\[\#242424\]:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#111111\]:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#1b1b1b\]:not(.keep-dark):not(.keep-dark *) {
   background-color: #f4f4f5 !important;
-  border-color: #e4e4e7 !important;
   color: #18181b !important;
 }
 
@@ -96,7 +96,6 @@ html:not(.dark) .bg-\[\#1b1b1b\]:not(.keep-dark):not(.keep-dark *) {
 html:not(.dark) .bg-black\/60 {
   background-color: rgba(255, 255, 255, 0.9) !important;
   color: #18181b !important;
-  border-color: #e4e4e7 !important;
 }
 
 /* Typography Overrides in Light Mode */
@@ -135,7 +134,6 @@ html:not(.dark) img[src*="signature"] {
 html:not(.dark) .resume-btn {
   background-color: #ffffff !important;
   color: #18181b !important;
-  border-color: #d4d4d8 !important;
 }
 
 html:not(.dark) .resume-btn::before {
@@ -148,7 +146,6 @@ html:not(.dark) .resume-btn::after {
 
 html:not(.dark) .resume-btn:hover {
   color: #ffffff !important;
-  border-color: #18181b !important;
 }
 
 html:not(.dark) .resume-btn:hover::before,
@@ -156,24 +153,13 @@ html:not(.dark) .resume-btn:hover::after {
   background-color: #18181b;
 }
 
-/* Borders in Light Mode */
-html:not(.dark) .border-white\/10:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) .border-white\/15:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) .border-white\/20:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) .border-white\/30:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) .border-\[\#333333\]:not(.keep-dark):not(.keep-dark *) {
-  border-color: #e4e4e7 !important;
-}
-
-
-
 /* Liquid Wave Fill Animation for Resume Button */
 @layer components {
   .resume-btn {
     position: relative;
     overflow: hidden;
     z-index: 1;
-    transition: color 0.3s ease, border-color 0.3s ease;
+    transition: color 0.3s ease;
   }
 }
 
@@ -209,7 +195,6 @@ html:not(.dark) .border-\[\#333333\]:not(.keep-dark):not(.keep-dark *) {
 
 .resume-btn:hover {
   color: #000000 !important;
-  border-color: #ffffff !important;
 }
 
 .resume-btn:hover::before {
@@ -288,9 +273,9 @@ html.lenis, html.lenis body {
 .skip-link:focus { top: 1rem; }
 
 @layer components {
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line px-4 py-2 text-sm font-semibold text-ink transition duration-200 hover:bg-hover active:scale-[0.97]; }
-  .btn-solid { @apply border-ink bg-ink text-panel hover:bg-ink/85; }
-  .tile { @apply relative isolate overflow-hidden rounded-xl border border-line bg-card/70 transition duration-300 hover:border-muted/40 hover:bg-hover/70; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-card px-4 py-2 text-sm font-semibold text-ink transition duration-200 hover:bg-hover active:scale-[0.97]; }
+  .btn-solid { @apply bg-ink text-panel hover:bg-ink/85; }
+  .tile { @apply relative isolate overflow-hidden rounded-xl border border-hair bg-card/70 transition duration-300 hover:bg-hover/70; }
   .prose-link { @apply font-semibold text-ink underline decoration-muted decoration-dashed decoration-1 underline-offset-4 hover:decoration-accent hover:decoration-solid; }
   .kicker { @apply font-mono text-xs uppercase tracking-[0.16em] text-muted; }
 }
@@ -336,28 +321,11 @@ html.lenis, html.lenis body {
 .dot.rv:not(.rv-in)::after { transform: rotate(-180deg) scale(0); }
 .dot:hover::after { transform: rotate(90deg); }
 
-/* A rim of light follows the pointer round each card */
-.tile::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent) / 0.7), transparent 70%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.3s;
-  pointer-events: none;
-}
-.tile:hover::after { opacity: 1; }
-
-.btn, [data-magnet] { transition-property: color, background-color, border-color, transform, translate; transition-duration: 0.2s; }
+.btn, [data-magnet] { transition-property: color, background-color, transform, translate; transition-duration: 0.2s; }
 
 /* Chips hop and their icons tip over */
-[data-chips] > * { transition: translate 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s; }
-[data-chips] > *:hover { translate: 0 -3px; border-color: rgb(var(--accent) / 0.6); }
+[data-chips] > * { transition: translate 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+[data-chips] > *:hover { translate: 0 -3px; }
 [data-chips] > * img, [data-chips] > * svg { transition: rotate 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
 [data-chips] > *:hover img, [data-chips] > *:hover svg { rotate: -12deg; }
 

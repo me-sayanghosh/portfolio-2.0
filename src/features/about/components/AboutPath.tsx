@@ -5,7 +5,7 @@ export default function AboutPath() {
   return (
     <section className="pt-6">
       <SectionHeading>Wins and path</SectionHeading>
-      <ol className="divide-y divide-white/10">
+      <ol className="divide-y divide-hair ">
         {MILESTONES.map((m) => (
           <li key={`${m.year}-${m.title}`} className="flex gap-4 py-3">
             <span className="w-10 shrink-0 pt-0.5 font-mono text-xs text-gray-400">{m.year}</span>

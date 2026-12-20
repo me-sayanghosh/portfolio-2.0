@@ -19,7 +19,7 @@ export default function HomeProjectsSection() {
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-2">
                   <h3 className="text-lg font-bold text-ink">{project.title}</h3>
-                  <span className="rounded-full border border-line px-2 text-xs font-medium text-muted">{project.tag}</span>
+                  <span className="rounded-full px-2 text-xs font-medium text-muted">{project.tag}</span>
                 </span>
                 <span className="line-clamp-2 text-sm text-muted">{project.subtitle}</span>
               </span>

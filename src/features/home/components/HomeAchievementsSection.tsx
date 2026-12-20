@@ -15,7 +15,7 @@ export default function HomeAchievementsSection() {
           const body = (
             <>
               <h3 className="font-semibold text-ink">{ach.title}</h3>
-              <span aria-hidden="true" className="hidden flex-1 self-center border-t border-dashed border-line transition-colors group-hover:border-accent sm:block" />
+              <span aria-hidden="true" className="border-t border-hair border-dashed transition-colors group-hover:border-accent hidden flex-1 self-center sm:block" />
               <span className="text-sm text-muted">
                 {ach.event}
                 {hasStory && <span className="ml-2 font-semibold text-accent">Read story →</span>}

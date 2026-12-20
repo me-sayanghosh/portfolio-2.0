@@ -31,7 +31,7 @@ const FACTS = [
 const hrefFor = (id: 'linkedin' | 'github') => SOCIAL_LINKS.find((link) => link.id === id)!.href;
 
 const SECONDARY_CTA =
-  'inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-[#222222] text-xs sm:text-sm font-semibold text-white hover:border-white/40 active:scale-95 transition-all';
+  'inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#222222] text-xs sm:text-sm font-semibold text-white active:scale-95 transition-all';
 
 function Section({ title, delay, children }: { title: string; delay: number; children: React.ReactNode }) {
   return (
@@ -53,7 +53,7 @@ export default function HirePage() {
 
       <BlurFade delay={BLUR_FADE_DELAY}>
         <header className="flex flex-col items-center text-center pt-6 pb-4">
-          <div className="w-28 h-28 rounded-full overflow-hidden border border-white/15 shadow-lg mb-4">
+          <div className="w-28 h-28 rounded-full overflow-hidden shadow-lg mb-4">
             {/* The photo is a full-length shot, so zoom in on the face. */}
             <img
               src="/assets/profile-avatar.webp"
@@ -69,7 +69,7 @@ export default function HirePage() {
           <p className="mt-2 text-sm sm:text-base text-gray-400">
             Full-stack developer · Backend and AI tools · Kalyani, India
           </p>
-          <p className="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/10 bg-[#222222] text-xs font-medium text-gray-200">
+          <p className="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#222222] text-xs font-medium text-gray-200">
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
             Open for new projects
           </p>
@@ -112,7 +112,7 @@ export default function HirePage() {
       <Section title="Quick facts" delay={3}>
         <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {FACTS.map((fact) => (
-            <div key={fact.label} className="p-4 rounded-2xl bg-[#181818]/90 border border-white/10">
+            <div key={fact.label} className="border border-hair p-4 rounded-2xl bg-[#181818]/90">
               <dt className="text-xs text-gray-400 mb-1">{fact.label}</dt>
               <dd className="text-sm font-medium text-gray-100">{fact.value}</dd>
             </div>
@@ -145,7 +145,7 @@ export default function HirePage() {
       <Section title="Selected projects" delay={5}>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {projects.map((project) => (
-            <div key={project.id} className="flex flex-col p-4 rounded-2xl bg-[#181818]/90 border border-white/10">
+            <div key={project.id} className="border border-hair flex flex-col p-4 rounded-2xl bg-[#181818]/90">
               <h3 className="text-base font-bold text-white tracking-tight">
                 <Link href={`/projects/${project.id}`} className="hover:underline underline-offset-4">
                   {project.title}
@@ -179,7 +179,7 @@ export default function HirePage() {
                 {skill.items.map((item) => (
                   <span
                     key={item}
-                    className="px-3 py-1.5 rounded-xl bg-[#222222] border border-[#333333] text-xs sm:text-sm font-medium text-gray-300"
+                    className="px-3 py-1.5 rounded-xl bg-[#222222] text-xs sm:text-sm font-medium text-gray-300"
                   >
                     {item}
                   </span>

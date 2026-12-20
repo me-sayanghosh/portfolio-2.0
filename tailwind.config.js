@@ -7,6 +7,8 @@ export default {
   ],
   theme: {
     extend: {
+      borderColor: { hair: 'rgb(var(--hair))' },
+      divideColor: { hair: 'rgb(var(--hair))' },
       colors: Object.fromEntries(
         ['outer', 'panel', 'card', 'hover', 'line', 'ink', 'muted', 'accent'].map((name) => [name, `rgb(var(--${name}) / <alpha-value>)`])
       ),

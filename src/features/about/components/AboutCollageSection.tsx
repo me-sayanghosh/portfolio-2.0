@@ -4,7 +4,7 @@ import { RESUME_URL } from '../../../lib/constants';
 
 export default function AboutCollageSection() {
   return (
-    <div className="relative w-full aspect-[762/720] rounded-2xl overflow-hidden shadow-sm dark:shadow-lg border border-zinc-200/80 dark:border-white/10 bg-[#f7f7f8] dark:bg-[#0D0F15] select-none group/canvas transition-colors">
+    <div className="border border-hair relative w-full aspect-[762/720] rounded-2xl overflow-hidden shadow-sm dark:shadow-lg bg-[#f7f7f8] dark:bg-[#0D0F15] select-none group/canvas transition-colors">
       <img
         src="/assets/collage-elements/grid_bg.webp"
         alt="Grid Background"
@@ -15,12 +15,12 @@ export default function AboutCollageSection() {
         href={RESUME_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="resume-btn absolute top-3.5 right-3.5 px-3 py-1 sm:px-5 sm:py-1.5 rounded-full border border-zinc-300 dark:border-white/40 bg-white dark:bg-[#0D0F15] text-zinc-900 dark:text-white font-urbanist text-[11px] sm:text-sm font-medium tracking-tight italic active:scale-95 cursor-pointer shadow-sm dark:shadow-lg z-50 transition-transform inline-flex items-center justify-center"
+        className="resume-btn absolute top-3.5 right-3.5 px-3 py-1 sm:px-5 sm:py-1.5 rounded-full bg-white dark:bg-[#0D0F15] text-zinc-900 dark:text-white font-urbanist text-[11px] sm:text-sm font-medium tracking-tight italic active:scale-95 cursor-pointer shadow-sm dark:shadow-lg z-50 transition-transform inline-flex items-center justify-center"
       >
         My Resume
       </a>
 
-      <div className="group/card absolute top-[21.94%] left-[32.28%] w-[35.43%] h-[52.78%] bg-white dark:bg-[#1D1D1D] border border-zinc-200 dark:border-[#404040] rounded-lg flex flex-col items-center overflow-hidden z-10 shadow-xl dark:shadow-2xl cursor-pointer transition-all duration-500 ease-out hover:scale-[1.03] hover:border-zinc-400 dark:hover:border-white/40 hover:shadow-[0_25px_55px_rgba(0,0,0,0.18)] dark:hover:shadow-[0_30px_70px_rgba(0,0,0,0.9)]">
+      <div className="group/card absolute top-[21.94%] left-[32.28%] w-[35.43%] h-[52.78%] bg-white dark:bg-[#1D1D1D] rounded-lg flex flex-col items-center overflow-hidden z-10 shadow-xl dark:shadow-2xl cursor-pointer transition-all duration-500 ease-out hover:scale-[1.03] hover:shadow-[0_25px_55px_rgba(0,0,0,0.18)] dark:hover:shadow-[0_30px_70px_rgba(0,0,0,0.9)]">
         <div className="w-full px-[4%] pt-[4%] pb-[2%] flex items-center justify-center">
           <img
             src="/assets/collage-elements/hello_world_text.webp"
@@ -61,7 +61,7 @@ export default function AboutCollageSection() {
                 alt="Speech Bubble"
                 className="hidden dark:block w-full h-auto drop-shadow-2xl"
               />
-              <div className="dark:hidden w-full aspect-[460/212] rounded-[7%] bg-white border border-zinc-200/90 shadow-[0_12px_28px_rgba(0,0,0,0.12)] px-[7%] py-[6%] flex flex-col justify-between">
+              <div className="dark:hidden w-full aspect-[460/212] rounded-[7%] bg-white shadow-[0_12px_28px_rgba(0,0,0,0.12)] px-[7%] py-[6%] flex flex-col justify-between">
                 <p
                   className="text-zinc-900 text-[clamp(8px,1.9vw,15px)] leading-[1.15] font-semibold tracking-tight"
                   style={{ fontFamily: "var(--font-caveat), cursive" }}

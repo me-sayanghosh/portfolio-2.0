@@ -430,8 +430,8 @@ const ABOUT_HERO_ITEMS: Record<'developer' | 'fullstack' | 'backend' | 'ai', Dir
         className={cn(
           'size-full rounded-full object-cover object-[center_28%]',
           filled
-            ? 'mix-blend-luminosity ring-1 ring-white/70'
-            : 'outline -outline-offset-1 outline-black/10 dark:outline-white/10'
+            ? 'mix-blend-luminosity'
+            : ''
         )}
       />
     ),
@@ -442,8 +442,8 @@ const ABOUT_HERO_ITEMS: Record<'developer' | 'fullstack' | 'backend' | 'ai', Dir
     icon: (filled) => (
       <span
         className={cn(
-          'size-full rounded-[22%] flex items-center justify-center bg-black dark:bg-zinc-900 border border-white/20 text-white',
-          filled ? 'ring-1 ring-white/70' : 'dark:ring-1 dark:ring-white/15'
+          'size-full rounded-[22%] flex items-center justify-center bg-black dark:bg-zinc-900 text-white',
+          filled ? '' : ''
         )}
       >
         <Layers className="size-[0.65em]" strokeWidth={2.2} />
@@ -456,8 +456,8 @@ const ABOUT_HERO_ITEMS: Record<'developer' | 'fullstack' | 'backend' | 'ai', Dir
     icon: (filled) => (
       <span
         className={cn(
-          'size-full rounded-[22%] flex items-center justify-center bg-[#0f172a] text-[#38bdf8] border border-sky-500/25',
-          filled ? 'ring-1 ring-white/70' : ''
+          'size-full rounded-[22%] flex items-center justify-center bg-[#0f172a] text-[#38bdf8]',
+          filled ? '' : ''
         )}
       >
         <Server className="size-[0.65em]" strokeWidth={2.2} />
@@ -470,8 +470,8 @@ const ABOUT_HERO_ITEMS: Record<'developer' | 'fullstack' | 'backend' | 'ai', Dir
     icon: (filled) => (
       <span
         className={cn(
-          'size-full rounded-[22%] flex items-center justify-center bg-[#2e1065] text-[#c084fc] border border-purple-500/25',
-          filled ? 'ring-1 ring-white/70' : ''
+          'size-full rounded-[22%] flex items-center justify-center bg-[#2e1065] text-[#c084fc]',
+          filled ? '' : ''
         )}
       >
         <Bot className="size-[0.65em]" strokeWidth={2.2} />

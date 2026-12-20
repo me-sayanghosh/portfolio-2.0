@@ -44,14 +44,14 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
       <div className="flex items-center space-x-3.5 mb-8">
         <Link
           href="/projects"
-          className="w-10 h-10 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-gray-300 hover:text-white hover:bg-white/10 transition-all shrink-0 active:scale-95 cursor-pointer"
+          className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-300 hover:text-white hover:bg-white/10 transition-all shrink-0 active:scale-95 cursor-pointer"
           title="Back to Projects"
           aria-label="Back to Projects"
         >
           <ArrowLeft className="w-5 h-5" />
         </Link>
 
-        <div className="w-14 h-14 rounded-2xl bg-white border border-white/20 p-2.5 flex items-center justify-center shadow-md shrink-0 overflow-hidden">
+        <div className="w-14 h-14 rounded-2xl bg-white p-2.5 flex items-center justify-center shadow-md shrink-0 overflow-hidden">
           {project.logoImg ? (
             <img
               src={project.logoImg}
@@ -68,7 +68,7 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
             <h1 className="font-display text-2xl sm:text-3xl text-white tracking-tight">
               {project.title}
             </h1>
-            <span className="px-3 py-0.5 rounded-full border border-white/20 text-xs text-gray-300 bg-white/5 font-medium">
+            <span className="px-3 py-0.5 rounded-full text-xs text-gray-300 bg-white/5 font-medium">
               {project.tag}
             </span>
           </div>
@@ -78,7 +78,7 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
         </div>
       </div>
 
-      <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-white/15 shadow-2xl mb-6 bg-black">
+      <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-2xl mb-6 bg-black">
         <img
           src={project.bannerImg}
           alt={`${project.title} — full-stack architecture and UI showcase`}
@@ -93,7 +93,7 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
             href={project.live}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2.5 rounded-xl bg-gray-200 text-black hover:bg-white transition-all shadow-md active:scale-95 cursor-pointer flex items-center justify-center border border-white/20"
+            className="p-2.5 rounded-xl bg-gray-200 text-black hover:bg-white transition-all shadow-md active:scale-95 cursor-pointer flex items-center justify-center"
             title="Live Demo"
           >
             <ExternalLink className="w-4 h-4" />
@@ -105,7 +105,7 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-[#17110d] border border-white/20 text-white text-xs sm:text-sm font-semibold hover:bg-white/10 transition-all shadow-md active:scale-95 cursor-pointer"
+            className="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-[#17110d] text-white text-xs sm:text-sm font-semibold hover:bg-white/10 transition-all shadow-md active:scale-95 cursor-pointer"
           >
             <Github className="w-4 h-4 text-white" />
             <span className="text-white font-medium">View on GitHub</span>
@@ -126,14 +126,14 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
               Installation
             </h2>
 
-            <div className="bg-transparent border border-white/10 rounded-2xl p-4 sm:p-5 space-y-3 shadow-xl">
+            <div className="border border-hair bg-transparent rounded-2xl p-4 sm:p-5 space-y-3 shadow-xl">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono text-gray-400">bash</span>
 
                 <button
                   type="button"
                   onClick={handleCopyCode}
-                  className="border border-white/10 rounded-lg p-1.5 px-2.5 flex items-center space-x-1 bg-white/5 text-gray-400 hover:text-accent transition-colors cursor-pointer"
+                  className="rounded-lg p-1.5 px-2.5 flex items-center space-x-1 bg-white/5 text-gray-400 hover:text-accent transition-colors cursor-pointer"
                   title="Copy setup commands"
                   aria-label="Copy setup commands"
                 >
@@ -145,7 +145,7 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
                 </button>
               </div>
 
-              <div className="p-4 sm:p-5 rounded-xl bg-white/5 border border-white/10 font-mono text-xs sm:text-sm text-gray-100 space-y-2 overflow-x-auto">
+              <div className="border border-hair p-4 sm:p-5 rounded-xl bg-white/5 font-mono text-xs sm:text-sm text-gray-100 space-y-2 overflow-x-auto">
                 {project.setupGuide.map((cmd, i) => (
                   <div key={i} className="leading-relaxed">
                     {cmd}
@@ -204,28 +204,28 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
             <h2 className="dot font-display text-2xl sm:text-3xl text-white tracking-tight flex items-center space-x-1">
               <span>API Reference</span>
             </h2>
-            <div className="overflow-x-auto border-t border-b border-white/10 py-2">
+            <div className="border-b border-t border-hair overflow-x-auto py-2">
               <table className="w-full text-left text-xs sm:text-sm font-sans border-collapse min-w-[550px]">
                 <thead>
-                  <tr className="border-b border-white/15 text-gray-400">
+                  <tr className="border-b border-hair text-gray-400">
                     <th className="pb-3 pr-4 font-semibold">Method</th>
                     <th className="pb-3 pr-4 font-semibold">Endpoint</th>
                     <th className="pb-3 font-semibold">Description</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-hair ">
                   {project.apiEndpoints.map((api, i) => (
                     <tr key={i} className="hover:bg-white/5 transition-colors">
                       <td className="py-3 pr-4">
                         <span
                           className={`px-2.5 py-1 rounded text-xs font-bold ${
                             api.method === 'GET'
-                              ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                              ? 'bg-emerald-500/20 text-emerald-400'
                               : api.method === 'POST'
-                              ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30'
+                              ? 'bg-blue-500/20 text-blue-400'
                               : api.method === 'PUT'
-                              ? 'bg-accent/20 text-accent border border-accent/30'
-                              : 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
+                              ? 'bg-accent/20 text-accent'
+                              : 'bg-rose-500/20 text-rose-400'
                           }`}
                         >
                           {api.method}

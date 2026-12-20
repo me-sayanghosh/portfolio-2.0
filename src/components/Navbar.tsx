@@ -83,7 +83,7 @@ export default function Navbar() {
       <header className={`fixed left-1/2 z-50 hidden -translate-x-1/2 transition-[width,top] md:block ${MORPH} ${scrolled ? 'top-5 w-[min(40rem,calc(100vw-4rem))]' : 'top-0 w-[min(48rem,calc(100vw-7rem))]'}`}>
         <span aria-hidden="true" className={`ear ear-tr -left-4 top-3 transition-opacity ${scrolled ? 'opacity-0' : 'delay-300'}`} />
         <span aria-hidden="true" className={`ear ear-tl -right-4 top-3 transition-opacity ${scrolled ? 'opacity-0' : 'delay-300'}`} />
-        <nav aria-label="Main navigation" onMouseLeave={() => setHovered(null)} className={`flex items-center justify-between border bg-outer p-2 transition-[border-radius,border-color,box-shadow] ${MORPH} ${scrolled ? 'rounded-2xl border-line shadow-xl shadow-black/30' : 'rounded-b-[22px] border-transparent'}`}>
+        <nav aria-label="Main navigation" onMouseLeave={() => setHovered(null)} className={`flex items-center justify-between border bg-outer p-2 transition-[border-radius,border-color,box-shadow] ${MORPH} ${scrolled ? 'rounded-2xl border-hair shadow-xl shadow-black/30' : 'rounded-b-[22px] border-transparent'}`}>
           <ul className="flex items-center gap-0.5">
             {NAV_ITEMS.map(({ label, path, icon: Icon }) => {
               const active = isActive(path);
@@ -117,7 +117,7 @@ export default function Navbar() {
       </header>
 
       <header className={`sticky top-0 z-50 h-14 transition-colors md:hidden ${scrolled ? 'bg-transparent' : 'bg-panel'}`}>
-        <div className={`mx-auto flex items-center justify-between border bg-outer px-1.5 transition-[width,translate,transform,padding,border-radius] ${MORPH} ${scrolled ? 'translate-y-2 w-48 rounded-2xl border-line py-1 shadow-xl shadow-black/30' : 'translate-y-0 w-[calc(100%-3rem)] rounded-b-[22px] border-transparent py-1.5'}`}>
+        <div className={`mx-auto flex items-center justify-between border bg-outer px-1.5 transition-[width,translate,transform,padding,border-radius] ${MORPH} ${scrolled ? 'translate-y-2 w-48 rounded-2xl border-hair py-1 shadow-xl shadow-black/30' : 'translate-y-0 w-[calc(100%-3rem)] rounded-b-[22px] border-transparent py-1.5'}`}>
           <Link href="/" aria-label="Home" className={`flex h-10 w-10 items-center justify-center rounded-xl ${pathname === '/' ? 'bg-hover text-ink' : 'text-muted'}`}>
             <House className="h-4 w-4" />
           </Link>
@@ -136,7 +136,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.18 }}
-              className="absolute inset-x-2.5 mt-2 rounded-2xl border border-line bg-outer p-2 shadow-xl"
+              className="border border-hair absolute inset-x-2.5 mt-2 rounded-2xl bg-outer p-2 shadow-xl"
             >
               {NAV_ITEMS.map(({ label, path, icon: Icon }) => (
                 <li key={path}>

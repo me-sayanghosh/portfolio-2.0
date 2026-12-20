@@ -14,7 +14,7 @@ export default function SkillsRoute() {
       <PageJsonLd path="/skills" name="Skills" description={description} />
       <nav aria-label="Skill groups" className="flex flex-wrap gap-2 mb-8">
         {SKILL_GROUPS.map((group) => (
-          <a key={group.id} href={`#${group.id}`} className="px-3 py-1 rounded-full border border-white/15 text-xs text-gray-300 hover:border-white/40">
+          <a key={group.id} href={`#${group.id}`} className="px-3 py-1 rounded-full text-xs text-gray-300">
             {group.name} · {group.items.length}
           </a>
         ))}
@@ -26,7 +26,7 @@ export default function SkillsRoute() {
             <p className="text-sm text-gray-400 mb-4">{group.summary}</p>
             <ul className="flex flex-wrap gap-2">
               {group.items.map((item) => (
-                <li key={item} className="px-3 py-1.5 rounded-xl bg-[#222222] border border-[#333333] text-sm font-medium text-gray-300">
+                <li key={item} className="px-3 py-1.5 rounded-xl bg-[#222222] text-sm font-medium text-gray-300">
                   {item}
                 </li>
               ))}

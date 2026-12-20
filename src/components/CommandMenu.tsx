@@ -108,8 +108,8 @@ export default function CommandMenu() {
 
   return (
     <div className="fixed inset-0 z-[120] flex items-start justify-center bg-black/60 px-4 pt-[12vh] backdrop-blur-sm" onClick={close}>
-      <div role="dialog" aria-modal="true" aria-label="Command menu" onClick={(e) => e.stopPropagation()} className="command-in w-full max-w-lg overflow-hidden rounded-2xl border border-line bg-outer shadow-2xl">
-        <div className="flex items-center gap-3 border-b border-line px-4">
+      <div role="dialog" aria-modal="true" aria-label="Command menu" onClick={(e) => e.stopPropagation()} className="border border-hair command-in w-full max-w-lg overflow-hidden rounded-2xl bg-outer shadow-2xl">
+        <div className="border-b border-hair flex items-center gap-3 px-4">
           <Search aria-hidden="true" className="h-4 w-4 shrink-0 text-muted" />
           <input
             autoFocus
@@ -126,7 +126,7 @@ export default function CommandMenu() {
             placeholder="Where to?"
             className="h-12 w-full bg-transparent text-sm text-ink outline-none placeholder:text-muted"
           />
-          <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-xs text-muted">esc</kbd>
+          <kbd className="rounded px-1.5 py-0.5 font-mono text-xs text-muted">esc</kbd>
         </div>
         <ul id="command-list" role="listbox" ref={list} data-lenis-prevent className="max-h-[50vh] overflow-y-auto p-2">
           {found.map((command, i) => (

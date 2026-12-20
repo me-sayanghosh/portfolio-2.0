@@ -18,7 +18,7 @@ export default function HomeTerminalSection() {
           <path d="M90 60L103 68L90 75" />
         </svg>
         <p className="mb-3 text-sm text-muted">Run this in your terminal:</p>
-        <button type="button" onClick={() => copy(COMMAND, true)} className="group flex max-w-full items-center gap-3 rounded-md border border-line bg-card px-3 py-3 font-mono text-xs sm:px-5 font-semibold text-ink transition hover:border-accent sm:text-base">
+        <button type="button" onClick={() => copy(COMMAND, true)} className="group flex max-w-full items-center gap-3 rounded-md bg-card px-3 py-3 font-mono text-xs sm:px-5 font-semibold text-ink transition sm:text-base">
           <span className="min-w-0 break-words text-left">
             curl <span className="inline-block max-w-full break-all">{BASE_URL}/card</span>
           </span>

@@ -2,7 +2,7 @@
 
 import { CONTACT_EMAIL } from '../../../lib/constants';
 
-const FIELD = 'w-full px-3 py-2 rounded-xl border border-white/15 bg-[#181818] text-sm text-white placeholder:text-gray-500';
+const FIELD = 'border border-hair w-full px-3 py-2 rounded-xl bg-[#181818] text-sm text-white placeholder:text-gray-500';
 
 export default function ContactForm() {
   const send = (event: React.FormEvent<HTMLFormElement>) => {
@@ -23,7 +23,7 @@ export default function ContactForm() {
           <input name="email" type="email" required aria-label="Email" placeholder="Email" autoComplete="email" className={FIELD} />
         </div>
         <textarea name="message" required rows={4} aria-label="Message" placeholder="Message" className={FIELD} />
-        <button type="submit" className="px-5 py-2 rounded-full border border-white/20 bg-[#222222] text-sm font-semibold text-white cursor-pointer">Send</button>
+        <button type="submit" className="px-5 py-2 rounded-full bg-[#222222] text-sm font-semibold text-white cursor-pointer">Send</button>
       </form>
     </section>
   );

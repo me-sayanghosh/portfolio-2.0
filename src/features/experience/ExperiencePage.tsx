@@ -52,14 +52,14 @@ export default function ExperiencePage() {
             type="button"
             aria-pressed={filter === f.id}
             onClick={() => setFilter(f.id)}
-            className={`px-3 py-1 rounded-full border text-xs cursor-pointer ${filter === f.id ? 'border-accent text-white' : 'border-white/15 text-gray-400'}`}
+            className={`px-3 py-1 rounded-full text-xs cursor-pointer ${filter === f.id ? 'bg-accent/20 text-white' : 'bg-[#222222] text-gray-400'}`}
           >
             {f.label} · {experiencesData.filter((exp) => f.id === 'all' || exp.category === f.id).length}
           </button>
         ))}
       </div>
 
-      <div className="divide-y divide-white/10 mb-10">
+      <div className="divide-y divide-hair mb-10">
         {shown.map((exp, index) => {
           const isExpanded = expandedId === exp.id;
           const FallbackIcon = exp.id === 'freelance' ? Layers : Briefcase;
@@ -74,7 +74,7 @@ export default function ExperiencePage() {
                   className="w-full text-left flex items-center justify-between gap-3 sm:gap-4 select-none cursor-pointer"
                 >
                   <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
-                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-black border border-white/10 flex items-center justify-center shrink-0 overflow-hidden shadow-inner group-hover:scale-105 transition-transform duration-300">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-black flex items-center justify-center shrink-0 overflow-hidden shadow-inner group-hover:scale-105 transition-transform duration-300">
                       {exp.logo ? (
                         <img src={exp.logo} alt={exp.company} className="w-full h-full object-cover" />
                       ) : (
@@ -112,7 +112,7 @@ export default function ExperiencePage() {
                       transition={{ duration: 0.25, ease: 'easeInOut' }}
                       className="overflow-hidden pl-0 sm:pl-[60px]"
                     >
-                      <div className="pt-2 border-t border-white/5 space-y-3.5">
+                      <div className="border-t border-hair pt-2 space-y-3.5">
                         {exp.description && (
                           <p className="text-xs sm:text-sm text-gray-300 leading-relaxed font-sans">
                             {renderFormattedText(exp.description, 'experience')}

@@ -6,13 +6,13 @@ import { SOCIAL_LINKS } from '../../../lib/constants';
 import { useCopyToClipboard } from '../../../lib/useCopyToClipboard';
 
 const FEED = `${BASE_URL}/feed.xml`;
-const BUTTON = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-[#222222] text-xs text-gray-300 hover:border-white/40 cursor-pointer';
+const BUTTON = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#222222] text-xs text-gray-300 cursor-pointer';
 
 export default function SubscribeBox() {
   const { copiedKey, copy } = useCopyToClipboard();
 
   return (
-    <section className="my-10 p-5 rounded-2xl border border-white/10 bg-[#181818]">
+    <section className="border border-hair my-10 p-5 rounded-2xl bg-[#181818]">
       <h2 className="text-lg font-bold text-white">Follow along</h2>
       <p className="text-sm text-gray-400 mt-1 mb-3">Subscribe in any RSS reader or follow on X.</p>
       <div className="flex flex-wrap gap-2">

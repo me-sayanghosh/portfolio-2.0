@@ -82,7 +82,7 @@ export function ImagesBadge({ images, onClick }: ImagesBadgeProps) {
           return (
             <motion.div
               key={index}
-              className="absolute top-0.5 left-1/2 origin-bottom overflow-hidden rounded-[3px] bg-white shadow-sm ring-1 shadow-black/10 ring-black/10"
+              className="absolute top-0.5 left-1/2 origin-bottom overflow-hidden rounded-[3px] bg-white shadow-sm shadow-black/10"
               animate={{
                 x: `calc(-50% + ${isHovered ? hoverX : 0}px)`,
                 y: isHovered ? hoverY : teaseY,
@@ -130,7 +130,6 @@ export function ImagesBadge({ images, onClick }: ImagesBadgeProps) {
             zIndex: 20,
           }}
         >
-          <div className="absolute top-1 right-1 left-1 h-px bg-accent/50" />
         </motion.div>
       </motion.div>
     </div>

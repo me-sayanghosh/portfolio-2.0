@@ -20,9 +20,9 @@ export default function HeroSection() {
   return (
     <section className="hero-type pt-3 sm:pt-6 pb-4 max-w-3xl mx-auto px-4 sm:px-6">
       <BlurFade delay={BLUR_FADE_DELAY * 1}>
-        <div className="bg-gradient-to-r from-white via-[#fafafa] to-[#f4f4f5] dark:from-[#000000] dark:via-[#000000] dark:to-[#000000] border border-zinc-200/90 dark:border-white/10 rounded-2xl relative overflow-hidden h-[180px] sm:h-[210px] shadow-sm dark:shadow-2xl flex items-center justify-center transition-colors">
+        <div className="border border-hair bg-gradient-to-r from-white via-[#fafafa] to-[#f4f4f5] dark:from-[#000000] dark:via-[#000000] dark:to-[#000000] rounded-2xl relative overflow-hidden h-[180px] sm:h-[210px] shadow-sm dark:shadow-2xl flex items-center justify-center transition-colors">
           <span
-            className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-20 flex items-center space-x-1.5 sm:space-x-2 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/95 dark:bg-[#222222]/90 backdrop-blur-sm border border-zinc-200 dark:border-white/10 text-[10px] sm:text-xs font-medium text-zinc-800 dark:text-white/80 shadow-sm dark:shadow-md select-none"
+            className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-20 flex items-center space-x-1.5 sm:space-x-2 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/95 dark:bg-[#222222]/90 backdrop-blur-sm text-[10px] sm:text-xs font-medium text-zinc-800 dark:text-white/80 shadow-sm dark:shadow-md select-none"
           >
             <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 dark:bg-emerald-300 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.55)] dark:shadow-[0_0_8px_#10b981]" />
             <span>Open for new projects</span>
@@ -52,7 +52,7 @@ export default function HeroSection() {
         <div className="flex items-start justify-between px-2 sm:px-4 mb-2 relative">
           <div
             onClick={() => setIsAvatarModalOpen(true)}
-            className="w-20 h-20 sm:w-24 sm:h-24 rounded-[18px] overflow-hidden border-2 border-white ring-1 ring-zinc-200/80 dark:ring-0 shadow-lg dark:shadow-2xl flex-shrink-0 relative -mt-10 sm:-mt-12 z-30 bg-zinc-100 dark:bg-black cursor-pointer group transform-gpu transition-all duration-300 ease-out hover:-rotate-3 hover:scale-105"
+            className="w-20 h-20 sm:w-24 sm:h-24 rounded-[18px] overflow-hidden border-2 border-white shadow-lg dark:shadow-2xl flex-shrink-0 relative -mt-10 sm:-mt-12 z-30 bg-zinc-100 dark:bg-black cursor-pointer group transform-gpu transition-all duration-300 ease-out hover:-rotate-3 hover:scale-105"
             title="Click to view photo"
           >
             <img
@@ -69,7 +69,7 @@ export default function HeroSection() {
             href={RESUME_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="resume-btn mt-3 px-4 py-1 sm:px-5 sm:py-1.5 rounded-full border border-zinc-300 dark:border-white/40 bg-white dark:bg-black/80 text-zinc-900 dark:text-white font-urbanist text-xs sm:text-sm font-medium tracking-tight italic active:scale-95 cursor-pointer shadow-sm dark:shadow-md inline-block"
+            className="resume-btn mt-3 px-4 py-1 sm:px-5 sm:py-1.5 rounded-full bg-white dark:bg-black/80 text-zinc-900 dark:text-white font-urbanist text-xs sm:text-sm font-medium tracking-tight italic active:scale-95 cursor-pointer shadow-sm dark:shadow-md inline-block"
           >
             My Resume
           </a>
@@ -111,7 +111,7 @@ export default function HeroSection() {
                     <SocialIcon id={item.id} />
                   </a>
                   <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 scale-95 group-hover:scale-100 transition-all duration-200 pointer-events-none z-30">
-                    <div className="bg-[#262626] border border-white/20 text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-xl whitespace-nowrap relative">
+                    <div className="bg-[#262626] text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-xl whitespace-nowrap relative">
                       {item.label}
                       <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[#262626]" />
                     </div>
@@ -149,13 +149,13 @@ export default function HeroSection() {
               exit={{ scale: 0.85, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 350, damping: 25 }}
               onClick={(e) => e.stopPropagation()}
-              className="keep-dark relative max-w-md w-full bg-[#222222] border border-white/20 rounded-3xl overflow-hidden shadow-2xl cursor-default"
+              className="border border-hair keep-dark relative max-w-md w-full bg-[#222222] rounded-3xl overflow-hidden shadow-2xl cursor-default"
             >
               <button
                 type="button"
                 aria-label="Close avatar preview"
                 onClick={() => setIsAvatarModalOpen(false)}
-                className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/70 border border-white/20 text-white flex items-center justify-center hover:bg-white/20 transition-all cursor-pointer"
+                className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-white/20 transition-all cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -168,7 +168,7 @@ export default function HeroSection() {
                 />
               </div>
 
-              <div className="p-4 bg-[#1a1a1a] border-t border-white/10 flex items-center justify-between text-white">
+              <div className="border-t border-hair p-4 bg-[#1a1a1a] flex items-center justify-between text-white">
                 <div>
                   <h3 className="font-bold text-base font-hero">Sayan Ghosh</h3>
                   <p className="text-xs text-gray-400 font-sans">Software Engineer & Full-Stack Developer</p>

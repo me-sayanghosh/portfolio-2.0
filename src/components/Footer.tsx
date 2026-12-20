@@ -99,10 +99,10 @@ export default function Footer() {
       <div className="mx-auto max-w-3xl px-4 pb-6 pt-8 sm:px-6">
         <Player />
 
-        <div className="mt-8 grid grid-cols-3 gap-x-4 gap-y-7 border-t border-line pt-8 sm:grid-cols-5 sm:gap-x-6">
+        <div className="border-t border-hair mt-8 grid grid-cols-3 gap-x-4 gap-y-7 pt-8 sm:grid-cols-5 sm:gap-x-6">
           <div className="col-span-3 sm:col-span-2">
             <Link href="/about" className="flex w-fit items-center gap-3">
-              <img src="/assets/profile-avatar.webp" alt="" width={44} height={44} loading="lazy" className="h-11 w-11 rounded-xl border border-line object-cover object-[center_15%]" />
+              <img src="/assets/profile-avatar.webp" alt="" width={44} height={44} loading="lazy" className="h-11 w-11 rounded-xl object-cover object-[center_15%]" />
               <span>
                 <span className="block font-semibold text-ink">{PROFILE.name}</span>
                 <span className="block text-xs text-muted">{PROFILE.role}</span>
@@ -117,7 +117,7 @@ export default function Footer() {
                     rel={link.id === 'email' ? undefined : 'noopener noreferrer'}
                     aria-label={link.ariaLabel}
                     title={link.label}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-line text-muted transition hover:border-muted/60 hover:bg-hover hover:text-ink"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg text-muted transition hover:bg-hover hover:text-ink"
                   >
                     <SocialIcon id={link.id} className="h-4 w-4" />
                   </a>
@@ -142,7 +142,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 border-t border-line pt-4 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="border-t border-hair mt-8 flex flex-col gap-3 pt-4 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 {PROFILE.name}. Built with Next.js and Tailwind CSS.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <LocalTime />

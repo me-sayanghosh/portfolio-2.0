@@ -15,7 +15,7 @@ export default function RetrospectiveRoute() {
       {RECAP_YEARS.map((year) => (
         <section key={year} className="mb-8">
           <SectionHeading>{year}</SectionHeading>
-          <ol className="space-y-4 border-l border-white/15 pl-5">
+          <ol className="space-y-4 pl-5">
             {milestonesFor(year).map((m) => (
               <li key={m.title}>
                 <p className="text-sm font-bold text-white">{m.title}</p>
