@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import Masonry, { type MasonryItemData } from '../../components/ui/Masonry';
 import Breadcrumb from '../../components/ui/Breadcrumb';
+import { useModal } from '../../lib/useModal';
 
 const GALLERY_ITEMS: MasonryItemData[] = [
   { id: '1', title: 'Tech Meetup', img: '/gallery/gallery-1.webp', height: 480 },
@@ -29,15 +30,7 @@ const GALLERY_ITEMS: MasonryItemData[] = [
 export default function GalleryPage() {
   const [selectedItem, setSelectedItem] = useState<MasonryItemData | null>(null);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setSelectedItem(null);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  useModal(Boolean(selectedItem), () => setSelectedItem(null));
 
   return (
     <div className="pt-6 sm:pt-10 pb-16 max-w-6xl mx-auto px-2.5 sm:px-6">

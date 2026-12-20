@@ -1,6 +1,7 @@
 'use client';
 
 import { X } from 'lucide-react';
+import { useModal } from '../lib/useModal';
 
 interface ModalProps {
   isOpen: boolean;
@@ -8,6 +9,8 @@ interface ModalProps {
 }
 
 export default function ModalPopUp({ isOpen, onClose }: ModalProps) {
+  useModal(isOpen, onClose);
+
   if (!isOpen) return null;
 
   return (

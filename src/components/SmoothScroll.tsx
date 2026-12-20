@@ -26,7 +26,12 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
     gsap.ticker.add(updateGsapTicker);
 
+    // Popups hold the page still while they are open
+    const onModal = (e: Event) => ((e as CustomEvent<boolean>).detail ? lenis.stop() : lenis.start());
+    window.addEventListener('modal', onModal);
+
     return () => {
+      window.removeEventListener('modal', onModal);
       gsap.ticker.remove(updateGsapTicker);
       lenis.destroy();
       lenisRef.current = null;

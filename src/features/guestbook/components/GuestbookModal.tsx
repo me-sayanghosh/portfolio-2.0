@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import { signIn } from 'next-auth/react';
+import { useModal } from '../../../lib/useModal';
 
 interface DialogShellProps {
   isOpen: boolean;
@@ -18,6 +19,8 @@ export function DialogShell({
   cardClassName = 'max-w-sm rounded-2xl bg-white dark:bg-[#18181b] border border-zinc-200 dark:border-white/10 p-6 sm:p-7 text-center',
   children,
 }: DialogShellProps) {
+  useModal(isOpen, onClose);
+
   return (
     <AnimatePresence>
       {isOpen && (

@@ -8,12 +8,14 @@ import { useRouter } from 'next/navigation';
 import { ImagesBadge } from '../../../components/ui/images-badge';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
 import { RESUME_URL, SOCIAL_LINKS } from '../../../lib/constants';
+import { useModal } from '../../../lib/useModal';
 
 const HERO_LINKS = SOCIAL_LINKS.filter((link) => !['producthunt', 'peerlist'].includes(link.id));
 
 export default function HeroSection() {
   const router = useRouter();
   const [isAvatarModalOpen, setIsAvatarModalOpen] = useState(false);
+  useModal(isAvatarModalOpen, () => setIsAvatarModalOpen(false));
 
   return (
     <section className="hero-type pt-3 sm:pt-6 pb-4 max-w-3xl mx-auto px-4 sm:px-6">
