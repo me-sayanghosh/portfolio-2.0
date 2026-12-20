@@ -87,11 +87,11 @@ export default function Navbar() {
                     aria-current={active ? 'page' : undefined}
                     onMouseEnter={() => setHovered(path)}
                     onFocus={() => setHovered(path)}
-                    className={`relative flex h-10 items-center rounded-xl text-sm transition-colors ${home ? 'w-10 justify-center' : 'px-2 lg:px-3'} ${active || hovered === path ? 'text-ink' : 'text-muted'}`}
+                    className={`relative flex h-10 items-center rounded-xl text-sm transition active:scale-95 ${home ? 'w-10 justify-center' : 'px-2 lg:px-3'} ${active ? 'font-semibold text-ink' : hovered === path ? 'text-ink' : 'text-muted'}`}
                   >
-                    {active && !home && <motion.span layoutId="nav-active" transition={{ type: 'spring', stiffness: 380, damping: 32 }} className="absolute inset-0 rounded-xl bg-hover" />}
+                    {active && <motion.span layoutId="nav-active" transition={{ type: 'spring', stiffness: 380, damping: 32 }} className="absolute inset-0 rounded-xl bg-white shadow-md shadow-black/10 dark:bg-hover dark:shadow-none" />}
                     {hovered === path && !active && (
-                      <motion.span layoutId="nav-hover" transition={{ type: 'spring', stiffness: 420, damping: 32 }} className="absolute inset-0 rounded-xl bg-hover/70" />
+                      <motion.span layoutId="nav-hover" transition={{ type: 'spring', stiffness: 420, damping: 32 }} className="absolute inset-0 rounded-xl bg-black/[0.07] dark:bg-hover/70" />
                     )}
                     <Icon className="relative h-4 w-4" />
                     {!home && <span className="relative ml-1.5 whitespace-nowrap">{label}</span>}
@@ -108,7 +108,7 @@ export default function Navbar() {
 
       <header className={`sticky top-0 z-50 h-14 transition-colors md:hidden ${scrolled ? 'bg-transparent' : 'bg-panel'}`}>
         <div className={`mx-auto flex items-center justify-between border bg-outer px-1.5 transition-[width,translate,transform,padding,border-radius] ${MORPH} ${scrolled ? 'translate-y-2 w-40 rounded-2xl border-hair py-1 shadow-xl shadow-black/30' : 'translate-y-0 w-[calc(100%-3rem)] rounded-b-[22px] border-transparent py-1.5'}`}>
-          <Link href="/" aria-label="Home" className={`flex h-10 w-10 items-center justify-center rounded-xl ${pathname === '/' ? 'bg-hover text-ink' : 'text-muted'}`}>
+          <Link href="/" aria-label="Home" className={`flex h-10 w-10 items-center justify-center rounded-xl transition active:scale-95 ${pathname === '/' ? 'bg-white text-ink shadow-md shadow-black/10 dark:bg-hover dark:shadow-none' : 'text-muted'}`}>
             <House className="h-4 w-4" />
           </Link>
           <div className="flex items-center gap-1">
@@ -130,7 +130,7 @@ export default function Navbar() {
             >
               {NAV_ITEMS.map(({ label, path, icon: Icon }) => (
                 <li key={path}>
-                  <Link href={path} onClick={() => setOpen(false)} className={`flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium ${isActive(path) ? 'bg-hover text-ink' : 'text-muted'}`}>
+                  <Link href={path} onClick={() => setOpen(false)} className={`flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium transition active:scale-[0.98] ${isActive(path) ? 'bg-white text-ink font-semibold shadow-md shadow-black/10 dark:bg-hover dark:shadow-none' : 'text-muted active:bg-black/[0.07] dark:active:bg-hover'}`}>
                     <Icon className="h-[18px] w-[18px]" />
                     {label}
                   </Link>
