@@ -11,7 +11,7 @@ import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
 interface Entry {
   _id: string;
   name: string;
-  email: string;
+  mine?: boolean;
   image?: string;
   message: string;
   createdAt: string;
@@ -106,7 +106,7 @@ export default function GuestbookSection() {
   return (
     <div className="space-y-8 mt-4">
       <BlurFade delay={BLUR_FADE_DELAY * 1}>
-        <div className="keep-dark relative overflow-hidden rounded-2xl h-48 sm:h-60 border border-zinc-200/80 dark:border-white/10 shadow-xl flex items-center justify-center p-6 text-center select-none">
+        <div className="keep-dark relative overflow-hidden rounded-2xl h-48 sm:h-60 shadow-xl flex items-center justify-center p-6 text-center select-none">
           <CloudShader className="absolute inset-0 w-full h-full min-h-0 pointer-events-none" speed={1} count={6} />
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-black/25 pointer-events-none" />
 
@@ -146,7 +146,7 @@ export default function GuestbookSection() {
               <button
                 type="button"
                 onClick={() => setIsSignInModalOpen(true)}
-                className="px-4 py-1.5 rounded-lg border border-accent hover:border-accent dark:border-accent/70 bg-amber-50 hover:bg-amber-100/80 dark:bg-[#22160d] dark:hover:bg-[#2c1d12] text-amber-700 dark:text-accent font-medium text-xs sm:text-sm shadow-sm transition-colors cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100/80 dark:bg-[#22160d] dark:hover:bg-[#2c1d12] text-amber-700 dark:text-accent font-medium text-xs sm:text-sm shadow-sm transition-colors cursor-pointer"
               >
                 <span>Sign in</span>
               </button>
@@ -159,7 +159,7 @@ export default function GuestbookSection() {
               <button
                 type="button"
                 onClick={() => setIsMessageModalOpen(true)}
-                className="px-4 py-1.5 rounded-lg border border-zinc-200 hover:border-zinc-300 dark:border-zinc-700/80 dark:hover:border-zinc-600 bg-white hover:bg-zinc-100 dark:bg-[#1e1e22] dark:hover:bg-[#27272c] text-zinc-900 dark:text-white font-medium text-xs sm:text-sm shadow-sm transition-colors cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-white hover:bg-zinc-100 dark:bg-[#1e1e22] dark:hover:bg-[#27272c] text-zinc-900 dark:text-white font-medium text-xs sm:text-sm shadow-sm transition-colors cursor-pointer"
               >
                 <span>Leave a message</span>
               </button>
@@ -179,7 +179,7 @@ export default function GuestbookSection() {
         </BlurFade>
 
         {isLoading ? (
-          <div className="divide-y divide-zinc-200 dark:divide-zinc-800">
+          <div className="divide-y divide-hair">
             {[1, 2, 3].map((i) => (
               <div key={i} className="py-4 flex gap-4 animate-pulse">
                 <div className="w-10 h-10 rounded-full bg-zinc-200 dark:bg-zinc-800 shrink-0" />
@@ -192,19 +192,16 @@ export default function GuestbookSection() {
           </div>
         ) : entries.length === 0 ? (
           <BlurFade delay={BLUR_FADE_DELAY * 4}>
-            <div className="p-8 text-center rounded-2xl border border-dashed border-zinc-300 dark:border-white/10 text-zinc-500 dark:text-zinc-400">
+            <div className="border border-hair p-8 text-center rounded-2xl text-zinc-500 dark:text-zinc-400">
               <MessageSquare className="w-8 h-8 mx-auto mb-2 text-zinc-400" />
               <p className="text-sm font-medium">No messages yet.</p>
               <p className="text-xs text-zinc-400 mt-1">Be the first to sign.</p>
             </div>
           </BlurFade>
         ) : (
-          <div className="divide-y divide-zinc-200 dark:divide-zinc-800/80">
+          <div className="divide-y divide-hair">
             {entries.map((entry, index) => {
-              const isOwner =
-                session?.user?.email &&
-                entry.email &&
-                session.user.email.toLowerCase() === entry.email.toLowerCase();
+              const isOwner = Boolean(session && entry.mine);
 
               return (
                 <BlurFade key={entry._id} delay={BLUR_FADE_DELAY * 3 + index * 0.04}>
@@ -216,7 +213,7 @@ export default function GuestbookSection() {
                           alt=""
                           referrerPolicy="no-referrer"
                           onError={() => setBrokenImages((set) => new Set(set).add(entry._id))}
-                          className="rounded-full w-10 h-10 object-cover shrink-0 ring-1 ring-zinc-300 dark:ring-white/15"
+                          className="rounded-full w-10 h-10 object-cover shrink-0"
                         />
                       ) : (
                         <div className="rounded-full w-10 h-10 bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-semibold text-sm flex items-center justify-center shrink-0">
@@ -266,7 +263,7 @@ export default function GuestbookSection() {
       <DialogShell
         isOpen={isMessageModalOpen}
         onClose={() => setIsMessageModalOpen(false)}
-        cardClassName="max-w-sm sm:max-w-md rounded-2xl bg-white dark:bg-[#141416] border border-zinc-200 dark:border-zinc-800 p-6"
+        cardClassName="border border-hair max-w-sm sm:max-w-md rounded-2xl bg-white dark:bg-[#141416] p-6"
       >
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white font-sans">
@@ -293,7 +290,7 @@ export default function GuestbookSection() {
               maxLength={500}
               required
               disabled={isSubmitting}
-              className="w-full rounded-xl bg-zinc-50 dark:bg-[#1e1e22] border border-zinc-200 dark:border-zinc-700/80 p-3.5 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 dark:focus:border-zinc-500 transition-all resize-none"
+              className="border border-hair w-full rounded-xl bg-zinc-50 dark:bg-[#1e1e22] p-3.5 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 transition-all resize-none"
             />
           </div>
 

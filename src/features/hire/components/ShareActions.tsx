@@ -8,7 +8,7 @@ import { useCopyToClipboard } from '../../../lib/useCopyToClipboard';
 const HIRE_URL = `${BASE_URL}/hire`;
 
 const BUTTON_CLASS =
-  'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/10 bg-[#222222] text-xs sm:text-sm font-medium text-gray-300 hover:text-white hover:border-white/30 active:scale-95 transition-all cursor-pointer';
+  'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#222222] text-xs sm:text-sm font-medium text-gray-300 hover:text-white active:scale-95 transition-all cursor-pointer';
 
 export default function ShareActions() {
   const { copiedKey, copy } = useCopyToClipboard();

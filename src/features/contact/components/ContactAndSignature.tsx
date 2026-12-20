@@ -7,7 +7,7 @@ export default function ContactAndSignature() {
   return (
     <section id="contact" className="py-6 sm:py-10 max-w-3xl mx-auto px-4 sm:px-6">
       <BlurFade delay={BLUR_FADE_DELAY * 19}>
-        <div className="flex flex-row items-center justify-between gap-4 sm:gap-8 pt-6 sm:pt-8 border-t border-white/10">
+        <div className="border-t border-hair flex flex-row items-center justify-between gap-4 sm:gap-8 pt-6 sm:pt-8">
           <div className="space-y-4 sm:space-y-5 min-w-0 flex-1">
             <div>
               <span className="text-xs sm:text-sm text-gray-400 font-normal block mb-0.5 sm:mb-1">Email</span>

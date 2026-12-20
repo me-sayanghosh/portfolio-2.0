@@ -429,9 +429,7 @@ const ABOUT_HERO_ITEMS: Record<'developer' | 'fullstack' | 'backend' | 'ai', Dir
         draggable={false}
         className={cn(
           'size-full rounded-full object-cover object-[center_28%]',
-          filled
-            ? 'mix-blend-luminosity ring-1 ring-white/70'
-            : 'outline -outline-offset-1 outline-black/10 dark:outline-white/10'
+          filled && 'mix-blend-luminosity'
         )}
       />
     ),
@@ -439,12 +437,9 @@ const ABOUT_HERO_ITEMS: Record<'developer' | 'fullstack' | 'backend' | 'ai', Dir
   fullstack: {
     label: 'live, full-stack products',
     words: ['live,', 'full-stack', 'products'],
-    icon: (filled) => (
+    icon: () => (
       <span
-        className={cn(
-          'size-full rounded-[22%] flex items-center justify-center bg-black dark:bg-zinc-900 border border-white/20 text-white',
-          filled ? 'ring-1 ring-white/70' : 'dark:ring-1 dark:ring-white/15'
-        )}
+        className='size-full rounded-[22%] flex items-center justify-center bg-black dark:bg-zinc-900 text-white keep-dark'
       >
         <Layers className="size-[0.65em]" strokeWidth={2.2} />
       </span>
@@ -453,12 +448,9 @@ const ABOUT_HERO_ITEMS: Record<'developer' | 'fullstack' | 'backend' | 'ai', Dir
   backend: {
     label: 'backend systems',
     words: ['backend', 'systems'],
-    icon: (filled) => (
+    icon: () => (
       <span
-        className={cn(
-          'size-full rounded-[22%] flex items-center justify-center bg-[#0f172a] text-[#38bdf8] border border-sky-500/25',
-          filled ? 'ring-1 ring-white/70' : ''
-        )}
+        className='size-full rounded-[22%] flex items-center justify-center bg-[#0f172a] text-[#38bdf8]'
       >
         <Server className="size-[0.65em]" strokeWidth={2.2} />
       </span>
@@ -467,12 +459,9 @@ const ABOUT_HERO_ITEMS: Record<'developer' | 'fullstack' | 'backend' | 'ai', Dir
   ai: {
     label: 'AI-powered apps',
     words: ['AI-powered', 'apps'],
-    icon: (filled) => (
+    icon: () => (
       <span
-        className={cn(
-          'size-full rounded-[22%] flex items-center justify-center bg-[#2e1065] text-[#c084fc] border border-purple-500/25',
-          filled ? 'ring-1 ring-white/70' : ''
-        )}
+        className='size-full rounded-[22%] flex items-center justify-center bg-[#2e1065] text-[#c084fc]'
       >
         <Bot className="size-[0.65em]" strokeWidth={2.2} />
       </span>

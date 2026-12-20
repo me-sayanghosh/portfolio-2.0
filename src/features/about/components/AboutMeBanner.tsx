@@ -1,6 +1,6 @@
 export default function AboutMeBanner() {
   return (
-    <div className="w-full relative overflow-hidden rounded-2xl border border-zinc-200/80 dark:border-white/10 shadow-sm dark:shadow-2xl bg-white dark:bg-[#050609] transition-colors">
+    <div className="border border-hair w-full relative overflow-hidden rounded-2xl shadow-sm dark:shadow-2xl bg-white dark:bg-[#050609] transition-colors">
       <svg viewBox="0 0 762 188" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto block">
         <defs>
           <clipPath id="clip0_136_379">

@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { blogsData } from './data/blogsData';
-import BlurFade, { BLUR_FADE_DELAY } from '../../components/ui/blur-fade';
 import PageShell from '../../components/PageShell';
 import BlogFeedList from './components/BlogFeedList';
 
@@ -17,7 +16,7 @@ export default function BlogsPage() {
 
   const chips = all ? TAGS : TAGS.slice(0, TOP);
   const chip = (on: boolean) =>
-    `rounded-full border px-3 py-1 text-xs font-medium transition active:scale-95 ${on ? 'border-accent bg-accent/10 text-ink' : 'border-line text-muted hover:border-muted/60 hover:text-ink'}`;
+    `rounded-full px-3 py-1 text-xs font-medium transition active:scale-95 ${on ? 'bg-accent/10 text-ink' : 'bg-card text-muted hover:text-ink'}`;
 
   return (
     <PageShell crumb="Blog" title="Blog" description="Posts about Python, AI workflows and web systems.">

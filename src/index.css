@@ -6,11 +6,14 @@
   :root {
     --outer: 232 232 228; --panel: 251 251 249; --card: 244 244 241; --hover: 235 235 231;
     --line: 223 223 218; --ink: 24 24 27; --muted: 94 94 103; --accent: 94 116 10;
+    --hair: 24 24 27 / 0.09;
   }
   .dark {
     --outer: 18 18 18; --panel: 28 28 28; --card: 33 33 33; --hover: 40 40 40;
     --line: 52 52 52; --ink: 250 250 250; --muted: 161 161 170; --accent: 208 232 105;
+    --hair: 250 250 250 / 0.08;
   }
+  .keep-dark { --hair: 250 250 250 / 0.12; }
   body {
     font-family: var(--font-sans), 'Inter', sans-serif;
     background-color: rgb(var(--outer));
@@ -54,41 +57,29 @@
 /* Cards & Section Containers in Light Mode */
 html:not(.dark) .bg-\[\#0D0F15\]:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#0D0F17\]:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) .bg-\[\#0C0F17\]:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) .bg-\[\#141414\]:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#18181b\]:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#181818\]:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#181818\]\/90:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#161616\]:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#17110d\]:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) .bg-\[\#1D1D1D\]:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) .bg-\[\#030303\]:not(.keep-dark):not(.keep-dark *) {
+html:not(.dark) .bg-\[\#1D1D1D\]:not(.keep-dark):not(.keep-dark *) {
   background-color: #ffffff !important;
-  border-color: #e4e4e7 !important;
   box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05) !important;
 }
 
 /* Card Hover States in Light Mode */
-html:not(.dark) .hover\:bg-\[\#221a14\]:hover,
-html:not(.dark) .hover\:bg-\[\#1f1f1f\]:hover,
-html:not(.dark) .hover\:bg-\[\#2a2a2a\]:hover,
 html:not(.dark) .hover\:bg-\[\#202020\]:hover,
 html:not(.dark) .hover\:bg-neutral-800:hover {
   background-color: #f8fafc !important;
-  border-color: #cbd5e1 !important;
 }
 
 /* Tech Pills & Secondary Boxes in Light Mode */
 html:not(.dark) .bg-\[\#222222\]:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#1a1a1a\]:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) .bg-\[\#1f1f1f\]:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#262626\]:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) .bg-\[\#2a2a2a\]:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) .bg-\[\#242424\]:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#111111\]:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#1b1b1b\]:not(.keep-dark):not(.keep-dark *) {
   background-color: #f4f4f5 !important;
-  border-color: #e4e4e7 !important;
   color: #18181b !important;
 }
 
@@ -96,7 +87,6 @@ html:not(.dark) .bg-\[\#1b1b1b\]:not(.keep-dark):not(.keep-dark *) {
 html:not(.dark) .bg-black\/60 {
   background-color: rgba(255, 255, 255, 0.9) !important;
   color: #18181b !important;
-  border-color: #e4e4e7 !important;
 }
 
 /* Typography Overrides in Light Mode */
@@ -135,7 +125,6 @@ html:not(.dark) img[src*="signature"] {
 html:not(.dark) .resume-btn {
   background-color: #ffffff !important;
   color: #18181b !important;
-  border-color: #d4d4d8 !important;
 }
 
 html:not(.dark) .resume-btn::before {
@@ -148,7 +137,6 @@ html:not(.dark) .resume-btn::after {
 
 html:not(.dark) .resume-btn:hover {
   color: #ffffff !important;
-  border-color: #18181b !important;
 }
 
 html:not(.dark) .resume-btn:hover::before,
@@ -156,24 +144,13 @@ html:not(.dark) .resume-btn:hover::after {
   background-color: #18181b;
 }
 
-/* Borders in Light Mode */
-html:not(.dark) .border-white\/10:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) .border-white\/15:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) .border-white\/20:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) .border-white\/30:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) .border-\[\#333333\]:not(.keep-dark):not(.keep-dark *) {
-  border-color: #e4e4e7 !important;
-}
-
-
-
 /* Liquid Wave Fill Animation for Resume Button */
 @layer components {
   .resume-btn {
     position: relative;
     overflow: hidden;
     z-index: 1;
-    transition: color 0.3s ease, border-color 0.3s ease;
+    transition: color 0.3s ease;
   }
 }
 
@@ -209,7 +186,6 @@ html:not(.dark) .border-\[\#333333\]:not(.keep-dark):not(.keep-dark *) {
 
 .resume-btn:hover {
   color: #000000 !important;
-  border-color: #ffffff !important;
 }
 
 .resume-btn:hover::before {
@@ -255,19 +231,6 @@ html.lenis, html.lenis body {
   }
 }
 
-/* Squircle border transition */
-.squircle {
-  corner-shape: squircle;
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.squircle:hover,
-.group:hover .squircle {
-  corner-shape: round;
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-
 /* Older dark surfaces inside the panel follow the panel palette */
 .dark main .bg-\[\#181818\]:not(.keep-dark):not(.keep-dark *),
 .dark main .bg-\[\#222222\]:not(.keep-dark):not(.keep-dark *) { background-color: rgb(var(--card)); }
@@ -288,9 +251,8 @@ html.lenis, html.lenis body {
 .skip-link:focus { top: 1rem; }
 
 @layer components {
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line px-4 py-2 text-sm font-semibold text-ink transition duration-200 hover:bg-hover active:scale-[0.97]; }
-  .btn-solid { @apply border-ink bg-ink text-panel hover:bg-ink/85; }
-  .tile { @apply relative isolate overflow-hidden rounded-xl border border-line bg-card/70 transition duration-300 hover:border-muted/40 hover:bg-hover/70; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-card px-4 py-2 text-sm font-semibold text-ink transition duration-200 hover:bg-hover active:scale-[0.97]; }
+  .tile { @apply relative isolate overflow-hidden rounded-xl border border-hair bg-card/70 transition duration-300 hover:bg-hover/70; }
   .prose-link { @apply font-semibold text-ink underline decoration-muted decoration-dashed decoration-1 underline-offset-4 hover:decoration-accent hover:decoration-solid; }
   .kicker { @apply font-mono text-xs uppercase tracking-[0.16em] text-muted; }
 }
@@ -325,6 +287,38 @@ html.lenis, html.lenis body {
 ::view-transition-new(root) { animation: theme-in 0.55s ease-out; }
 @keyframes theme-in { from { clip-path: circle(0 at var(--tx, 50%) var(--ty, 0)); } to { clip-path: circle(150% at var(--tx, 50%) var(--ty, 0)); } }
 
+/* ---- Micro-interactions ---- */
+
+/* Scroll reveals (set by Interactions) */
+.rv { opacity: 0; transform: translateY(16px); }
+.rv-in { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: var(--rv-delay, 0ms); }
+
+/* The accent square spins into place with its heading, and again when pointed at */
+.dot::after { transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.dot.rv:not(.rv-in)::after { transform: rotate(-180deg) scale(0); }
+.dot:hover::after { transform: rotate(90deg); }
+
+.btn, [data-magnet] { transition-property: color, background-color, transform, translate; transition-duration: 0.2s; }
+
+/* Chips hop and their icons tip over */
+[data-chips] > * { transition: translate 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+[data-chips] > *:hover { translate: 0 -3px; }
+[data-chips] > * img, [data-chips] > * svg { transition: rotate 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+[data-chips] > *:hover img, [data-chips] > *:hover svg { rotate: -12deg; }
+
+.spark { position: fixed; z-index: 130; pointer-events: none; }
+.spark i { position: absolute; left: -1px; top: -1px; width: 2px; height: 9px; border-radius: 2px; background: rgb(var(--accent)); animation: spark 0.45s ease-out forwards; }
+@keyframes spark { from { transform: translateY(-5px) scaleY(1); } to { transform: translateY(-20px) scaleY(0.2); opacity: 0; } }
+
+/* Underline that draws itself */
+.link-draw { background: linear-gradient(rgb(var(--accent)), rgb(var(--accent))) left bottom / 0 1px no-repeat; transition: background-size 0.3s ease, color 0.2s; }
+.link-draw:hover, .link-draw:focus-visible { background-size: 100% 1px; }
+
+/* Opacity only: a transform here would trap the popups inside the page */
+.page-fade { animation: page-fade 0.35s ease backwards; }
+@keyframes page-fade { from { opacity: 0; } }
+.command-in { animation: page-in 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
 }
@@ -335,3 +329,11 @@ html.lenis, html.lenis body {
 
 /* Headings break into even lines instead of leaving one word behind */
 h1, h2 { text-wrap: balance; }
+
+/* Three bars that move while a track is playing */
+.equalizer { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
+.equalizer i { width: 2px; height: 100%; border-radius: 2px; background: rgb(var(--accent)); transform-origin: bottom; animation: equalize 0.9s ease-in-out infinite alternate; }
+.equalizer i:nth-child(2) { animation-delay: -0.6s; }
+.equalizer i:nth-child(3) { animation-delay: -0.3s; }
+@keyframes equalize { from { transform: scaleY(0.3); } }
+@media (prefers-reduced-motion: reduce) { .equalizer i { animation: none; } }

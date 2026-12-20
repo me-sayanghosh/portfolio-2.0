@@ -74,9 +74,9 @@ export default function AboutSection() {
           <AboutBentoAndCommitsSection />
         </BlurFade>
 
-        <div className="border-b border-line pt-4">
+        <div className="border-b border-hair pt-4">
           {STORIES.map((story, index) => (
-            <details key={story.title} open={index === 0} className="group border-t border-line">
+            <details key={story.title} open={index === 0} className="border-t border-hair group">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-3.5 [&::-webkit-details-marker]:hidden">
                 <h3 className="text-sm font-semibold text-ink sm:text-base">{story.title}</h3>
                 <Plus aria-hidden="true" className="h-4 w-4 shrink-0 text-muted transition-transform group-open:rotate-45" />

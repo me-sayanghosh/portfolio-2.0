@@ -7,7 +7,7 @@ export default function NotFound() {
         Page not found<span className="text-accent">.</span>
       </h1>
       <p className="mt-3 text-sm text-gray-400">The page you were looking for doesn&apos;t exist or has moved.</p>
-      <Link href="/" className="mt-6 px-5 py-2 rounded-full border border-white/20 bg-[#181818] text-sm font-medium text-white hover:border-white/40">
+      <Link href="/" className="mt-6 px-5 py-2 rounded-full bg-[#181818] text-sm font-medium text-white">
         Back to home
       </Link>
     </div>

@@ -15,7 +15,7 @@ export default function RecapsRoute() {
       <PageJsonLd path="/yearly-recap" name="Yearly Recaps" description={description} />
       <div className="grid sm:grid-cols-3 gap-3">
         {RECAP_YEARS.map((year) => (
-          <Link key={year} href={`/yearly-recap/${year}`} className="p-5 rounded-2xl bg-[#181818] border border-white/10 hover:border-white/30">
+          <Link key={year} href={`/yearly-recap/${year}`} className="border border-hair p-5 rounded-2xl bg-[#181818]">
             <p className="text-2xl font-bold text-white">{year}</p>
             <p className="text-xs text-gray-400 mt-1">{milestonesFor(year).length} entries</p>
           </Link>

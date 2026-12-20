@@ -63,7 +63,7 @@ export default function GalleryPage() {
               type="button"
               onClick={() => setSelectedItem(null)}
               aria-label="Close image preview"
-              className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 w-11 h-11 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white flex items-center justify-center transition-all cursor-pointer shadow-2xl active:scale-95"
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white flex items-center justify-center transition-all cursor-pointer shadow-2xl active:scale-95"
               title="Close (Esc)"
             >
               <X className="w-5 h-5" />
@@ -75,7 +75,7 @@ export default function GalleryPage() {
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 350, damping: 28 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl max-h-[88vh] rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-black/40 flex items-center justify-center"
+              className="relative max-w-4xl max-h-[88vh] rounded-2xl overflow-hidden shadow-2xl bg-black/40 flex items-center justify-center"
             >
               <img
                 src={selectedItem.img}

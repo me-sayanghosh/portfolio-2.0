@@ -275,7 +275,7 @@ function InteractiveLocationGlobe() {
 }
 
 const COLOR_LEVELS = [
-  'bg-[#ebedf0] dark:bg-[#161b22] border border-neutral-300/40 dark:border-white/[0.04]',
+  'bg-[#ebedf0] dark:bg-[#161b22]',
   'bg-[#9be9a8] dark:bg-[#0e4429]',
   'bg-[#40c463] dark:bg-[#006d32]',
   'bg-[#30a14e] dark:bg-[#26a641]',
@@ -389,7 +389,7 @@ export default function AboutBentoAndCommitsSection() {
   return (
     <div className="pt-8 pb-4 space-y-10">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="relative overflow-hidden rounded-2xl bg-white dark:bg-[#121212] border border-neutral-200/80 dark:border-white/10 p-5 h-[230px] sm:h-[250px] flex flex-col justify-between group shadow-[0_2px_12px_rgba(0,0,0,0.04)] dark:shadow-lg transition-colors">
+        <div className="border border-hair relative overflow-hidden rounded-2xl bg-white dark:bg-[#121212] p-5 h-[230px] sm:h-[250px] flex flex-col justify-between group shadow-[0_2px_12px_rgba(0,0,0,0.04)] dark:shadow-lg transition-colors">
           <div className="relative z-10 flex flex-col">
             <h3 className="font-bold tracking-tight text-neutral-900 dark:text-white text-base sm:text-lg flex items-center gap-2">
               <MapPin className="h-4 w-4 text-neutral-500 dark:text-zinc-400" />
@@ -403,7 +403,7 @@ export default function AboutBentoAndCommitsSection() {
           <InteractiveLocationGlobe />
         </div>
 
-        <div className="relative overflow-hidden rounded-2xl bg-white dark:bg-[#121212] border border-neutral-200/80 dark:border-white/10 p-5 h-[230px] sm:h-[250px] flex flex-col justify-between group shadow-[0_2px_12px_rgba(0,0,0,0.04)] dark:shadow-lg transition-colors">
+        <div className="border border-hair relative overflow-hidden rounded-2xl bg-white dark:bg-[#121212] p-5 h-[230px] sm:h-[250px] flex flex-col justify-between group shadow-[0_2px_12px_rgba(0,0,0,0.04)] dark:shadow-lg transition-colors">
           <div className="relative z-10 flex flex-col mb-2">
             <h3 className="font-bold tracking-tight text-neutral-900 dark:text-white text-base sm:text-lg flex items-center gap-2">
               <SquareDashed className="h-4 w-4 text-blue-500" />
@@ -446,7 +446,7 @@ export default function AboutBentoAndCommitsSection() {
             Commits Over Claims
           </h2>
 
-          <div className="hidden sm:flex items-center gap-0.5 bg-neutral-100 dark:bg-white/[0.04] p-0.5 rounded-lg border border-black/5 dark:border-white/10">
+          <div className="hidden sm:flex items-center gap-0.5 bg-neutral-100 dark:bg-white/[0.04] p-0.5 rounded-lg">
             {[
               { id: 'last', label: 'Last Year' },
               { id: '2026', label: '2026' },
@@ -586,7 +586,7 @@ export default function AboutBentoAndCommitsSection() {
 
             return (
               <div
-                className={`pointer-events-none fixed z-[9999] -translate-x-1/2 px-3 py-1.5 rounded-md bg-white dark:bg-[#161b22] border border-neutral-200 dark:border-white/20 text-xs font-sans shadow-lg dark:shadow-2xl whitespace-nowrap transition-transform duration-75 ease-out ${
+                className={`border border-hair pointer-events-none fixed z-[9999] -translate-x-1/2 px-3 py-1.5 rounded-md bg-white dark:bg-[#161b22] text-xs font-sans shadow-lg dark:shadow-2xl whitespace-nowrap transition-transform duration-75 ease-out ${
                   isFlipped ? 'translate-y-2' : '-translate-y-full'
                 }`}
                 style={{
@@ -606,10 +606,10 @@ export default function AboutBentoAndCommitsSection() {
                 </p>
 
                 <div
-                  className={`absolute w-2 h-2 rotate-45 bg-white dark:bg-[#161b22] border-neutral-200 dark:border-white/20 ${
+                  className={`absolute w-2 h-2 rotate-45 bg-white dark:bg-[#161b22] ${
                     isFlipped
-                      ? '-top-1 border-l border-t'
-                      : '-bottom-1 border-r border-b'
+                      ? '-top-1'
+                      : '-bottom-1'
                   }`}
                   style={{ left: `calc(50% + ${arrowOffset}px - 4px)` }}
                 />

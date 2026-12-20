@@ -75,10 +75,10 @@ export default function PWAInstallPrompt() {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 30, scale: 0.95 }}
         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-        className="keep-dark fixed bottom-4 left-4 z-50 w-[min(20rem,calc(100vw-2rem))] p-4 rounded-2xl bg-[#1a1a1a]/95 backdrop-blur-xl border border-white/10 shadow-2xl text-white"
+        className="border border-hair keep-dark fixed bottom-4 left-4 z-50 w-[min(20rem,calc(100vw-2rem))] p-4 rounded-2xl bg-[#1a1a1a]/95 backdrop-blur-xl shadow-2xl text-white"
       >
         <div className="flex items-start gap-3">
-          <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-accent shrink-0">
+          <div className="p-2.5 rounded-xl bg-white/5 text-accent shrink-0">
             <Smartphone className="w-6 h-6" />
           </div>
 

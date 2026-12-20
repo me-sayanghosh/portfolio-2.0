@@ -13,13 +13,13 @@ export default function HomeProjectsSection() {
         {featuredProjects.map((project) => (
           <li key={project.id}>
             <Link href={`/projects/${project.id}`} className="tile group flex items-center gap-4 p-2.5 pr-4">
-              <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl text-3xl transition duration-300">
+              <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl text-3xl transition duration-300 group-hover:-rotate-6 group-hover:scale-110">
                 {project.logoImg ? <img src={project.logoImg} alt="" className="h-full w-full object-contain" /> : project.icon}
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-2">
                   <h3 className="text-lg font-bold text-ink">{project.title}</h3>
-                  <span className="rounded-full border border-line px-2 text-xs font-medium text-muted">{project.tag}</span>
+                  <span className="rounded-full px-2 text-xs font-medium text-muted">{project.tag}</span>
                 </span>
                 <span className="line-clamp-2 text-sm text-muted">{project.subtitle}</span>
               </span>

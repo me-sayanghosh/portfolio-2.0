@@ -27,7 +27,7 @@ export default function HomeOssSection() {
             <li key={item.name}>
               <a href={item.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 py-1 text-[15px]">
                 <span className="font-medium text-ink group-hover:underline group-hover:underline-offset-4">{item.name}</span>
-                <span aria-hidden="true" className="flex-1 border-t border-dashed border-line transition-colors group-hover:border-accent" />
+                <span aria-hidden="true" className="border-t border-hair border-dashed transition-colors group-hover:border-accent flex-1" />
                 <span className="flex w-24 justify-end gap-4 text-sm tabular-nums text-muted group-hover:text-ink">
                   {counts && (
                     <>

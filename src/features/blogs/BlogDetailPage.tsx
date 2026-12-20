@@ -56,17 +56,17 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
           {blog.title}
         </h1>
 
-        <div className="p-4 rounded-xl border border-white/10 bg-[#181818]">
+        <div className="border border-hair p-4 rounded-xl bg-[#181818]">
           <p className="text-xs font-semibold text-accent mb-1">TL;DR</p>
           <p className="text-xs sm:text-base text-gray-300 leading-relaxed">{blog.excerpt}</p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-b border-white/10 py-3">
+        <div className="border-b border-t border-hair flex flex-wrap items-center justify-between gap-3 pt-3.5 py-3">
           <div className="flex items-center gap-2.5 sm:gap-3">
             <img
               src={blog.author.avatar}
               alt={blog.author.name}
-              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover border border-white/20 shadow-sm"
+              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover shadow-sm"
             />
             <div>
               <p className="text-xs sm:text-sm font-bold text-white leading-tight">
@@ -94,7 +94,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
 
       {blog.coverImage && (
         <div className="mb-8 sm:mb-10 space-y-3">
-          <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-xl sm:rounded-2xl overflow-hidden bg-[#111111] border border-white/10 shadow-2xl">
+          <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-xl sm:rounded-2xl overflow-hidden bg-[#111111] shadow-2xl">
             <img
               src={blog.coverImage}
               alt={blog.title}
@@ -106,7 +106,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
             <button
               type="button"
               onClick={() => typeof window !== 'undefined' && copy(window.location.href, 'link')}
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#1b1b1b] border border-white/10 hover:border-accent/30 active:scale-95 text-gray-300 hover:text-white text-xs sm:text-sm font-medium transition-all cursor-pointer shadow-sm"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#1b1b1b] active:scale-95 text-gray-300 hover:text-white text-xs sm:text-sm font-medium transition-all cursor-pointer shadow-sm"
             >
               {copiedKey === 'link' ? (
                 <>
@@ -167,8 +167,8 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
             )}
 
             {section.codeSnippet && (
-              <div className="my-4 sm:my-5 rounded-xl overflow-hidden border border-white/10 bg-[#121212] shadow-2xl">
-                <div className="flex items-center justify-between px-3.5 py-2 sm:px-4 sm:py-2.5 bg-[#1a1a1a] border-b border-white/10 text-xs text-gray-400 font-mono">
+              <div className="border border-hair my-4 sm:my-5 rounded-xl overflow-hidden bg-[#121212] shadow-2xl">
+                <div className="border-b border-hair flex items-center justify-between px-3.5 py-2 sm:px-4 sm:py-2.5 bg-[#1a1a1a] text-xs text-gray-400 font-mono">
                   <span className="truncate max-w-[200px] sm:max-w-none">
                     {section.codeSnippet.caption || section.codeSnippet.language}
                   </span>
@@ -200,7 +200,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
         ))}
       </article>
 
-      <div className="border-t border-white/10 my-8 sm:my-12" />
+      <div className="border-t border-hair my-8 sm:my-12" />
 
       {moreArticles.length > 0 && (
         <div className="mb-14 sm:mb-16">
@@ -222,11 +222,11 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
               <Link
                 key={article.id}
                 href={`/blogs/${article.id}`}
-                className="group cursor-pointer p-3.5 sm:p-5 rounded-xl bg-[#161616] hover:bg-[#202020] border border-white/10 hover:border-accent/30 active:scale-[0.99] active:bg-[#222222] transition-all duration-300 shadow-md flex flex-col justify-between"
+                className="border border-hair group cursor-pointer p-3.5 sm:p-5 rounded-xl bg-[#161616] hover:bg-[#202020] active:scale-[0.99] active:bg-[#222222] transition-all duration-300 shadow-md flex flex-col justify-between"
               >
                 <div>
                   {article.coverImage && (
-                    <div className="relative w-full aspect-[16/9] rounded-lg overflow-hidden mb-3 bg-[#111111] border border-white/10">
+                    <div className="relative w-full aspect-[16/9] rounded-lg overflow-hidden mb-3 bg-[#111111]">
                       <img
                         src={article.coverImage}
                         alt={article.title}
@@ -244,7 +244,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
                     {article.excerpt}
                   </p>
                 </div>
-                <div className="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-xs text-gray-400">
+                <div className="border-t border-hair mt-3 pt-2.5 flex items-center justify-between text-xs text-gray-400">
                   <span>{article.date}</span>
                   <ArrowRight className="w-3.5 h-3.5 text-accent group-hover:translate-x-1 transition-transform" />
                 </div>

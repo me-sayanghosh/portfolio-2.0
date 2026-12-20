@@ -17,7 +17,7 @@ export default function PublicationsRoute() {
     <PageShell crumb="Publications" title="Publications" description={description}>
       <PageJsonLd path="/publications" name="Publications" description={description} />
       <SectionHeading>Articles</SectionHeading>
-      <ul className="divide-y divide-white/10 mb-10">
+      <ul className="divide-y divide-hair mb-10">
         {blogsData.map((blog) => (
           <li key={blog.id} className="py-3">
             <Link href={`/blogs/${blog.id}`} className="inline-block py-1 text-sm font-semibold text-white hover:underline underline-offset-4">{blog.title}</Link>
@@ -26,7 +26,7 @@ export default function PublicationsRoute() {
         ))}
       </ul>
       <SectionHeading>Project documentation</SectionHeading>
-      <ul className="divide-y divide-white/10">
+      <ul className="divide-y divide-hair">
         {documented.map((project) => (
           <li key={project.id} className="py-3">
             <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-white hover:underline underline-offset-4">{project.title} on GitHub</a>

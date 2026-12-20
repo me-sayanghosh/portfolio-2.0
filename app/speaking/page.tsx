@@ -22,7 +22,7 @@ export default function SpeakingRoute() {
       </section>
       <section className="mb-8">
         <SectionHeading>Hackathons</SectionHeading>
-        <ul className="divide-y divide-line border-y border-line">
+        <ul className="border-y divide-y divide-hair border-hair">
           {MILESTONES.filter((m) => m.kind === 'win').map((m) => (
             <li key={m.title} className="flex gap-4 py-3">
               <span className="w-10 shrink-0 pt-0.5 font-mono text-xs text-muted">{m.year}</span>
@@ -37,7 +37,7 @@ export default function SpeakingRoute() {
       <section>
         <SectionHeading>Invite me</SectionHeading>
         <p className="text-sm text-gray-300 mb-4">For a workshop, mentoring or a hackathon, send the date, audience and format.</p>
-        <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Speaking invitation')}`} className="inline-block px-4 py-2 rounded-full border border-white/20 bg-[#222222] text-sm font-semibold text-white">
+        <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Speaking invitation')}`} className="inline-block px-4 py-2 rounded-full bg-[#222222] text-sm font-semibold text-white">
           Email me
         </a>
       </section>

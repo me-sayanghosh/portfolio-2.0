@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sayan-portfolio-v5';
+const CACHE_NAME = 'sayan-portfolio-v6';
 const STATIC_ASSETS = [
   '/',
   '/about',
