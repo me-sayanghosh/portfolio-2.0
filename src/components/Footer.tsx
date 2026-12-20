@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUp, Music2 } from 'lucide-react';
+import { ArrowUpRight, Music2 } from 'lucide-react';
 import { isBarePage } from './Shell';
 import SocialIcon from './SocialIcon';
 import { PROFILE } from '../lib/profile';
@@ -54,25 +54,54 @@ function Player() {
   }, []);
 
   return (
-    <div>
-      <p className="kicker mb-2 flex items-center gap-2">
-        <Music2 aria-hidden="true" className="h-3.5 w-3.5 text-accent" />
-        Music to code to
-      </p>
-      {track && (
-        <a href={track.url} target="_blank" rel="noopener noreferrer" className="mb-2 block truncate text-sm text-muted hover:text-ink">
-          Last played: <span className="font-semibold text-ink">{track.title}</span> · {track.artist}
+    <section aria-label="Music player" className="rounded-2xl border border-hair bg-card p-3">
+      <div className="mb-3 flex items-center gap-3">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-hover">
+          {track?.art ? (
+            <img src={track.art} alt="" width={44} height={44} className="h-full w-full object-cover" />
+          ) : (
+            <Music2 aria-hidden="true" className="h-5 w-5 text-accent" />
+          )}
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="kicker flex items-center gap-2">
+            {track ? 'Playing now' : 'Music to code to'}
+            {track && (
+              <span aria-hidden="true" className="equalizer">
+                <i />
+                <i />
+                <i />
+              </span>
+            )}
+          </p>
+          {track ? (
+            <a href={track.url} target="_blank" rel="noopener noreferrer" className="block truncate text-sm text-muted hover:text-ink">
+              <span className="font-semibold text-ink">{track.title}</span> · {track.artist}
+            </a>
+          ) : (
+            <p className="truncate text-sm text-muted">Keeps playing as you browse.</p>
+          )}
+        </div>
+        <a
+          href={`https://open.spotify.com/playlist/${PROFILE.spotifyPlaylist}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open the playlist in Spotify"
+          title="Open in Spotify"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-hover text-muted transition hover:text-ink"
+        >
+          <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
         </a>
-      )}
+      </div>
       <iframe
         title="Spotify playlist player"
         src={`https://open.spotify.com/embed/playlist/${PROFILE.spotifyPlaylist}?utm_source=generator&theme=0`}
         height={80}
         loading="lazy"
         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        className="block w-full rounded-xl border-0 bg-card"
+        className="block w-full rounded-xl border-0"
       />
-    </div>
+    </section>
   );
 }
 
@@ -143,16 +172,13 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-hair mt-8 flex flex-col gap-3 pt-4 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 {PROFILE.name}. Built with Next.js and Tailwind CSS.</p>
+          <p>© 2026 {PROFILE.name}. Built with Coffee.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <LocalTime />
             <a href={PROFILE.previousPortfolio} target="_blank" rel="noopener noreferrer" className="py-1 hover:text-ink">Previous portfolio</a>
             {PROFILE.supportUrl && (
               <a href={PROFILE.supportUrl} target="_blank" rel="noopener noreferrer" className="py-1 hover:text-ink">❤ Support me</a>
             )}
-            <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="group inline-flex items-center gap-1 py-1 hover:text-ink">
-              Top <ArrowUp aria-hidden="true" className="h-3.5 w-3.5 transition group-hover:-translate-y-0.5" />
-            </button>
           </div>
         </div>
       </div>
