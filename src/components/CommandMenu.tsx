@@ -122,7 +122,7 @@ export default function CommandMenu() {
           />
           <kbd className="rounded px-1.5 py-0.5 font-mono text-xs text-muted">esc</kbd>
         </div>
-        <ul id="command-list" role="listbox" ref={list} data-lenis-prevent className="max-h-[50vh] overflow-y-auto p-2">
+        <ul id="command-list" role="listbox" ref={list} data-lenis-prevent className="max-h-[50dvh] overflow-y-auto p-2">
           {found.map((command, i) => (
             <li key={`${command.group}-${command.label}`} role="presentation">
               {command.group !== found[i - 1]?.group && <p className="kicker px-2 pb-1 pt-3 first:pt-1">{command.group}</p>}

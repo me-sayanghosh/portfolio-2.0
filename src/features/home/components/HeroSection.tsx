@@ -1,22 +1,15 @@
 'use client';
 
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X } from 'lucide-react';
 import SocialIcon from '../../../components/SocialIcon';
 import { useRouter } from 'next/navigation';
 import { ImagesBadge } from '../../../components/ui/images-badge';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
 import { RESUME_URL, SOCIAL_LINKS } from '../../../lib/constants';
-import { useModal } from '../../../lib/useModal';
 
 const HERO_LINKS = SOCIAL_LINKS.filter((link) => !['producthunt', 'peerlist'].includes(link.id));
 
 export default function HeroSection() {
   const router = useRouter();
-  const [isAvatarModalOpen, setIsAvatarModalOpen] = useState(false);
-  useModal(isAvatarModalOpen, () => setIsAvatarModalOpen(false));
-
   return (
     <section className="hero-type pt-3 sm:pt-6 pb-4 max-w-3xl mx-auto px-4 sm:px-6">
       <BlurFade delay={BLUR_FADE_DELAY * 1}>
@@ -28,7 +21,7 @@ export default function HeroSection() {
             <span>Open for new projects</span>
           </span>
 
-          <div className="absolute right-0 top-0 bottom-0 w-[200px] sm:w-[270px] pointer-events-none overflow-hidden rounded-r-2xl flex items-center justify-end opacity-90 sm:opacity-100">
+          <div className="absolute right-0 top-0 bottom-0 w-[150px] min-[360px]:w-[200px] sm:w-[270px] pointer-events-none overflow-hidden rounded-r-2xl flex items-center justify-end opacity-90 sm:opacity-100">
             <img
               src="/assets/Cat.webp"
               alt="Grumpy Cat"
@@ -41,7 +34,7 @@ export default function HeroSection() {
 
           <p
             role="doc-subtitle"
-            className="font-hero font-bold text-3xl sm:text-[40px] text-zinc-950 dark:text-white text-center z-10 mr-14 sm:mr-0 px-4 leading-tight sm:leading-[48px] tracking-[-1.6px]"
+            className="font-hero font-bold text-2xl min-[360px]:text-3xl sm:text-[40px] text-zinc-950 dark:text-white text-center z-10 mr-14 sm:mr-0 px-4 leading-tight sm:leading-[48px] tracking-[-1.6px]"
           >
             Finally found me!!
           </p>
@@ -51,9 +44,7 @@ export default function HeroSection() {
       <BlurFade delay={BLUR_FADE_DELAY * 2}>
         <div className="flex items-start justify-between px-2 sm:px-4 mb-2 relative">
           <div
-            onClick={() => setIsAvatarModalOpen(true)}
-            className="w-20 h-20 sm:w-24 sm:h-24 rounded-[18px] overflow-hidden border-2 border-white shadow-lg dark:shadow-2xl flex-shrink-0 relative -mt-10 sm:-mt-12 z-30 bg-zinc-100 dark:bg-black cursor-pointer group transform-gpu transition-all duration-300 ease-out hover:-rotate-3 hover:scale-105"
-            title="Click to view photo"
+            className="w-20 h-20 sm:w-24 sm:h-24 rounded-[18px] overflow-hidden border-2 border-white shadow-lg dark:shadow-2xl flex-shrink-0 relative -mt-10 sm:-mt-12 z-30 bg-zinc-100 dark:bg-black"
           >
             <img
               src="/assets/hero-portrait.webp"
@@ -106,11 +97,11 @@ export default function HeroSection() {
                     target={item.id === 'email' ? undefined : '_blank'}
                     rel={item.id === 'email' ? undefined : 'noopener noreferrer'}
                     aria-label={item.ariaLabel}
-                    className="text-zinc-600 hover:text-zinc-950 dark:text-gray-300 dark:hover:text-white transition-colors"
+                    className="touch justify-center text-zinc-600 hover:text-zinc-950 dark:text-gray-300 dark:hover:text-white transition-colors"
                   >
                     <SocialIcon id={item.id} />
                   </a>
-                  <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 scale-95 group-hover:scale-100 transition-all duration-200 pointer-events-none z-30">
+                  <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 scale-95 group-hover:scale-100 transition-all duration-200 pointer-events-none z-30 [@media(hover:none)]:hidden">
                     <div className="bg-[#262626] text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-xl whitespace-nowrap relative">
                       {item.label}
                       <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[#262626]" />
@@ -134,50 +125,6 @@ export default function HeroSection() {
         </BlurFade>
       </div>
 
-      <AnimatePresence>
-        {isAvatarModalOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setIsAvatarModalOpen(false)}
-            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer"
-          >
-            <motion.div
-              initial={{ scale: 0.85, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.85, opacity: 0 }}
-              transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-              onClick={(e) => e.stopPropagation()}
-              className="border border-hair keep-dark relative max-w-md w-full bg-[#222222] rounded-3xl overflow-hidden shadow-2xl cursor-default"
-            >
-              <button
-                type="button"
-                aria-label="Close avatar preview"
-                onClick={() => setIsAvatarModalOpen(false)}
-                className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-white/20 transition-all cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-
-              <div className="w-full max-h-[65vh] overflow-hidden flex items-center justify-center bg-black p-2">
-                <img
-                  src="/assets/hero-portrait.webp"
-                  alt="Sayan Ghosh Full"
-                  className="max-h-[60vh] sm:max-h-[65vh] w-auto object-contain rounded-2xl"
-                />
-              </div>
-
-              <div className="border-t border-hair p-4 bg-[#1a1a1a] flex items-center justify-between text-white">
-                <div>
-                  <h3 className="font-bold text-base font-hero">Sayan Ghosh</h3>
-                  <p className="text-xs text-gray-400 font-sans">Software Engineer & Full-Stack Developer</p>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }

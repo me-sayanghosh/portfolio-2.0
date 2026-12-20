@@ -16,7 +16,7 @@ export default function BlogsPage() {
 
   const chips = all ? TAGS : TAGS.slice(0, TOP);
   const chip = (on: boolean) =>
-    `rounded-full px-3 py-1 text-xs font-medium transition active:scale-95 ${on ? 'bg-accent/10 text-ink' : 'bg-card text-muted hover:text-ink'}`;
+    `touch rounded-full px-3 py-1 text-xs font-medium transition active:scale-95 ${on ? 'bg-accent/10 text-ink' : 'bg-card text-muted hover:text-ink'}`;
 
   return (
     <PageShell crumb="Blog" title="Blog" description="Posts about Python, AI workflows and web systems.">

@@ -75,12 +75,12 @@ export default function GalleryPage() {
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 350, damping: 28 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl max-h-[88vh] rounded-2xl overflow-hidden shadow-2xl bg-black/40 flex items-center justify-center"
+              className="relative max-w-4xl max-h-[88dvh] rounded-2xl overflow-hidden shadow-2xl bg-black/40 flex items-center justify-center"
             >
               <img
                 src={selectedItem.img}
                 alt={selectedItem.title || 'Gallery view'}
-                className="max-h-[85vh] max-w-full w-auto h-auto object-contain rounded-2xl select-none"
+                className="max-h-[85dvh] max-w-full w-auto h-auto object-contain rounded-2xl select-none"
               />
             </motion.div>
           </motion.div>

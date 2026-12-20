@@ -6,7 +6,7 @@ import { SOCIAL_LINKS } from '../../../lib/constants';
 import { useCopyToClipboard } from '../../../lib/useCopyToClipboard';
 
 const FEED = `${BASE_URL}/feed.xml`;
-const BUTTON = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#222222] text-xs text-gray-300 cursor-pointer';
+const BUTTON = 'touch inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#222222] text-xs text-gray-300 cursor-pointer';
 
 export default function SubscribeBox() {
   const { copiedKey, copy } = useCopyToClipboard();

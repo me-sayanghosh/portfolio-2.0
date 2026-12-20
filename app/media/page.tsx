@@ -43,7 +43,7 @@ export default function MediaRoute() {
         {[
           ['Profile photo (JPG)', '/assets/sayan-avatar.jpg'],
           ['Icon (PNG, 512×512)', '/icons/icon-512x512.png'],
-          ['Share image', '/opengraph-image'],
+          ['Share image', '/og/home.jpg'],
           ['Resume', RESUME_URL],
           ['Machine-readable profile', '/knowledge.json'],
         ].map(([label, href]) => (

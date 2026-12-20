@@ -41,7 +41,7 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
         accentCurrent
       />
 
-      <div className="flex items-center space-x-3.5 mb-8">
+      <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-3.5 mb-8">
         <Link
           href="/projects"
           className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-300 hover:text-white hover:bg-white/10 transition-all shrink-0 active:scale-95 cursor-pointer"
@@ -63,7 +63,7 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
           )}
         </div>
 
-        <div className="flex flex-col justify-center">
+        <div className="flex min-w-0 basis-full flex-col justify-center sm:flex-1 sm:basis-0">
           <div className="flex items-center space-x-3 flex-wrap gap-y-1">
             <h1 className="font-display text-2xl sm:text-3xl text-white tracking-tight">
               {project.title}

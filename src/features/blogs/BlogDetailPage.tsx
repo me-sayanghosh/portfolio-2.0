@@ -106,7 +106,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
             <button
               type="button"
               onClick={() => typeof window !== 'undefined' && copy(window.location.href, 'link')}
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#1b1b1b] active:scale-95 text-gray-300 hover:text-white text-xs sm:text-sm font-medium transition-all cursor-pointer shadow-sm"
+              className="touch inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#1b1b1b] active:scale-95 text-gray-300 hover:text-white text-xs sm:text-sm font-medium transition-all cursor-pointer shadow-sm"
             >
               {copiedKey === 'link' ? (
                 <>

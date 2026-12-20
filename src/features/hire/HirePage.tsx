@@ -4,7 +4,9 @@ import Link from 'next/link';
 import { ExternalLink, FileText, Github, Linkedin, Mail } from 'lucide-react';
 import ShareActions from './components/ShareActions';
 import { experiencesData } from '../experience/data/experiencesData';
-import { projectsData } from '../projects/data/projectsData';
+import { featuredProjects, projectsData } from '../projects/data/projectsData';
+import { blogsData } from '../blogs/data/blogsData';
+import BlogFeedList from '../blogs/components/BlogFeedList';
 import { ContactAndSignature } from '../contact';
 import { SKILL_GROUPS } from '../../lib/data/skills';
 import { ACHIEVEMENTS } from '../../lib/data/achievements';
@@ -14,11 +16,12 @@ import { ViewAllLink } from '../../components/ui/view-all-link';
 import { renderFormattedText } from '../../lib/formatText';
 import { CONTACT_EMAIL, RESUME_URL, SOCIAL_LINKS } from '../../lib/constants';
 
-const JOB_IDS = ['realai', 'phicsit', 'sewakunj', 'freelance'];
-const PROJECT_IDS = ['droptalk', 'hoopit', 'prepdost', 'codereviewer-ai'];
+const MORE_PROJECT_IDS = ['hoopit', 'prepdost', 'codereviewer-ai'];
 
-const jobs = experiencesData.filter((job) => JOB_IDS.includes(job.id));
-const projects = projectsData.filter((project) => PROJECT_IDS.includes(project.id));
+const jobs = experiencesData.filter((job) => job.category !== 'community');
+const community = experiencesData.filter((job) => job.category === 'community');
+const projects = [...featuredProjects, ...MORE_PROJECT_IDS.map((id) => projectsData.find((p) => p.id === id)!)];
+const posts = blogsData.slice(0, 3);
 const currentJob = jobs[0];
 
 const FACTS = [
@@ -54,14 +57,7 @@ export default function HirePage() {
       <BlurFade delay={BLUR_FADE_DELAY}>
         <header className="flex flex-col items-center text-center pt-6 pb-4">
           <div className="w-28 h-28 rounded-full overflow-hidden shadow-lg mb-4">
-            {/* The photo is a full-length shot, so zoom in on the face. */}
-            <img
-              src="/assets/profile-avatar.webp"
-              alt="Sayan Ghosh"
-              width={112}
-              height={149}
-              className="w-full h-full object-cover scale-[2.1] origin-[42%_38%]"
-            />
+            <img src="/assets/hero-portrait.webp" alt="Sayan Ghosh" width={112} height={112} className="w-full h-full object-cover" />
           </div>
           <h1 className="dot font-display text-3xl sm:text-5xl text-white tracking-tight">
             Hire Sayan Ghosh
@@ -105,7 +101,7 @@ export default function HirePage() {
           I&apos;m a full-stack developer working as an {currentJob.title} at {currentJob.company}, where I build
           AI-enabled applications, backend APIs and data-processing pipelines for agriculture and industrial
           automation. I&apos;ve also interned at PHICSIT InfoTech and Sewakunj Technologies, and I build web apps for
-          freelance clients.
+          freelance clients. My own projects include {featuredProjects.map((p) => p.title).join(', ')}.
         </p>
       </Section>
 
@@ -145,32 +141,43 @@ export default function HirePage() {
       <Section title="Selected projects" delay={5}>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {projects.map((project) => (
-            <div key={project.id} className="border border-hair flex flex-col p-4 rounded-2xl bg-[#181818]/90">
-              <h3 className="text-base font-bold text-white tracking-tight">
-                <Link href={`/projects/${project.id}`} className="hover:underline underline-offset-4">
-                  {project.title}
-                </Link>
-              </h3>
-              <p className="mt-1.5 text-xs sm:text-sm text-gray-400 leading-relaxed">{project.subtitle}</p>
-              <p className="mt-2 text-xs text-gray-400">{project.tags.slice(0, 4).join(' · ')}</p>
-              {project.live && (
-                <a
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${project.title} live site`}
-                  className="mt-auto pt-3 inline-flex items-center gap-1.5 self-start text-xs font-semibold text-gray-200 hover:underline underline-offset-4"
-                >
-                  Live site <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              )}
+            <div key={project.id} className="border border-hair flex flex-col p-2 rounded-2xl bg-[#181818]/90">
+              <Link href={`/projects/${project.id}`} tabIndex={-1} aria-hidden="true" className="block aspect-video overflow-hidden rounded-lg bg-hover">
+                <img src={project.bannerImg} alt="" loading="lazy" className="h-full w-full object-cover" />
+              </Link>
+              <div className="flex flex-1 flex-col px-2 pt-3 pb-1">
+                <h3 className="text-base font-bold text-white tracking-tight">
+                  <Link href={`/projects/${project.id}`} className="hover:underline underline-offset-4">
+                    {project.title}
+                  </Link>
+                </h3>
+                <p className="mt-1.5 text-xs sm:text-sm text-gray-400 leading-relaxed">{project.subtitle}</p>
+                <p className="mt-2 text-xs text-gray-400">{project.tags.slice(0, 4).join(' · ')}</p>
+                <div className="mt-auto flex gap-4 pt-3 text-xs font-semibold text-gray-200">
+                  {project.live && (
+                    <a href={project.live} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} live site`} className="touch inline-flex items-center gap-1.5 hover:underline underline-offset-4">
+                      Live site <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                  {project.github && (
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} on GitHub`} className="touch inline-flex items-center gap-1.5 hover:underline underline-offset-4">
+                      GitHub <Github className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
+              </div>
             </div>
           ))}
         </div>
         <ViewAllLink href="/projects" label="View All Projects" />
       </Section>
 
-      <Section title="Skills" delay={6}>
+      <Section title="Writing" delay={6}>
+        <BlogFeedList items={posts} headingLevel="h3" delayStepIndex={6} className="" />
+        <ViewAllLink href="/blogs" label="View All Posts" />
+      </Section>
+
+      <Section title="Skills" delay={7}>
         <dl className="space-y-4">
           {SKILL_GROUPS.map((skill) => (
             <div key={skill.id} className="flex flex-col sm:flex-row gap-2 sm:gap-4">
@@ -190,7 +197,7 @@ export default function HirePage() {
         </dl>
       </Section>
 
-      <Section title="Wins" delay={7}>
+      <Section title="Wins and community" delay={8}>
         <ul className="space-y-4">
           {ACHIEVEMENTS.map((win) => (
             <li key={win.id}>
@@ -198,10 +205,16 @@ export default function HirePage() {
               <p className="text-xs sm:text-sm text-gray-400">{win.event}</p>
             </li>
           ))}
+          {community.map((role) => (
+            <li key={role.id}>
+              <h3 className="text-base font-bold text-white tracking-tight">{role.title}</h3>
+              <p className="text-xs sm:text-sm text-gray-400">{role.company} · {role.dates}</p>
+            </li>
+          ))}
         </ul>
       </Section>
 
-      <Section title="Let's talk" delay={8}>
+      <Section title="Let's talk" delay={9}>
         <p className="text-sm sm:text-base text-gray-300">
           Send me the role or project and a bit about your team.
         </p>

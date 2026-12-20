@@ -10,13 +10,6 @@ export const metadata: Metadata = createPageMetadata({
     'Official portfolio of Sayan Ghosh — Full-Stack Developer, AI Engineer, and Open-Source Builder based in Kalyani, West Bengal.',
   ogDescription:
     'Full-stack developer and AI engineer building web apps, APIs, and distributed systems in Kalyani, India.',
-  image: {
-    url: '/opengraph-image',
-    width: 1200,
-    height: 630,
-    alt: 'Sayan Ghosh - Full-Stack Developer & AI Engineer',
-    type: 'image/png',
-  },
 });
 
 export default function HomeRoute() {

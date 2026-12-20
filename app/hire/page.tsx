@@ -11,13 +11,6 @@ export const metadata: Metadata = createPageMetadata({
   description,
   path: '/hire',
   ogType: 'profile',
-  image: {
-    url: '/hire/opengraph-image',
-    width: 1200,
-    height: 630,
-    alt: 'Hire Sayan Ghosh, full-stack developer',
-    type: 'image/png',
-  },
 });
 
 export default function HireRoute() {
