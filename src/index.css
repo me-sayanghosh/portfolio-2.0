@@ -255,6 +255,11 @@ html.lenis, html.lenis body {
   .tile { @apply relative isolate overflow-hidden rounded-xl border border-hair bg-card/70 transition duration-300 hover:bg-hover/70; }
   .prose-link { @apply font-semibold text-ink underline decoration-muted decoration-dashed decoration-1 underline-offset-4 hover:decoration-accent hover:decoration-solid; }
   .kicker { @apply font-mono text-xs uppercase tracking-[0.16em] text-muted; }
+  /* Fingers need bigger targets than a mouse; inputs under 16px make phones zoom in */
+  @media (pointer: coarse) {
+    .touch { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; }
+    input, textarea, select { font-size: 16px !important; }
+  }
 }
 
 /* Pointer spotlight on cards; --mx and --my are set by Shell */

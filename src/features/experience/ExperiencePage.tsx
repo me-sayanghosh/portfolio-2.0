@@ -52,7 +52,7 @@ export default function ExperiencePage() {
             type="button"
             aria-pressed={filter === f.id}
             onClick={() => setFilter(f.id)}
-            className={`px-3 py-1 rounded-full text-xs cursor-pointer ${filter === f.id ? 'bg-accent/20 text-white' : 'bg-[#222222] text-gray-400'}`}
+            className={`touch px-3 py-1 rounded-full text-xs cursor-pointer ${filter === f.id ? 'bg-accent/20 text-white' : 'bg-[#222222] text-gray-400'}`}
           >
             {f.label} · {experiencesData.filter((exp) => f.id === 'all' || exp.category === f.id).length}
           </button>
@@ -83,8 +83,8 @@ export default function ExperiencePage() {
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <h2 className="text-sm sm:text-base font-bold text-white tracking-tight truncate group-hover:text-accent transition-colors">
-                        {exp.title} <span className="text-gray-400 font-normal">· {exp.company}</span>
+                      <h2 className="text-sm sm:text-base font-bold text-white tracking-tight sm:truncate group-hover:text-accent transition-colors">
+                        {exp.title} <span className="block sm:inline text-gray-400 font-normal"><span className="hidden sm:inline">· </span>{exp.company}</span>
                       </h2>
                       <p className="text-xs sm:text-sm text-gray-400 font-sans mt-0.5 truncate">
                         {exp.location}

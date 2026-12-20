@@ -21,7 +21,7 @@ export default function HeroSection() {
             <span>Open for new projects</span>
           </span>
 
-          <div className="absolute right-0 top-0 bottom-0 w-[200px] sm:w-[270px] pointer-events-none overflow-hidden rounded-r-2xl flex items-center justify-end opacity-90 sm:opacity-100">
+          <div className="absolute right-0 top-0 bottom-0 w-[150px] min-[360px]:w-[200px] sm:w-[270px] pointer-events-none overflow-hidden rounded-r-2xl flex items-center justify-end opacity-90 sm:opacity-100">
             <img
               src="/assets/Cat.webp"
               alt="Grumpy Cat"
@@ -34,7 +34,7 @@ export default function HeroSection() {
 
           <p
             role="doc-subtitle"
-            className="font-hero font-bold text-3xl sm:text-[40px] text-zinc-950 dark:text-white text-center z-10 mr-14 sm:mr-0 px-4 leading-tight sm:leading-[48px] tracking-[-1.6px]"
+            className="font-hero font-bold text-2xl min-[360px]:text-3xl sm:text-[40px] text-zinc-950 dark:text-white text-center z-10 mr-14 sm:mr-0 px-4 leading-tight sm:leading-[48px] tracking-[-1.6px]"
           >
             Finally found me!!
           </p>
@@ -97,11 +97,11 @@ export default function HeroSection() {
                     target={item.id === 'email' ? undefined : '_blank'}
                     rel={item.id === 'email' ? undefined : 'noopener noreferrer'}
                     aria-label={item.ariaLabel}
-                    className="text-zinc-600 hover:text-zinc-950 dark:text-gray-300 dark:hover:text-white transition-colors"
+                    className="touch justify-center text-zinc-600 hover:text-zinc-950 dark:text-gray-300 dark:hover:text-white transition-colors"
                   >
                     <SocialIcon id={item.id} />
                   </a>
-                  <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 scale-95 group-hover:scale-100 transition-all duration-200 pointer-events-none z-30">
+                  <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 scale-95 group-hover:scale-100 transition-all duration-200 pointer-events-none z-30 [@media(hover:none)]:hidden">
                     <div className="bg-[#262626] text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-xl whitespace-nowrap relative">
                       {item.label}
                       <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[#262626]" />

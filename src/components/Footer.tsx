@@ -136,8 +136,8 @@ export default function Footer() {
       <div className="mx-auto max-w-3xl px-4 pb-6 pt-8 sm:px-6">
         <Player />
 
-        <div className="border-t border-hair mt-8 grid grid-cols-3 gap-x-4 gap-y-7 pt-8 sm:grid-cols-5 sm:gap-x-6">
-          <div className="col-span-3 sm:col-span-2">
+        <div className="border-t border-hair mt-8 grid grid-cols-2 gap-x-4 gap-y-7 pt-8 min-[360px]:grid-cols-3 sm:grid-cols-5 sm:gap-x-6">
+          <div className="col-span-2 min-[360px]:col-span-3 sm:col-span-2">
             <Link href="/about" className="flex w-fit items-center gap-3">
               <img src="/assets/profile-avatar.webp" alt="" width={44} height={44} loading="lazy" className="h-11 w-11 rounded-xl object-cover object-[center_15%]" />
               <span>
@@ -154,7 +154,7 @@ export default function Footer() {
                     rel={link.id === 'email' ? undefined : 'noopener noreferrer'}
                     aria-label={link.ariaLabel}
                     title={link.label}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg text-muted transition hover:bg-hover hover:text-ink"
+                    className="touch flex h-8 w-8 items-center justify-center rounded-lg text-muted transition hover:bg-hover hover:text-ink"
                   >
                     <SocialIcon id={link.id} className="h-4 w-4" />
                   </a>
@@ -169,7 +169,7 @@ export default function Footer() {
               <ul className="space-y-1">
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="link-draw inline-block py-0.5 text-sm text-muted hover:text-ink">
+                    <Link href={link.href} className="link-draw inline-block py-0.5 [@media(pointer:coarse)]:py-2.5 text-sm text-muted hover:text-ink">
                       {link.label}
                     </Link>
                   </li>
@@ -183,7 +183,7 @@ export default function Footer() {
           <p>© 2026 {PROFILE.name}. Built with Coffee.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <LocalTime />
-            <a href={PROFILE.previousPortfolio} target="_blank" rel="noopener noreferrer" className="py-1 hover:text-ink">Previous portfolio</a>
+            <a href={PROFILE.previousPortfolio} target="_blank" rel="noopener noreferrer" className="touch py-1 hover:text-ink">Previous portfolio</a>
             {PROFILE.supportUrl && (
               <a href={PROFILE.supportUrl} target="_blank" rel="noopener noreferrer" className="py-1 hover:text-ink">❤ Support me</a>
             )}

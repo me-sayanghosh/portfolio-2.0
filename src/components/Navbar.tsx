@@ -107,13 +107,13 @@ export default function Navbar() {
       </header>
 
       <header className={`sticky top-0 z-50 h-14 transition-colors md:hidden ${scrolled ? 'bg-transparent' : 'bg-panel'}`}>
-        <div className={`mx-auto flex items-center justify-between border bg-outer px-1.5 transition-[width,translate,transform,padding,border-radius] ${MORPH} ${scrolled ? 'translate-y-2 w-36 rounded-2xl border-hair py-1 shadow-xl shadow-black/30' : 'translate-y-0 w-[calc(100%-3rem)] rounded-b-[22px] border-transparent py-1.5'}`}>
+        <div className={`mx-auto flex items-center justify-between border bg-outer px-1.5 transition-[width,translate,transform,padding,border-radius] ${MORPH} ${scrolled ? 'translate-y-2 w-40 rounded-2xl border-hair py-1 shadow-xl shadow-black/30' : 'translate-y-0 w-[calc(100%-3rem)] rounded-b-[22px] border-transparent py-1.5'}`}>
           <Link href="/" aria-label="Home" className={`flex h-10 w-10 items-center justify-center rounded-xl ${pathname === '/' ? 'bg-hover text-ink' : 'text-muted'}`}>
             <House className="h-4 w-4" />
           </Link>
           <div className="flex items-center gap-1">
             <ThemeToggle />
-            <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} className="flex h-10 w-10 items-center justify-center rounded-xl text-ink active:scale-90">
+            <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} className="flex h-11 w-11 items-center justify-center rounded-xl text-ink active:scale-90">
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
@@ -121,11 +121,12 @@ export default function Navbar() {
         <AnimatePresence>
           {open && (
             <motion.ul
+              data-lenis-prevent
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.18 }}
-              className="border border-hair absolute inset-x-2.5 mt-2 rounded-2xl bg-outer p-2 shadow-xl"
+              className="border border-hair absolute inset-x-2.5 mt-2 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-2xl bg-outer p-2 shadow-xl"
             >
               {NAV_ITEMS.map(({ label, path, icon: Icon }) => (
                 <li key={path}>

@@ -155,12 +155,12 @@ export default function HirePage() {
                 <p className="mt-2 text-xs text-gray-400">{project.tags.slice(0, 4).join(' · ')}</p>
                 <div className="mt-auto flex gap-4 pt-3 text-xs font-semibold text-gray-200">
                   {project.live && (
-                    <a href={project.live} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} live site`} className="inline-flex items-center gap-1.5 hover:underline underline-offset-4">
+                    <a href={project.live} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} live site`} className="touch inline-flex items-center gap-1.5 hover:underline underline-offset-4">
                       Live site <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   )}
                   {project.github && (
-                    <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} on GitHub`} className="inline-flex items-center gap-1.5 hover:underline underline-offset-4">
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} on GitHub`} className="touch inline-flex items-center gap-1.5 hover:underline underline-offset-4">
                       GitHub <Github className="w-3.5 h-3.5" />
                     </a>
                   )}
