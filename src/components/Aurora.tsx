@@ -27,13 +27,13 @@ float bank(vec2 p, vec2 centre, vec2 size) { return exp(-2.2 * dot((p - centre) 
 
 void main() {
   vec2 warp = vec2(fbm(v * 2.4 + vec2(t * 0.55, t * 0.12)), fbm(v * 2.4 + vec2(5.2, -t * 0.45))) - 0.5;
-  vec2 p = v + warp * 0.85;
-  float a = bank(p, vec2(0.18 + 0.24 * sin(t * 0.8), 0.10), vec2(0.42, 0.56));
-  float b = bank(p, vec2(0.52 + 0.34 * sin(t * 0.6 + 2.0), 0.02 + 0.12 * sin(t * 0.9)), vec2(0.30, 0.48));
-  float c = bank(p, vec2(0.84 + 0.22 * sin(t * 0.95 + 4.0), 0.14), vec2(0.40, 0.60));
+  vec2 p = v + warp * 0.6;
+  float a = bank(p, vec2(0.18 + 0.24 * sin(t * 0.8), 0.10), vec2(0.52, 0.6));
+  float b = bank(p, vec2(0.52 + 0.34 * sin(t * 0.6 + 2.0), 0.02 + 0.12 * sin(t * 0.9)), vec2(0.42, 0.52));
+  float c = bank(p, vec2(0.84 + 0.22 * sin(t * 0.95 + 4.0), 0.14), vec2(0.5, 0.64));
   float total = a + b + c + 0.0001;
   vec3 colour = (left * a + middle * b + right * c) / total;
-  float alpha = clamp(total, 0.0, 1.0) * (1.0 - smoothstep(0.1, 0.82, v.y + warp.y * 0.5));
+  float alpha = clamp(total, 0.0, 1.0) * (1.0 - smoothstep(0.02, 0.6, v.y + warp.y * 0.4)) * 0.92;
   alpha += (hash(v * 640.0) - 0.5) * 0.025 * alpha;
   gl_FragColor = vec4(colour * alpha, alpha);
 }
@@ -79,7 +79,7 @@ export default function Aurora() {
     const paint = (now: number) => {
       const palette = PALETTE[document.documentElement.classList.contains('dark') ? 'dark' : 'light'];
       colours.forEach((at, i) => gl.uniform3fv(at, palette[i]));
-      gl.uniform1f(time, now / 1000);
+      gl.uniform1f(time, (now / 1000) * 0.7);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     // Thirty frames a second is plenty for something this soft
