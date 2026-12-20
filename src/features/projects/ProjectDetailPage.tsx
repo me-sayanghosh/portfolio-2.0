@@ -65,7 +65,7 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
 
         <div className="flex flex-col justify-center">
           <div className="flex items-center space-x-3 flex-wrap gap-y-1">
-            <h1 className="font-bricolage text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            <h1 className="font-display text-2xl sm:text-3xl text-white tracking-tight">
               {project.title}
             </h1>
             <span className="px-3 py-0.5 rounded-full border border-white/20 text-xs text-gray-300 bg-white/5 font-medium">
@@ -122,7 +122,7 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
 
         {project.setupGuide && project.setupGuide.length > 0 && (
           <div className="space-y-3">
-            <h2 className="font-bricolage text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            <h2 className="font-display text-2xl sm:text-3xl text-white tracking-tight">
               Installation
             </h2>
 
@@ -133,7 +133,7 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
                 <button
                   type="button"
                   onClick={handleCopyCode}
-                  className="border border-white/10 rounded-lg p-1.5 px-2.5 flex items-center space-x-1 bg-white/5 text-gray-400 hover:text-amber-400 transition-colors cursor-pointer"
+                  className="border border-white/10 rounded-lg p-1.5 px-2.5 flex items-center space-x-1 bg-white/5 text-gray-400 hover:text-accent transition-colors cursor-pointer"
                   title="Copy setup commands"
                   aria-label="Copy setup commands"
                 >
@@ -158,9 +158,8 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
 
         {project.features && project.features.length > 0 && (
           <div className="space-y-4">
-            <h2 className="font-bricolage text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-center space-x-1">
+            <h2 className="dot font-display text-2xl sm:text-3xl text-white tracking-tight flex items-center space-x-1">
               <span>Features</span>
-              <span className="text-amber-500">.</span>
             </h2>
             <ul className="space-y-3 font-sans">
               {project.features.map((feature, i) => {
@@ -168,7 +167,7 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
 
                 return (
                   <li key={i} className="flex items-start space-x-3 text-sm sm:text-base text-gray-300 leading-relaxed">
-                    <span className="text-amber-400 text-base mt-0.5 select-none">•</span>
+                    <span className="text-accent text-base mt-0.5 select-none">•</span>
                     <span>
                       {titleEnd > 0 && (
                         <strong className="text-white font-semibold">{feature.slice(0, titleEnd)}</strong>
@@ -184,14 +183,13 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
 
         {project.architecture && project.architecture.length > 0 && (
           <div className="space-y-4">
-            <h2 className="font-bricolage text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-center space-x-1">
+            <h2 className="dot font-display text-2xl sm:text-3xl text-white tracking-tight flex items-center space-x-1">
               <span>System Architecture</span>
-              <span className="text-amber-500">.</span>
             </h2>
             <ul className="space-y-3 font-sans">
               {project.architecture.map((arch, i) => (
                 <li key={i} className="flex items-start space-x-3 text-sm sm:text-base text-gray-300 leading-relaxed">
-                  <span className="text-amber-400 text-base mt-0.5 select-none">•</span>
+                  <span className="text-accent text-base mt-0.5 select-none">•</span>
                   <span>
                     <strong className="text-white font-semibold">{arch.name}:</strong> {arch.tech}
                   </span>
@@ -203,9 +201,8 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
 
         {project.apiEndpoints && project.apiEndpoints.length > 0 && (
           <div className="space-y-4">
-            <h2 className="font-bricolage text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-center space-x-1">
+            <h2 className="dot font-display text-2xl sm:text-3xl text-white tracking-tight flex items-center space-x-1">
               <span>API Reference</span>
-              <span className="text-amber-500">.</span>
             </h2>
             <div className="overflow-x-auto border-t border-b border-white/10 py-2">
               <table className="w-full text-left text-xs sm:text-sm font-sans border-collapse min-w-[550px]">
@@ -221,13 +218,13 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
                     <tr key={i} className="hover:bg-white/5 transition-colors">
                       <td className="py-3 pr-4">
                         <span
-                          className={`px-2.5 py-1 rounded text-[11px] font-bold ${
+                          className={`px-2.5 py-1 rounded text-xs font-bold ${
                             api.method === 'GET'
                               ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
                               : api.method === 'POST'
                               ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30'
                               : api.method === 'PUT'
-                              ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
+                              ? 'bg-accent/20 text-accent border border-accent/30'
                               : 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
                           }`}
                         >
@@ -246,9 +243,8 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
 
         {project.tags && (
           <div className="space-y-4">
-            <h2 className="font-bricolage text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-center space-x-1">
+            <h2 className="dot font-display text-2xl sm:text-3xl text-white tracking-tight flex items-center space-x-1">
               <span>Technologies & Tools</span>
-              <span className="text-amber-500">.</span>
             </h2>
             <div className="flex flex-wrap gap-2 sm:gap-2.5">
               {project.tags.map((tech, i) => (

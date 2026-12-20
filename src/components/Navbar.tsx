@@ -1,335 +1,137 @@
 'use client';
 
-import { useState, useEffect, useRef } from "react";
-import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import { usePathname } from "next/navigation";
-import { useTheme } from "next-themes";
-import {
-  House,
-  CircleUser,
-  Monitor,
-  Briefcase,
-  Users,
-  BookOpen,
-  Moon,
-  Sun,
-  Menu,
-  Handshake,
-} from "lucide-react";
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useTheme } from 'next-themes';
+import { flushSync } from 'react-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { BookOpen, Briefcase, CircleUser, House, Menu, Monitor, Moon, Sun, Users, X } from 'lucide-react';
+import { isBarePage } from './Shell';
 
 const NAV_ITEMS = [
-  { id: "home", label: "Home", path: "/", icon: House, iconOnly: true },
-  { id: "about", label: "About", path: "/about", icon: CircleUser },
-  { id: "projects", label: "Projects", path: "/projects", icon: Monitor },
-  { id: "experience", label: "Experience", path: "/experience", icon: Briefcase },
-  { id: "blogs", label: "Blogs", path: "/blogs", icon: BookOpen },
-  { id: "guestbook", label: "Guestbook", path: "/guestbook", icon: Users },
-  { id: "hire", label: "Hire me", path: "/hire", icon: Handshake },
+  { label: 'Home', path: '/', icon: House },
+  { label: 'About', path: '/about', icon: CircleUser },
+  { label: 'Projects', path: '/projects', icon: Monitor },
+  { label: 'Experience', path: '/experience', icon: Briefcase },
+  { label: 'Guestbook', path: '/guestbook', icon: Users },
+  { label: 'Blog', path: '/blogs', icon: BookOpen },
 ];
 
-function SpotlightGlow({
-  isDark,
-  coneSpread = "75%",
-  lampWidthClass = "w-11",
-  showAmbient = false,
-  flareWidthClass,
-}: {
-  isDark: boolean;
-  coneSpread?: string;
-  lampWidthClass?: string;
-  showAmbient?: boolean;
-  flareWidthClass?: string;
-}) {
+function ThemeToggle() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const isDark = !mounted || resolvedTheme === 'dark';
+
+  const toggle = (e: React.MouseEvent) => {
+    const next = isDark ? 'light' : 'dark';
+    const root = document.documentElement;
+    root.style.setProperty('--tx', `${e.clientX}px`);
+    root.style.setProperty('--ty', `${e.clientY}px`);
+    const apply = () => {
+      root.classList.toggle('dark', next === 'dark');
+      flushSync(() => setTheme(next));
+    };
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!still && 'startViewTransition' in document) document.startViewTransition(apply);
+    else apply();
+  };
+
+  const Icon = isDark ? Moon : Sun;
   return (
-    <>
-      <div
-        className="absolute inset-0 pointer-events-none z-10"
-        style={{
-          background: isDark
-            ? `radial-gradient(ellipse ${coneSpread} 85% at 50% 0%, rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0.28) 35%, rgba(255, 255, 255, 0.08) 65%, transparent 85%)`
-            : `radial-gradient(ellipse ${coneSpread} 85% at 50% 0%, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.03) 35%, transparent 70%)`,
-        }}
-      />
-      {showAmbient && isDark && (
-        <div
-          className="absolute inset-0 pointer-events-none z-0"
-          style={{
-            background: "radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.15) 0%, transparent 70%)",
-          }}
-        />
-      )}
-      {flareWidthClass && (
-        <div
-          className={`absolute top-0 left-1/2 -translate-x-1/2 ${flareWidthClass} h-[8px] pointer-events-none z-10 transition-all duration-200`}
-          style={{
-            background: isDark
-              ? "radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 75%)"
-              : "radial-gradient(ellipse at 50% 0%, rgba(0, 0, 0, 0.15) 0%, transparent 75%)",
-          }}
-        />
-      )}
-      <div
-        className={`absolute top-0 left-1/2 -translate-x-1/2 ${lampWidthClass} h-[2px] rounded-full z-20 transition-all duration-200 ${
-          isDark
-            ? "bg-white shadow-[0_0_6px_1px_rgba(255,255,255,0.95),0_0_12px_2px_rgba(255,255,255,0.45)]"
-            : "bg-zinc-800 shadow-[0_0_4px_1px_rgba(0,0,0,0.25)]"
-        }`}
-      />
-    </>
+    <button type="button" onClick={toggle} aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`} className="flex h-10 w-10 items-center justify-center rounded-xl text-ink transition hover:bg-hover active:scale-90">
+      <Icon className="h-4 w-4" />
+    </button>
   );
 }
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { setTheme, resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  const navContainerRef = useRef<HTMLDivElement>(null);
-  const [spotlight, setSpotlight] = useState<{ left: number; width: number; isIconOnly: boolean } | null>(null);
+  const [open, setOpen] = useState(false);
+  const [hovered, setHovered] = useState<string | null>(null);
+  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
-    setMounted(true);
-    const activeEl = navContainerRef.current?.querySelector<HTMLElement>('[data-active="true"]');
-    if (activeEl) {
-      setSpotlight({
-        left: activeEl.offsetLeft,
-        width: activeEl.offsetWidth,
-        isIconOnly: activeEl.offsetWidth <= 44,
-      });
-    }
-  }, [pathname]);
+    if (!open) return;
+    const close = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, [open]);
 
-  const isDark = mounted ? resolvedTheme === "dark" : true;
+  if (isBarePage(pathname)) return null;
 
-  const toggleTheme = () => {
-    setTheme(isDark ? "light" : "dark");
-  };
-
-  if (
-    pathname.startsWith("/gallery") ||
-    (pathname.startsWith("/projects/") && pathname !== "/projects")
-  ) {
-    return null;
-  }
-
-  const isItemActive = (path: string) => {
-    if (path === "/") return pathname === "/";
-    return pathname.startsWith(path);
-  };
-
-  const handleNavClick = (el?: HTMLElement) => {
-    if (el) {
-      setSpotlight({
-        left: el.offsetLeft,
-        width: el.offsetWidth,
-        isIconOnly: el.offsetWidth <= 44,
-      });
-    }
-    setIsMobileMenuOpen(false);
-  };
+  const isActive = (path: string) => (path === '/' ? pathname === '/' : pathname.startsWith(path));
 
   return (
     <>
-      <nav aria-label="Main Navigation" className="hidden md:flex fixed top-5 left-1/2 -translate-x-1/2 z-50 w-full max-w-4xl px-4 sm:px-6">
-        <div className="w-full h-[52px] border border-zinc-200/90 dark:border-white/10 rounded-2xl p-1.5 flex flex-row items-center justify-between bg-white/85 dark:bg-[#121212]/95 backdrop-blur-2xl shadow-[0_8px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.8)] relative transition-colors duration-200">
-          <div ref={navContainerRef} className="flex items-center gap-0.5 lg:gap-1 relative">
-            {mounted && spotlight && (
-              <motion.div
-                initial={false}
-                animate={{
-                  x: spotlight.left,
-                  width: spotlight.width,
-                  opacity: 1,
-                }}
-                transition={{
-                  type: "spring",
-                  stiffness: 380,
-                  damping: 30,
-                  mass: 0.8,
-                }}
-                className="absolute top-0 h-[38px] rounded-xl border border-zinc-300 dark:border-white/20 bg-zinc-100 dark:bg-[#1e1e22] overflow-hidden pointer-events-none z-0 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.9),0_2px_6px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25),0_2px_8px_rgba(0,0,0,0.5)] transition-colors duration-200"
-              >
-                <SpotlightGlow
-                  isDark={isDark}
-                  showAmbient
-                  flareWidthClass={spotlight.isIconOnly ? "w-7" : "w-14"}
-                  lampWidthClass={spotlight.isIconOnly ? "w-[22px]" : "w-11"}
-                />
-              </motion.div>
-            )}
-
-            {NAV_ITEMS.map((item) => {
-              const active = isItemActive(item.path);
-              const Icon = item.icon;
-
+      {/* Stays joined to the frame at every scroll position, so nothing shows through or around it */}
+      <header className="fixed left-1/2 top-0 z-50 hidden w-[min(48rem,calc(100vw-7rem))] -translate-x-1/2 md:block">
+        <span aria-hidden="true" className="ear ear-tr -left-4 top-3" />
+        <span aria-hidden="true" className="ear ear-tl -right-4 top-3" />
+        <nav aria-label="Main navigation" onMouseLeave={() => setHovered(null)} className="flex items-center justify-between rounded-b-2xl bg-outer p-2">
+          <ul className="flex items-center gap-0.5">
+            {NAV_ITEMS.map(({ label, path, icon: Icon }) => {
+              const active = isActive(path);
+              const home = path === '/';
               return (
-                <Link
-                  key={item.id}
-                  href={item.path}
-                  data-active={active}
-                  onClick={(e) => handleNavClick(e.currentTarget)}
-                  title={item.label}
-                  aria-label={item.label}
-                  className={`relative h-[38px] rounded-xl flex items-center justify-center gap-2 text-[13.5px] font-medium transition-colors duration-200 select-none cursor-pointer z-10 active:scale-95 ${
-                    item.iconOnly ? "w-10 px-0" : "px-2.5 lg:px-3.5 whitespace-nowrap"
-                  } ${
-                    active
-                      ? "text-zinc-950 dark:text-white"
-                      : "text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100/70 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-white/[0.04]"
-                  }`}
-                >
-                  <Icon
-                    className={`w-4 h-4 shrink-0 relative z-10 transition-colors ${
-                      active ? "text-zinc-950 dark:text-white" : ""
-                    }`}
-                    strokeWidth={1.85}
-                  />
-                  {!item.iconOnly && (
-                    <span
-                      className={`relative z-10 ${
-                        active
-                          ? "text-zinc-950 dark:text-white font-medium drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]"
-                          : ""
-                      }`}
-                    >
-                      {item.label}
-                    </span>
-                  )}
-                </Link>
+                <li key={path}>
+                  <Link
+                    href={path}
+                    aria-label={label}
+                    aria-current={active ? 'page' : undefined}
+                    onMouseEnter={() => setHovered(path)}
+                    onFocus={() => setHovered(path)}
+                    className={`relative flex h-10 items-center gap-1.5 rounded-xl text-sm transition-colors ${home ? 'w-10 justify-center' : 'px-2 lg:px-3'} ${active || hovered === path ? 'text-ink' : 'text-muted'}`}
+                  >
+                    {active && !home && <span className="absolute inset-0 rounded-xl bg-hover" />}
+                    {hovered === path && !active && (
+                      <motion.span layoutId="nav-hover" transition={{ type: 'spring', stiffness: 420, damping: 32 }} className="absolute inset-0 rounded-xl bg-hover/70" />
+                    )}
+                    <Icon className="relative h-4 w-4" />
+                    {!home && <span className="relative whitespace-nowrap">{label}</span>}
+                  </Link>
+                </li>
               );
             })}
+          </ul>
+          <ThemeToggle />
+        </nav>
+      </header>
+
+      <header className="sticky top-0 z-50 bg-panel px-2.5 py-2 md:hidden">
+        <div className="flex items-center justify-between rounded-2xl border border-line bg-outer p-1.5">
+          <Link href="/" aria-label="Home" className={`flex h-10 w-10 items-center justify-center rounded-xl ${pathname === '/' ? 'bg-hover text-ink' : 'text-muted'}`}>
+            <House className="h-4 w-4" />
+          </Link>
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
+            <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} className="flex h-10 w-10 items-center justify-center rounded-xl text-ink active:scale-90">
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </div>
-
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-            title="Toggle theme"
-            className="w-10 h-[38px] rounded-xl flex items-center justify-center text-zinc-600 hover:text-black hover:bg-zinc-100/70 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-white/[0.04] active:scale-90 transition-all cursor-pointer shrink-0"
-          >
-            {isDark ? (
-              <Moon className="w-4 h-4" strokeWidth={1.85} />
-            ) : (
-              <Sun className="w-4 h-4 text-amber-500" strokeWidth={1.85} />
-            )}
-          </button>
         </div>
-      </nav>
-
-      <div className="md:hidden sticky top-0 z-40 bg-transparent pt-2.5 px-2.5 sm:px-3 pb-1.5 transition-all duration-300 w-full">
-        <div className="w-full max-w-xl mx-auto">
-          <div className="h-[52px] p-1.5 px-2 rounded-2xl bg-white/85 dark:bg-[#141414]/90 backdrop-blur-xl border border-zinc-200/80 dark:border-white/10 shadow-[0_8px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.6)] flex items-center justify-between transition-colors">
-            <Link
-              href="/"
-              onClick={() => setIsMobileMenuOpen(false)}
-              aria-label="Home"
-              className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all cursor-pointer active:scale-95 relative overflow-hidden ${
-                pathname === "/"
-                  ? "text-zinc-950 bg-zinc-100 border border-zinc-300 shadow-sm dark:text-white dark:bg-[#1e1e22] dark:border-white/20 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25),0_2px_8px_rgba(0,0,0,0.5)]"
-                  : "text-zinc-600 hover:text-black bg-zinc-100/60 hover:bg-zinc-100 dark:text-neutral-400 dark:hover:text-white dark:bg-[#1a1a1a] dark:hover:bg-[#222222]"
-              }`}
+        <AnimatePresence>
+          {open && (
+            <motion.ul
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18 }}
+              className="absolute inset-x-2.5 mt-2 rounded-2xl border border-line bg-outer p-2 shadow-xl"
             >
-              {pathname === "/" && <SpotlightGlow isDark={isDark} lampWidthClass="w-5" />}
-              <House className="w-[18px] h-[18px] relative z-10" strokeWidth={1.75} />
-            </Link>
-
-            <div className="flex items-center gap-2 pr-0.5">
-              <button
-                type="button"
-                onClick={toggleTheme}
-                aria-label="Toggle theme"
-                className="w-8 h-8 rounded-xl flex items-center justify-center text-zinc-600 hover:text-black hover:bg-zinc-100/70 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-white/5 active:scale-90 transition-all cursor-pointer"
-              >
-                {isDark ? (
-                  <Moon className="w-[18px] h-[18px]" strokeWidth={1.75} />
-                ) : (
-                  <Sun className="w-[18px] h-[18px] text-amber-500" strokeWidth={1.75} />
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-                aria-label="Toggle menu"
-                className="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200/80 dark:bg-[#222222] dark:hover:bg-[#282828] active:scale-95 transition-all flex items-center justify-center text-zinc-800 dark:text-white cursor-pointer border border-zinc-200 dark:border-white/10"
-              >
-                <Menu className="w-5 h-5" strokeWidth={1.75} />
-              </button>
-            </div>
-          </div>
-
-          <AnimatePresence>
-            {isMobileMenuOpen && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{
-                  opacity: 1,
-                  height: "auto",
-                  transition: {
-                    height: { duration: 0.28, ease: [0.25, 1, 0.5, 1] },
-                    opacity: { duration: 0.22, ease: "easeOut" },
-                  },
-                }}
-                exit={{
-                  opacity: 0,
-                  height: 0,
-                  transition: {
-                    height: { duration: 0.22, ease: [0.25, 1, 0.5, 1] },
-                    opacity: { duration: 0.16, ease: "easeIn" },
-                  },
-                }}
-                className="overflow-hidden mt-2"
-              >
-                <div className="p-2 rounded-[20px] bg-white/95 dark:bg-[#141414]/95 backdrop-blur-2xl border border-zinc-200 dark:border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.1)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.85)] flex flex-col space-y-0.5 transition-colors">
-                  {NAV_ITEMS.map((item, index) => {
-                    const active = isItemActive(item.path);
-                    const Icon = item.icon;
-
-                    return (
-                      <motion.div
-                        key={item.id}
-                        initial={{ opacity: 0, y: -4 }}
-                        animate={{
-                          opacity: 1,
-                          y: 0,
-                          transition: {
-                            delay: 0.02 + index * 0.02,
-                            duration: 0.2,
-                            ease: [0.25, 1, 0.5, 1],
-                          },
-                        }}
-                      >
-                        <Link
-                          href={item.path}
-                          onClick={() => handleNavClick()}
-                          className={`relative flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-left transition-all duration-150 cursor-pointer select-none w-full active:scale-[0.99] overflow-hidden ${
-                            active
-                              ? "bg-zinc-100 border border-zinc-300 text-zinc-950 font-medium shadow-sm dark:bg-[#1e1e22] dark:border-white/20 dark:text-white dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25)]"
-                              : "text-zinc-600 hover:text-black hover:bg-zinc-100/70 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-white/[0.04] active:bg-zinc-200/50 dark:active:bg-white/[0.06]"
-                          }`}
-                        >
-                          {active && <SpotlightGlow isDark={isDark} coneSpread="60%" lampWidthClass="w-12" />}
-                          <Icon
-                            className={`w-[19px] h-[19px] shrink-0 relative z-10 transition-colors ${
-                              active
-                                ? "text-zinc-950 dark:text-white"
-                                : "text-zinc-500 dark:text-neutral-400"
-                            }`}
-                            strokeWidth={1.75}
-                          />
-                          <span className="text-[14.5px] font-medium tracking-tight relative z-10 drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]">{item.label}</span>
-                        </Link>
-                      </motion.div>
-                    );
-                  })}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </div>
+              {NAV_ITEMS.map(({ label, path, icon: Icon }) => (
+                <li key={path}>
+                  <Link href={path} onClick={() => setOpen(false)} className={`flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium ${isActive(path) ? 'bg-hover text-ink' : 'text-muted'}`}>
+                    <Icon className="h-[18px] w-[18px]" />
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </motion.ul>
+          )}
+        </AnimatePresence>
+      </header>
     </>
   );
 }

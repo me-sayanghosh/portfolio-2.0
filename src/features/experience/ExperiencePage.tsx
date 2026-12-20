@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, ChevronUp, Briefcase, Layers } from 'lucide-react';
 import { experiencesData } from './data/experiencesData';
-import { ContactAndSignature } from '../contact';
 import BlurFade, { BLUR_FADE_DELAY } from '../../components/ui/blur-fade';
 import Breadcrumb from '../../components/ui/Breadcrumb';
 import { renderFormattedText } from '../../lib/formatText';
@@ -28,13 +27,13 @@ export default function ExperiencePage() {
   };
 
   return (
-    <div className="pt-3 sm:pt-24 pb-16 max-w-4xl mx-auto px-4 sm:px-6">
+    <div className="pt-3 md:pt-10 pb-16 max-w-3xl mx-auto px-4 sm:px-6">
       <div>
         <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Experience' }]} />
 
         <div className="mb-6 sm:mb-8">
-          <h1 className="font-bricolage text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight mb-2 sm:mb-2.5">
-            Experience<span className="text-amber-500">.</span>
+          <h1 className="dot font-display text-3xl sm:text-4xl md:text-5xl text-white tracking-tight mb-2 sm:mb-2.5">
+            Experience
           </h1>
           <p className="text-xs sm:text-sm md:text-base text-gray-400 max-w-2xl leading-relaxed font-sans">
             Jobs, internships, freelance work and community roles.
@@ -53,7 +52,7 @@ export default function ExperiencePage() {
             type="button"
             aria-pressed={filter === f.id}
             onClick={() => setFilter(f.id)}
-            className={`px-3 py-1 rounded-full border text-xs cursor-pointer ${filter === f.id ? 'border-amber-500 text-white' : 'border-white/15 text-gray-400'}`}
+            className={`px-3 py-1 rounded-full border text-xs cursor-pointer ${filter === f.id ? 'border-accent text-white' : 'border-white/15 text-gray-400'}`}
           >
             {f.label} · {experiencesData.filter((exp) => f.id === 'all' || exp.category === f.id).length}
           </button>
@@ -84,7 +83,7 @@ export default function ExperiencePage() {
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <h2 className="text-sm sm:text-base font-bold text-white tracking-tight truncate group-hover:text-amber-400 transition-colors">
+                      <h2 className="text-sm sm:text-base font-bold text-white tracking-tight truncate group-hover:text-accent transition-colors">
                         {exp.title} <span className="text-gray-400 font-normal">· {exp.company}</span>
                       </h2>
                       <p className="text-xs sm:text-sm text-gray-400 font-sans mt-0.5 truncate">
@@ -97,7 +96,7 @@ export default function ExperiencePage() {
                     <span className="hidden sm:inline">{exp.dates}</span>
                     <span className="sm:hidden text-xs">{exp.dates.split('-')[0]}</span>
                     {isExpanded ? (
-                      <ChevronUp className="w-4 h-4 text-amber-500 transition-transform duration-200" />
+                      <ChevronUp className="w-4 h-4 text-accent transition-transform duration-200" />
                     ) : (
                       <ChevronDown className="w-4 h-4 text-gray-400 transition-transform duration-200" />
                     )}
@@ -138,10 +137,6 @@ export default function ExperiencePage() {
           );
         })}
       </div>
-
-      <BlurFade delay={BLUR_FADE_DELAY * 3}>
-        <ContactAndSignature />
-      </BlurFade>
     </div>
   );
 }

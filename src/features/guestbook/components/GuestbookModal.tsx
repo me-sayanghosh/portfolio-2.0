@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import { signIn } from 'next-auth/react';
+import { useModal } from '../../../lib/useModal';
 
 interface DialogShellProps {
   isOpen: boolean;
@@ -18,6 +19,8 @@ export function DialogShell({
   cardClassName = 'max-w-sm rounded-2xl bg-white dark:bg-[#18181b] border border-zinc-200 dark:border-white/10 p-6 sm:p-7 text-center',
   children,
 }: DialogShellProps) {
+  useModal(isOpen, onClose);
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -62,7 +65,7 @@ export default function GuestbookModal({ isOpen, onClose }: GuestbookModalProps)
         <X className="w-4 h-4" />
       </button>
 
-      <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white font-bricolage mb-1.5">
+      <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white font-display mb-1.5">
         Sign the Guestbook
       </h2>
       <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-6">

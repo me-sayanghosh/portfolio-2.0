@@ -163,7 +163,8 @@ function SelectionHint({
         className="-mt-[0.55em] ml-[0.1em] origin-bottom-left text-[0.72em] leading-none font-semibold tracking-normal whitespace-nowrap text-neutral-600 dark:text-neutral-300"
         style={{ fontFamily: "var(--font-caveat), 'Bradley Hand', 'Segoe Print', cursive" }}
       >
-        hover here
+        <span className="[@media(hover:none)]:hidden">hover here</span>
+        <span className="hidden [@media(hover:none)]:inline">tap here</span>
       </motion.span>
     </motion.span>
   );

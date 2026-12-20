@@ -13,7 +13,6 @@ import {
 import SubscribeBox from './components/SubscribeBox';
 import { headingId } from './slug';
 import { blogsData } from './data/blogsData';
-import { ContactAndSignature } from '../contact';
 import Breadcrumb from '../../components/ui/Breadcrumb';
 import { renderFormattedText } from '../../lib/formatText';
 import { useCopyToClipboard } from '../../lib/useCopyToClipboard';
@@ -41,7 +40,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
     .slice(0, 2);
 
   return (
-    <div className="pt-3 sm:pt-24 pb-16 sm:pb-24 max-w-4xl mx-auto px-4 sm:px-6">
+    <div className="pt-3 md:pt-10 pb-16 sm:pb-24 max-w-3xl mx-auto px-4 sm:px-6">
       <Breadcrumb
         items={[
           { label: 'Home', href: '/' },
@@ -53,12 +52,12 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
       />
 
       <header className="mb-6 sm:mb-8 space-y-3 sm:space-y-4">
-        <h1 className="font-bricolage text-2xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight">
+        <h1 className="font-display text-2xl sm:text-4xl md:text-5xl text-white tracking-tight leading-tight">
           {blog.title}
         </h1>
 
         <div className="p-4 rounded-xl border border-white/10 bg-[#181818]">
-          <p className="text-xs font-semibold text-amber-500 mb-1">TL;DR</p>
+          <p className="text-xs font-semibold text-accent mb-1">TL;DR</p>
           <p className="text-xs sm:text-base text-gray-300 leading-relaxed">{blog.excerpt}</p>
         </div>
 
@@ -73,13 +72,13 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
               <p className="text-xs sm:text-sm font-bold text-white leading-tight">
                 {blog.author.name}
               </p>
-              <p className="text-[11px] sm:text-xs text-gray-400 font-sans mt-0.5">
+              <p className="text-xs text-gray-400 font-sans mt-0.5">
                 {blog.author.role}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 sm:gap-4 text-[11px] sm:text-xs text-gray-400 font-sans">
+          <div className="flex items-center gap-2.5 sm:gap-4 text-xs text-gray-400 font-sans">
             <span className="flex items-center gap-1">
               <Calendar className="w-3.5 h-3.5 text-gray-500" />
               {blog.date}
@@ -107,7 +106,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
             <button
               type="button"
               onClick={() => typeof window !== 'undefined' && copy(window.location.href, 'link')}
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#1b1b1b] border border-white/10 hover:border-amber-500/30 active:scale-95 text-gray-300 hover:text-white text-xs sm:text-sm font-medium transition-all cursor-pointer shadow-sm"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#1b1b1b] border border-white/10 hover:border-accent/30 active:scale-95 text-gray-300 hover:text-white text-xs sm:text-sm font-medium transition-all cursor-pointer shadow-sm"
             >
               {copiedKey === 'link' ? (
                 <>
@@ -152,7 +151,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
             )}
 
             {section.bullets && section.bullets.length > 0 && (
-              <ul className="space-y-1.5 sm:space-y-2 pl-4 sm:pl-5 list-disc text-gray-300 marker:text-amber-500 text-xs sm:text-base">
+              <ul className="space-y-1.5 sm:space-y-2 pl-4 sm:pl-5 list-disc text-gray-300 marker:text-accent text-xs sm:text-base">
                 {section.bullets.map((bullet, bIdx) => (
                   <li key={bIdx} className="leading-relaxed">
                     {renderFormattedText(bullet)}
@@ -162,14 +161,14 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
             )}
 
             {section.callout && (
-              <div className="p-3.5 sm:p-5 rounded-xl bg-amber-500/5 border-l-4 border-amber-500 my-3 sm:my-4 text-amber-200/90 text-xs sm:text-sm italic shadow-inner leading-relaxed">
+              <div className="p-3.5 sm:p-5 rounded-xl bg-accent/5 border-l-4 border-accent my-3 sm:my-4 text-accent/90 text-xs sm:text-sm italic shadow-inner leading-relaxed">
                 {renderFormattedText(section.callout)}
               </div>
             )}
 
             {section.codeSnippet && (
               <div className="my-4 sm:my-5 rounded-xl overflow-hidden border border-white/10 bg-[#121212] shadow-2xl">
-                <div className="flex items-center justify-between px-3.5 py-2 sm:px-4 sm:py-2.5 bg-[#1a1a1a] border-b border-white/10 text-[11px] sm:text-xs text-gray-400 font-mono">
+                <div className="flex items-center justify-between px-3.5 py-2 sm:px-4 sm:py-2.5 bg-[#1a1a1a] border-b border-white/10 text-xs text-gray-400 font-mono">
                   <span className="truncate max-w-[200px] sm:max-w-none">
                     {section.codeSnippet.caption || section.codeSnippet.language}
                   </span>
@@ -192,7 +191,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
                   </button>
                 </div>
 
-                <pre className="p-3 sm:p-4 overflow-x-auto text-[11px] sm:text-sm font-mono text-gray-200 leading-relaxed scrollbar-thin">
+                <pre className="p-3 sm:p-4 overflow-x-auto text-xs sm:text-sm font-mono text-gray-200 leading-relaxed scrollbar-thin">
                   <code>{section.codeSnippet.code}</code>
                 </pre>
               </div>
@@ -206,12 +205,12 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
       {moreArticles.length > 0 && (
         <div className="mb-14 sm:mb-16">
           <div className="flex items-center justify-between mb-4 sm:mb-6">
-            <h2 className="font-bricolage text-lg sm:text-2xl font-bold text-white tracking-tight">
+            <h2 className="font-display text-lg sm:text-2xl text-white tracking-tight">
               More Articles
             </h2>
             <Link
               href="/blogs"
-              className="text-xs sm:text-sm text-amber-500 hover:text-amber-400 font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+              className="text-xs sm:text-sm text-accent hover:text-accent font-semibold flex items-center gap-1 transition-colors cursor-pointer"
             >
               <span>View All</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -223,7 +222,7 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
               <Link
                 key={article.id}
                 href={`/blogs/${article.id}`}
-                className="group cursor-pointer p-3.5 sm:p-5 rounded-xl bg-[#161616] hover:bg-[#202020] border border-white/10 hover:border-amber-500/30 active:scale-[0.99] active:bg-[#222222] transition-all duration-300 shadow-md flex flex-col justify-between"
+                className="group cursor-pointer p-3.5 sm:p-5 rounded-xl bg-[#161616] hover:bg-[#202020] border border-white/10 hover:border-accent/30 active:scale-[0.99] active:bg-[#222222] transition-all duration-300 shadow-md flex flex-col justify-between"
               >
                 <div>
                   {article.coverImage && (
@@ -235,19 +234,19 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
                       />
                     </div>
                   )}
-                  <div className="flex items-center justify-end text-[10px] sm:text-[11px] text-gray-400 mb-1.5">
+                  <div className="flex items-center justify-end text-xs text-gray-400 mb-1.5">
                     <span>{article.readTime}</span>
                   </div>
-                  <h3 className="text-xs sm:text-base font-bold text-white group-hover:text-amber-400 transition-colors line-clamp-2 mb-1.5 leading-snug">
+                  <h3 className="text-xs sm:text-base font-bold text-white group-hover:text-accent transition-colors line-clamp-2 mb-1.5 leading-snug">
                     {article.title}
                   </h3>
-                  <p className="text-[11px] sm:text-xs text-gray-400 line-clamp-2 font-sans">
+                  <p className="text-xs text-gray-400 line-clamp-2 font-sans">
                     {article.excerpt}
                   </p>
                 </div>
-                <div className="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] text-gray-500">
+                <div className="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-xs text-gray-400">
                   <span>{article.date}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-amber-500 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-3.5 h-3.5 text-accent group-hover:translate-x-1 transition-transform" />
                 </div>
               </Link>
             ))}
@@ -261,8 +260,6 @@ export default function BlogDetailPage({ blogId }: BlogDetailPageProps) {
       </nav>
 
       <SubscribeBox />
-
-      <ContactAndSignature />
     </div>
   );
 }

@@ -29,7 +29,7 @@ export function renderFormattedText(
           className={
             variant === 'experience'
               ? 'text-orange-500 hover:text-orange-400 font-bold underline underline-offset-2 transition-colors'
-              : 'text-amber-400 hover:text-amber-300 underline underline-offset-2 transition-colors cursor-pointer'
+              : 'text-accent hover:text-accent underline underline-offset-2 transition-colors cursor-pointer'
           }
         >
           {match[1]}
@@ -58,7 +58,7 @@ export function renderFormattedText(
       parts.push(
         <code
           key={`${match.index}-c`}
-          className="px-1.5 py-0.5 rounded bg-white/10 text-amber-300 font-mono text-[0.88em]"
+          className="px-1.5 py-0.5 rounded bg-white/10 text-accent font-mono text-[0.88em]"
         >
           {match[4]}
         </code>

@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import Masonry, { type MasonryItemData } from '../../components/ui/Masonry';
 import Breadcrumb from '../../components/ui/Breadcrumb';
+import { useModal } from '../../lib/useModal';
 
 const GALLERY_ITEMS: MasonryItemData[] = [
   { id: '1', title: 'Tech Meetup', img: '/gallery/gallery-1.webp', height: 480 },
@@ -29,23 +30,15 @@ const GALLERY_ITEMS: MasonryItemData[] = [
 export default function GalleryPage() {
   const [selectedItem, setSelectedItem] = useState<MasonryItemData | null>(null);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setSelectedItem(null);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  useModal(Boolean(selectedItem), () => setSelectedItem(null));
 
   return (
     <div className="pt-6 sm:pt-10 pb-16 max-w-6xl mx-auto px-2.5 sm:px-6">
       <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Gallery' }]} className="mb-3" />
 
       <div className="mb-10">
-        <h1 className="font-bricolage text-4xl sm:text-5xl font-bold text-white tracking-tight mb-3">
-          Gallery<span className="text-amber-500">.</span>
+        <h1 className="font-display text-4xl sm:text-5xl text-white tracking-tight mb-3">
+          Gallery<span className="text-accent">.</span>
         </h1>
         <p className="text-sm sm:text-base text-gray-400 max-w-2xl leading-relaxed font-sans">
           Photos from hackathons, meetups and late-night builds.

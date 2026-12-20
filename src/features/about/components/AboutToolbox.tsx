@@ -6,13 +6,20 @@ export default function AboutToolbox() {
   return (
     <section className="pt-6">
       <SectionHeading>Toolbox</SectionHeading>
-      <div className="flex flex-wrap gap-2">
+      <dl className="space-y-3">
         {SKILL_GROUPS.map((group) => (
-          <Link key={group.id} href={`/skills#${group.id}`} className="px-4 py-2 rounded-xl bg-[#222222] border border-[#333333] text-sm text-gray-300 hover:border-white/30">
-            {group.name} · {group.items.length}
-          </Link>
+          <div key={group.id} className="flex flex-col gap-2 sm:flex-row sm:gap-4">
+            <dt className="w-28 shrink-0 pt-1">
+              <Link href={`/skills#${group.id}`} className="kicker inline-block py-1 hover:text-ink">{group.name}</Link>
+            </dt>
+            <dd className="flex flex-wrap gap-1.5">
+              {group.items.map((item) => (
+                <span key={String(item)} className="rounded-lg border border-line bg-card px-2.5 py-1 text-xs font-medium text-ink">{item}</span>
+              ))}
+            </dd>
+          </div>
         ))}
-      </div>
+      </dl>
     </section>
   );
 }

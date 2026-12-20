@@ -1,6 +1,5 @@
 'use client';
 
-import { ContactAndSignature } from '../../contact';
 import AboutMeBanner from './AboutMeBanner';
 import AboutCollageSection from './AboutCollageSection';
 import DirectionAwareAboutHero from '../../../components/ui/direction-aware-selection';
@@ -11,6 +10,7 @@ import AboutToolbox from './AboutToolbox';
 import AboutPath from './AboutPath';
 import AboutOffScreen from './AboutOffScreen';
 import AboutKeepReading from './AboutKeepReading';
+import { Plus } from 'lucide-react';
 import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
 import Breadcrumb from '../../../components/ui/Breadcrumb';
 
@@ -39,7 +39,7 @@ const STORIES = [
 
 export default function AboutSection() {
   return (
-    <div className="pt-3 sm:pt-24 pb-16 max-w-4xl mx-auto px-4 sm:px-6">
+    <div className="pt-3 md:pt-10 pb-10 max-w-3xl mx-auto px-4 sm:px-6">
       <h1 className="sr-only">About Sayan Ghosh — Full-Stack Developer & AI Engineer</h1>
 
       <BlurFade delay={BLUR_FADE_DELAY * 1}>
@@ -61,10 +61,10 @@ export default function AboutSection() {
 
             <div className="space-y-3 text-sm sm:text-base font-normal text-neutral-600 dark:text-gray-300 leading-relaxed tracking-normal">
               <p>
-                Beyond coding, <span className="text-orange-500 dark:text-orange-400 font-semibold">I love communities and open source</span>. I was part of DevDotCom, a tech community of 2K+ members, and contribute to open-source projects whenever I can.
+                Beyond coding, <span className="text-ink font-semibold">I love communities and open source</span>. I was part of DevDotCom, a tech community of 2K+ members, and contribute to open-source projects whenever I can.
               </p>
               <p>
-                I&apos;m also a hackathon enthusiast and Finalist of <span className="text-orange-500 dark:text-orange-400 font-semibold">HackFest 2K26</span>. Always down to talk tech, debate an API structure, System Design, or team up on the next build.
+                I&apos;m also a hackathon enthusiast and Finalist of <span className="text-ink font-semibold">HackFest 2K26</span>. Always down to talk tech, debate an API structure, System Design, or team up on the next build.
               </p>
             </div>
           </div>
@@ -73,6 +73,18 @@ export default function AboutSection() {
         <BlurFade delay={BLUR_FADE_DELAY * 5}>
           <AboutBentoAndCommitsSection />
         </BlurFade>
+
+        <div className="border-b border-line pt-4">
+          {STORIES.map((story, index) => (
+            <details key={story.title} open={index === 0} className="group border-t border-line">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-3.5 [&::-webkit-details-marker]:hidden">
+                <h3 className="text-sm font-semibold text-ink sm:text-base">{story.title}</h3>
+                <Plus aria-hidden="true" className="h-4 w-4 shrink-0 text-muted transition-transform group-open:rotate-45" />
+              </summary>
+              <p className="max-w-2xl pb-4 text-sm leading-relaxed text-muted">{story.body}</p>
+            </details>
+          ))}
+        </div>
 
         <AboutNow />
 
@@ -86,35 +98,6 @@ export default function AboutSection() {
 
         <AboutKeepReading />
 
-        <div className="space-y-10 pt-6">
-          {STORIES.map((story, index) => (
-            <BlurFade key={story.title} delay={BLUR_FADE_DELAY * 6 + index * 0.04}>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-6 border-t border-neutral-200 dark:border-white/10">
-                <h3 className="text-lg font-bold text-neutral-900 dark:text-white md:col-span-1">
-                  {story.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 dark:text-gray-300 leading-relaxed md:col-span-2">
-                  {story.body}
-                </p>
-              </div>
-            </BlurFade>
-          ))}
-        </div>
-
-        <BlurFade delay={BLUR_FADE_DELAY * 7}>
-          <div className="py-12 text-center space-y-3">
-            <h2 className="text-6xl sm:text-8xl font-black font-serif italic text-neutral-900 dark:text-white tracking-tight">
-              Thank you
-            </h2>
-            <p className="text-lg sm:text-2xl font-serif text-neutral-600 dark:text-gray-300">
-              Looking forward to <span className="italic font-bold">Connect</span> with You!
-            </p>
-          </div>
-        </BlurFade>
-
-        <BlurFade delay={BLUR_FADE_DELAY * 8}>
-          <ContactAndSignature />
-        </BlurFade>
       </div>
     </div>
   );

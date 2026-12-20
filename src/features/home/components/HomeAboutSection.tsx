@@ -1,12 +1,14 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { PROFILE } from '../../../lib/profile';
 import { CONTACT_EMAIL } from '../../../lib/constants';
-import BlurFade, { BLUR_FADE_DELAY } from '../../../components/ui/blur-fade';
+import Section from '../../../components/ui/section';
+import { ViewAllLink } from '../../../components/ui/view-all-link';
+import SocialIcon from '../../../components/SocialIcon';
+import { SOCIAL_LINKS } from '../../../lib/constants';
 
 interface TextLinkPreviewProps {
   href: string;
@@ -42,7 +44,7 @@ function TextLinkPreview({ href, text, imgSrc, alt }: TextLinkPreviewProps) {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="font-semibold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors cursor-pointer"
+        className="prose-link"
       >
         {text}
       </a>
@@ -103,75 +105,42 @@ const TECH_STACK = [
 ];
 
 export default function HomeAboutSection() {
+  const x = SOCIAL_LINKS.find((link) => link.id === 'x')!;
   return (
-    <section className="py-6 max-w-4xl mx-auto px-4 sm:px-6">
-      <BlurFade delay={BLUR_FADE_DELAY * 5}>
-        <p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-3 font-sans">
-          Final-year CS student building full-stack products. Recently built{' '}
-          <TextLinkPreview
-            href="https://osci.osconnect.org/"
-            text="OSConnect"
-            imgSrc="/assets/osconnect-preview.webp"
-            alt="Open Source Connect India"
-          />
-          , used by 1500+ users. Currently building{' '}
-          <TextLinkPreview
-            href="https://drop-talk.vercel.app/"
-            text="DropTalk"
-            imgSrc="/assets/droptalk-banner.webp"
-            alt="DropTalk Workspace"
-          />
-          , shipping features, fixing bugs, and learning things you don&apos;t get from tutorials.
+    <Section title="About">
+      <div className="space-y-3 text-[15px] leading-relaxed text-muted">
+        <p>
+          <span aria-hidden="true">👋 </span>Final-year CS student and {PROFILE.role} at {PROFILE.company} I built{' '}
+          <TextLinkPreview href="https://osci.osconnect.org/" text="OSConnect" imgSrc="/assets/osconnect-preview.webp" alt="Open Source Connect India" />, used by 1500+ users, and I&apos;m currently building{' '}
+          <TextLinkPreview href="https://drop-talk.vercel.app/" text="DropTalk" imgSrc="/assets/droptalk-banner.webp" alt="DropTalk Workspace" />, learning things you don&apos;t get from tutorials.
         </p>
+        <p>
+          Let&apos;s connect! Reach out via{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="prose-link">email</a> <Mail aria-hidden="true" className="inline h-4 w-4" /> or{' '}
+          <a href={x.href} target="_blank" rel="noopener noreferrer" className="prose-link">X</a> <span aria-hidden="true" className="inline-block align-[-2px]"><SocialIcon id="x" className="h-3.5 w-3.5" /></span>{' '}
+          to talk tech or collaborate.
+        </p>
+      </div>
 
-        <p className="text-xs sm:text-sm text-gray-400 leading-relaxed mb-6 font-sans">
-          I mostly work on backend APIs and responsive web interfaces using:
-        </p>
-        <ul className="-mt-3 mb-6 space-y-1 text-xs sm:text-sm text-gray-400 font-sans">
-          <li>→ {PROFILE.name}</li>
-          <li>→ {PROFILE.location}</li>
-          <li>
-            → <a href={`mailto:${CONTACT_EMAIL}`} className="hover:underline underline-offset-4">{CONTACT_EMAIL}</a>
+      <ul className="my-5 space-y-1 text-sm text-muted">
+        {[PROFILE.name, PROFILE.location].map((item) => (
+          <li key={item} className="flex gap-2.5"><ArrowRight aria-hidden="true" className="mt-0.5 h-4 w-4" />{item}</li>
+        ))}
+        <li className="flex gap-2.5">
+          <ArrowRight aria-hidden="true" className="mt-0.5 h-4 w-4" />
+          <a href={`mailto:${CONTACT_EMAIL}`} className="prose-link break-all">{CONTACT_EMAIL}</a>
+        </li>
+      </ul>
+
+      <ul className="flex flex-wrap gap-2">
+        {TECH_STACK.map((tech) => (
+          <li key={tech.name} className="group flex items-center gap-2 rounded-md border border-line px-2.5 py-1 text-[13px] font-semibold text-ink transition duration-200 hover:-translate-y-0.5 hover:border-muted/60 hover:bg-hover">
+            <img src={tech.iconUrl} alt="" width={16} height={16} loading="lazy" className={`h-4 w-4 transition ${['Next.js', 'Flask', 'WebSocket', 'Vercel', 'GitHub Actions'].includes(tech.name) ? 'dark:invert' : ''}`} />
+            {tech.name}
           </li>
-        </ul>
-      </BlurFade>
-
-      <BlurFade delay={BLUR_FADE_DELAY * 6}>
-        <div className="flex flex-wrap gap-2 sm:gap-2.5 mb-8">
-          {TECH_STACK.map((tech) => (
-            <div
-              key={tech.name}
-              className="group flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-[#222222] border border-[#333333] hover:border-white/30 hover:bg-[#2a2a2a] transition-all duration-300 cursor-pointer shadow-sm"
-            >
-              <img
-                src={tech.iconUrl}
-                alt={tech.name}
-                width={18}
-                height={18}
-                loading="lazy"
-                decoding="async"
-                className="w-4 h-4 sm:w-[18px] sm:h-[18px] object-contain filter grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
-              />
-              <span className="text-xs sm:text-sm font-medium text-gray-300 group-hover:text-white transition-colors">
-                {tech.name}
-              </span>
-            </div>
-          ))}
-        </div>
-      </BlurFade>
-
-      <BlurFade delay={BLUR_FADE_DELAY * 7}>
-        <div className="flex justify-center">
-          <Link
-            href="/about"
-            className="px-6 py-2 rounded-full border border-white/30 bg-[#222222] hover:bg-white/15 text-white font-semibold text-xs sm:text-sm shadow-lg transition-all active:scale-95 cursor-pointer flex items-center space-x-2 group"
-          >
-            <span>More About Me</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </div>
-      </BlurFade>
-
-    </section>
+        ))}
+      </ul>
+      <ViewAllLink href="/about" label="More About Me" />
+    </Section>
   );
 }

@@ -15,7 +15,7 @@ export default function ContactForm() {
 
   return (
     <section className="pt-10">
-      <h2 className="font-serif text-3xl text-white tracking-tight">Connect with me<span className="text-amber-500">.</span></h2>
+      <h2 className="dot font-serif text-3xl text-white tracking-tight">Connect with me</h2>
       <p className="text-sm text-gray-400 mt-1 mb-4">Send opens your mail app with the message filled in.</p>
       <form onSubmit={send} className="space-y-3">
         <div className="grid sm:grid-cols-2 gap-3">

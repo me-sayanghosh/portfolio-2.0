@@ -1,103 +1,63 @@
 'use client';
 
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { projectsData, type Project } from './data/projectsData';
-import { ContactAndSignature } from '../contact';
 import BlurFade, { BLUR_FADE_DELAY } from '../../components/ui/blur-fade';
-import Breadcrumb from '../../components/ui/Breadcrumb';
+import PageShell from '../../components/PageShell';
 
-const TAG_GRADIENTS: Record<Project['tag'], string> = {
-  web: 'from-violet-600 to-violet-800',
-  'Developer Tools': 'from-blue-600 to-indigo-700',
-  Desktop: 'from-sky-600 to-sky-800',
-  Analytics: 'from-slate-600 to-slate-800',
-};
+function Banner({ project }: { project: Project }) {
+  return (
+    <span className="relative block aspect-video overflow-hidden rounded-xl bg-hover">
+      <img src={project.bannerImg} alt={`${project.title} preview`} className="h-full w-full object-cover" />
+      <span className="keep-dark absolute left-2.5 top-2.5 rounded-full bg-black/70 px-2.5 py-0.5 text-xs font-semibold text-white backdrop-blur">{project.tag}</span>
+    </span>
+  );
+}
+
+function Name({ project, large }: { project: Project; large?: boolean }) {
+  return (
+    <span className="flex items-center gap-2">
+      {project.logoImg ? <img src={project.logoImg} alt="" className="h-6 w-6 rounded-md object-contain" /> : <span aria-hidden="true">{project.icon}</span>}
+      <h2 className={`font-bold text-ink ${large ? 'text-2xl' : 'text-base'}`}>{project.title}</h2>
+    </span>
+  );
+}
 
 export default function ProjectsPage() {
+  const [latest, ...rest] = projectsData;
+
   return (
-    <div>
-      <section className="pt-3 sm:pt-24 pb-16 max-w-4xl mx-auto px-4 sm:px-6">
-        <div>
-          <Breadcrumb
-            items={[{ label: 'Home', href: '/' }, { label: 'Projects' }]}
-            className="mb-3 sm:mb-4"
-          />
+    <PageShell crumb="Projects" title="Projects" description="Web apps, AI tools, and open-source software built by Sayan Ghosh.">
+      <BlurFade delay={BLUR_FADE_DELAY}>
+        <Link href={`/projects/${latest.id}`} className="tile group mb-3 grid gap-4 !rounded-2xl p-2 sm:grid-cols-5 sm:items-center">
+          <span className="sm:col-span-3"><Banner project={latest} /></span>
+          <span className="flex flex-col gap-2 px-2 pb-2 sm:col-span-2 sm:p-2">
+            <span className="kicker">Latest build</span>
+            <Name project={latest} large />
+            <span className="text-sm leading-relaxed text-muted">{latest.subtitle}</span>
+            <span className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-ink">
+              View project <ArrowUpRight className="h-4 w-4 text-accent transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </span>
+          </span>
+        </Link>
+      </BlurFade>
 
-          <header className="flex flex-col gap-2 mb-6 sm:mb-8">
-            <h1 className="font-bricolage text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 dark:text-white tracking-tight">
-              Projects<span className="text-amber-500 ml-0.5">.</span>
-            </h1>
-            <p className="text-xs sm:text-sm md:text-base text-neutral-600 dark:text-gray-400 max-w-2xl leading-relaxed font-sans">
-              Web apps, AI tools, and open-source software built by Sayan Ghosh.
-            </p>
-          </header>
-        </div>
-
-        <section aria-label="Project list" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 mb-16">
-          {projectsData.map((project, index) => (
-            <BlurFade key={project.id} delay={BLUR_FADE_DELAY * 2 + index * 0.04}>
-              <article className="h-full">
-                <Link
-                  href={`/projects/${project.id}`}
-                  aria-label={`Open project ${project.title}`}
-                  className="group block h-full focus:outline-none"
-                >
-                  <div className="group relative overflow-hidden rounded-[48px] sm:rounded-[60px] group-hover:rounded-2xl transition-all duration-300 squircle bg-neutral-100/60 dark:bg-white/[0.03] hover:bg-neutral-200/60 dark:hover:bg-white/[0.06] border border-black/[0.08] dark:border-white/[0.08] hover:border-black/20 dark:hover:border-white/20 p-2 sm:p-2.5 h-full w-full flex flex-col justify-between shadow-xs hover:shadow-xl hover:shadow-amber-500/5 hover:-translate-y-0.5 transform-gpu">
-                    <div className="relative aspect-video overflow-hidden rounded-[40px] sm:rounded-[52px] group-hover:rounded-xl transition-all duration-300 squircle border border-black/5 dark:border-white/5 bg-neutral-900/40">
-                      <img
-                        src={project.bannerImg}
-                        alt={`${project.title} — preview screenshot`}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent pointer-events-none" />
-
-                      <div className="absolute top-2.5 left-2.5 z-10">
-                        <span
-                          className={`inline-flex items-center rounded-md border border-white/20 px-2.5 py-0.5 text-[11px] sm:text-xs font-semibold shadow-md backdrop-blur-md bg-gradient-to-r text-white ${TAG_GRADIENTS[project.tag]}`}
-                        >
-                          {project.tag}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-start">
-                      <div className="flex items-center gap-2.5 mb-1.5">
-                        <div className="relative h-6 w-6 sm:h-7 sm:w-7 shrink-0 overflow-hidden rounded-xl bg-neutral-200 dark:bg-neutral-800/90 border border-black/10 dark:border-white/10 flex items-center justify-center shadow-xs">
-                          {project.logoImg ? (
-                            <img
-                              src={project.logoImg}
-                              alt=""
-                              aria-hidden="true"
-                              className="w-full h-full object-contain p-0.5"
-                            />
-                          ) : (
-                            <span className="text-xs sm:text-sm">{project.icon}</span>
-                          )}
-                        </div>
-
-                        <h2 className="font-bricolage text-lg sm:text-xl font-bold tracking-tight text-neutral-900 dark:text-white group-hover:text-amber-500 dark:group-hover:text-amber-400 transition-colors line-clamp-1">
-                          {project.title}
-                        </h2>
-                        {index === 0 && (
-                          <span className="shrink-0 px-2 py-0.5 rounded-full border border-amber-500/40 text-[10px] font-semibold text-amber-500">Latest build</span>
-                        )}
-                      </div>
-
-                      <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 font-sans leading-relaxed line-clamp-2 px-0.5">
-                        {project.subtitle}
-                      </p>
-                    </div>
-                  </div>
-                </Link>
-              </article>
+      <ul className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+        {rest.map((project, index) => (
+          <li key={project.id}>
+            <BlurFade delay={BLUR_FADE_DELAY * 2 + index * 0.04}>
+              <Link href={`/projects/${project.id}`} className="tile group flex flex-col gap-3 !rounded-2xl p-2">
+                <Banner project={project} />
+                <span className="px-1.5 pb-1.5">
+                  <Name project={project} />
+                  <span className="mt-1 line-clamp-3 min-h-[3.75rem] text-[13px] leading-5 text-muted">{project.subtitle}</span>
+                </span>
+              </Link>
             </BlurFade>
-          ))}
-        </section>
-
-        <BlurFade delay={BLUR_FADE_DELAY * 3}>
-          <ContactAndSignature />
-        </BlurFade>
-      </section>
-    </div>
+          </li>
+        ))}
+      </ul>
+    </PageShell>
   );
 }

@@ -12,7 +12,7 @@ export interface ApiEndpointItem {
 export interface Project {
   id: string;
   title: string;
-  tag: 'web' | 'Developer Tools' | 'Analytics' | 'Desktop';
+  tag: 'Web' | 'Developer Tools' | 'Analytics' | 'Desktop';
   subtitle: string;
   bannerImg: string;
   logoImg?: string;
@@ -33,7 +33,8 @@ export const projectsData: Project[] = [
     title: 'Brrrdock',
     tag: 'Desktop',
     subtitle: "Snow that lands on your Mac's windows and Dock.",
-    bannerImg: '/assets/brrrdock-banner.svg',
+    bannerImg: '/assets/brrrdock-thumb.jpg',
+    logoImg: '/assets/brrrdock-logo.png',
     icon: '❄️',
     tags: ['macOS', 'Swift', 'Menu bar app'],
     overview: 'Brrrdock is a free menu bar app for macOS 13 or later that draws winter over whatever you are doing. Snow settles on your windows and Dock, elves clear the drifts, Santa flies your messages and lights hang along the top. Clicks pass straight through.',
@@ -54,7 +55,8 @@ export const projectsData: Project[] = [
     title: 'MultiGravity',
     tag: 'Developer Tools',
     subtitle: 'Run Antigravity agents on several accounts side by side, from one desktop app.',
-    bannerImg: '/assets/multigravity-banner.svg',
+    bannerImg: '/assets/multigravity-preview.png',
+    logoImg: '/assets/multigravity-logo.svg',
     icon: '🪐',
     tags: ['Desktop app', 'macOS', 'Windows', 'Linux', 'React', 'TypeScript'],
     overview: 'MultiGravity is a desktop app for running Antigravity CLI agents in parallel, with failover between your own accounts. It needs the Antigravity CLI (agy).',
@@ -70,7 +72,7 @@ export const projectsData: Project[] = [
   {
     id: 'droptalk',
     title: 'DropTalk',
-    tag: 'web',
+    tag: 'Web',
     subtitle: 'Real-time encrypted chat workspace with E2EE, AI summaries, threaded replies, and presence mapping.',
     bannerImg: '/assets/droptalk-banner.webp',
     logoImg: '/assets/droptalk-logo.webp',
@@ -110,7 +112,7 @@ export const projectsData: Project[] = [
   {
     id: 'hoopit',
     title: 'Hoopit',
-    tag: 'web',
+    tag: 'Web',
     subtitle: 'A full-stack URL shortener with real-time analytics, folder organization, and geolocation tracking.',
     bannerImg: '/assets/hoopit-banner.webp',
     logoImg: '/assets/hoopit-logo.webp',
@@ -149,7 +151,7 @@ export const projectsData: Project[] = [
   {
     id: 'prepdost',
     title: 'PrepDost',
-    tag: 'web',
+    tag: 'Web',
     subtitle: 'AI-powered interview preparation platform built with MERN + Gemini AI.',
     bannerImg: '/assets/prepdost-banner.webp',
     logoImg: '/assets/prepdost-logo.webp',
