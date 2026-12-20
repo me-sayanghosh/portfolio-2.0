@@ -57,23 +57,17 @@
 /* Cards & Section Containers in Light Mode */
 html:not(.dark) .bg-\[\#0D0F15\]:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#0D0F17\]:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) .bg-\[\#0C0F17\]:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) .bg-\[\#141414\]:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#18181b\]:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#181818\]:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#181818\]\/90:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#161616\]:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#17110d\]:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) .bg-\[\#1D1D1D\]:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) .bg-\[\#030303\]:not(.keep-dark):not(.keep-dark *) {
+html:not(.dark) .bg-\[\#1D1D1D\]:not(.keep-dark):not(.keep-dark *) {
   background-color: #ffffff !important;
   box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05) !important;
 }
 
 /* Card Hover States in Light Mode */
-html:not(.dark) .hover\:bg-\[\#221a14\]:hover,
-html:not(.dark) .hover\:bg-\[\#1f1f1f\]:hover,
-html:not(.dark) .hover\:bg-\[\#2a2a2a\]:hover,
 html:not(.dark) .hover\:bg-\[\#202020\]:hover,
 html:not(.dark) .hover\:bg-neutral-800:hover {
   background-color: #f8fafc !important;
@@ -82,10 +76,7 @@ html:not(.dark) .hover\:bg-neutral-800:hover {
 /* Tech Pills & Secondary Boxes in Light Mode */
 html:not(.dark) .bg-\[\#222222\]:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#1a1a1a\]:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) .bg-\[\#1f1f1f\]:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#262626\]:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) .bg-\[\#2a2a2a\]:not(.keep-dark):not(.keep-dark *),
-html:not(.dark) .bg-\[\#242424\]:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#111111\]:not(.keep-dark):not(.keep-dark *),
 html:not(.dark) .bg-\[\#1b1b1b\]:not(.keep-dark):not(.keep-dark *) {
   background-color: #f4f4f5 !important;
@@ -240,19 +231,6 @@ html.lenis, html.lenis body {
   }
 }
 
-/* Squircle border transition */
-.squircle {
-  corner-shape: squircle;
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.squircle:hover,
-.group:hover .squircle {
-  corner-shape: round;
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-
 /* Older dark surfaces inside the panel follow the panel palette */
 .dark main .bg-\[\#181818\]:not(.keep-dark):not(.keep-dark *),
 .dark main .bg-\[\#222222\]:not(.keep-dark):not(.keep-dark *) { background-color: rgb(var(--card)); }
@@ -274,7 +252,6 @@ html.lenis, html.lenis body {
 
 @layer components {
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-card px-4 py-2 text-sm font-semibold text-ink transition duration-200 hover:bg-hover active:scale-[0.97]; }
-  .btn-solid { @apply bg-ink text-panel hover:bg-ink/85; }
   .tile { @apply relative isolate overflow-hidden rounded-xl border border-hair bg-card/70 transition duration-300 hover:bg-hover/70; }
   .prose-link { @apply font-semibold text-ink underline decoration-muted decoration-dashed decoration-1 underline-offset-4 hover:decoration-accent hover:decoration-solid; }
   .kicker { @apply font-mono text-xs uppercase tracking-[0.16em] text-muted; }

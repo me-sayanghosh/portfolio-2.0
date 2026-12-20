@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { blogsData } from './data/blogsData';
-import BlurFade, { BLUR_FADE_DELAY } from '../../components/ui/blur-fade';
 import PageShell from '../../components/PageShell';
 import BlogFeedList from './components/BlogFeedList';
 

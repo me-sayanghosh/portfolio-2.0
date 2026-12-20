@@ -22,7 +22,7 @@ export default function SpeakingRoute() {
       </section>
       <section className="mb-8">
         <SectionHeading>Hackathons</SectionHeading>
-        <ul className="border-y divide-y divide-hair border-hair ">
+        <ul className="border-y divide-y divide-hair border-hair">
           {MILESTONES.filter((m) => m.kind === 'win').map((m) => (
             <li key={m.title} className="flex gap-4 py-3">
               <span className="w-10 shrink-0 pt-0.5 font-mono text-xs text-muted">{m.year}</span>

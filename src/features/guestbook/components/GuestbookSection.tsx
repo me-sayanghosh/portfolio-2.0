@@ -179,7 +179,7 @@ export default function GuestbookSection() {
         </BlurFade>
 
         {isLoading ? (
-          <div className="divide-y divide-hair ">
+          <div className="divide-y divide-hair">
             {[1, 2, 3].map((i) => (
               <div key={i} className="py-4 flex gap-4 animate-pulse">
                 <div className="w-10 h-10 rounded-full bg-zinc-200 dark:bg-zinc-800 shrink-0" />
@@ -199,7 +199,7 @@ export default function GuestbookSection() {
             </div>
           </BlurFade>
         ) : (
-          <div className="divide-y divide-hair ">
+          <div className="divide-y divide-hair">
             {entries.map((entry, index) => {
               const isOwner = Boolean(session && entry.mine);
 

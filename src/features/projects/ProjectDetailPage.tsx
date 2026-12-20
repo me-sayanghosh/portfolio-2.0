@@ -213,7 +213,7 @@ export default function ProjectDetailPage({ projectId }: ProjectDetailPageProps)
                     <th className="pb-3 font-semibold">Description</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-hair ">
+                <tbody className="divide-y divide-hair">
                   {project.apiEndpoints.map((api, i) => (
                     <tr key={i} className="hover:bg-white/5 transition-colors">
                       <td className="py-3 pr-4">

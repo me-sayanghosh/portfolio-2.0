@@ -26,7 +26,7 @@ export default function PublicationsRoute() {
         ))}
       </ul>
       <SectionHeading>Project documentation</SectionHeading>
-      <ul className="divide-y divide-hair ">
+      <ul className="divide-y divide-hair">
         {documented.map((project) => (
           <li key={project.id} className="py-3">
             <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-white hover:underline underline-offset-4">{project.title} on GitHub</a>
