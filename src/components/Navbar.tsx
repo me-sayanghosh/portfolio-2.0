@@ -55,11 +55,22 @@ function ThemeToggle() {
   );
 }
 
+const MORPH = 'duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]';
+
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   useEffect(() => setOpen(false), [pathname]);
+
+  // A notch hanging from the top edge at the top of the page, a narrower floating pill once scrolled
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const read = () => setScrolled(window.scrollY > 24);
+    read();
+    window.addEventListener('scroll', read, { passive: true });
+    return () => window.removeEventListener('scroll', read);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -74,11 +85,10 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Stays joined to the frame at every scroll position, so nothing shows through or around it */}
-      <header className="fixed left-1/2 top-0 z-50 hidden w-[min(48rem,calc(100vw-7rem))] -translate-x-1/2 md:block">
-        <span aria-hidden="true" className="ear ear-tr -left-4 top-3" />
-        <span aria-hidden="true" className="ear ear-tl -right-4 top-3" />
-        <nav aria-label="Main navigation" onMouseLeave={() => setHovered(null)} className="flex items-center justify-between rounded-b-2xl bg-outer p-2">
+      <header className={`fixed left-1/2 z-50 hidden -translate-x-1/2 transition-[width,top] md:block ${MORPH} ${scrolled ? 'top-5 w-[min(40rem,calc(100vw-4rem))]' : 'top-0 w-[min(48rem,calc(100vw-7rem))]'}`}>
+        <span aria-hidden="true" className={`ear ear-tr -left-4 top-3 transition-opacity ${scrolled ? 'opacity-0' : 'delay-300'}`} />
+        <span aria-hidden="true" className={`ear ear-tl -right-4 top-3 transition-opacity ${scrolled ? 'opacity-0' : 'delay-300'}`} />
+        <nav aria-label="Main navigation" onMouseLeave={() => setHovered(null)} className={`flex items-center justify-between border bg-outer p-2 transition-[border-radius,border-color,box-shadow] ${MORPH} ${scrolled ? 'rounded-2xl border-line shadow-xl shadow-black/30' : 'rounded-b-[22px] border-transparent'}`}>
           <ul className="flex items-center gap-0.5">
             {NAV_ITEMS.map(({ label, path, icon: Icon }) => {
               const active = isActive(path);
@@ -91,14 +101,14 @@ export default function Navbar() {
                     aria-current={active ? 'page' : undefined}
                     onMouseEnter={() => setHovered(path)}
                     onFocus={() => setHovered(path)}
-                    className={`relative flex h-10 items-center gap-1.5 rounded-xl text-sm transition-colors ${home ? 'w-10 justify-center' : 'px-2 lg:px-3'} ${active || hovered === path ? 'text-ink' : 'text-muted'}`}
+                    className={`relative flex h-10 items-center rounded-xl text-sm transition-colors ${home ? 'w-10 justify-center' : 'px-2 lg:px-3'} ${active || hovered === path ? 'text-ink' : 'text-muted'}`}
                   >
                     {active && !home && <motion.span layoutId="nav-active" transition={{ type: 'spring', stiffness: 380, damping: 32 }} className="absolute inset-0 rounded-xl bg-hover" />}
                     {hovered === path && !active && (
                       <motion.span layoutId="nav-hover" transition={{ type: 'spring', stiffness: 420, damping: 32 }} className="absolute inset-0 rounded-xl bg-hover/70" />
                     )}
                     <Icon className="relative h-4 w-4" />
-                    {!home && <span className="relative whitespace-nowrap">{label}</span>}
+                    {!home && <span className="relative ml-1.5 whitespace-nowrap">{label}</span>}
                   </Link>
                 </li>
               );
@@ -111,8 +121,8 @@ export default function Navbar() {
         </nav>
       </header>
 
-      <header className="sticky top-0 z-50 bg-panel px-2.5 py-2 md:hidden">
-        <div className="flex items-center justify-between rounded-2xl border border-line bg-outer p-1.5">
+      <header className={`sticky top-0 z-50 h-14 transition-colors md:hidden ${scrolled ? 'bg-transparent' : 'bg-panel'}`}>
+        <div className={`mx-auto flex items-center justify-between border bg-outer px-1.5 transition-[width,translate,transform,padding,border-radius] ${MORPH} ${scrolled ? 'translate-y-2 w-48 rounded-2xl border-line py-1 shadow-xl shadow-black/30' : 'translate-y-0 w-[calc(100%-3rem)] rounded-b-[22px] border-transparent py-1.5'}`}>
           <Link href="/" aria-label="Home" className={`flex h-10 w-10 items-center justify-center rounded-xl ${pathname === '/' ? 'bg-hover text-ink' : 'text-muted'}`}>
             <House className="h-4 w-4" />
           </Link>

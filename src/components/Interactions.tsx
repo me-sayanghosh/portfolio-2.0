@@ -95,6 +95,5 @@ export default function Interactions() {
     };
   }, []);
 
-  // How far down the page you are; driven by CSS alone where the browser supports it
-  return <div aria-hidden="true" className="scroll-progress" />;
+  return null;
 }
