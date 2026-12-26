@@ -1,6 +1,6 @@
 export const CONTACT_EMAIL = 'sayanghosh1887@gmail.com';
 export const RESUME_URL =
-  'https://drive.google.com/file/d/1GhAigb1WHr6OWLokCNuCMpiZ2e2W_ZA5/view?usp=sharing';
+  'https://drive.google.com/file/d/1tM9gxqBJfbt4q6mep61Vkx4Nkc2K4V7k/view?usp=drive_link';
 
 export interface SocialLinkItem {
   id: 'x' | 'linkedin' | 'email' | 'github' | 'instagram' | 'producthunt' | 'peerlist';
